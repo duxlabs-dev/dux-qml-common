@@ -359,7 +359,7 @@ Item {
     }
 
     Connections {
-        target: root.model && typeof root.model === "object" && !Array.isArray(root.model) ? root.model : null
+        target: root.model instanceof QtObject ? root.model : null
         ignoreUnknownSignals: true
 
         function onRowsMoved() {
