@@ -128,17 +128,20 @@ FocusScope {
         return Math.min(Math.max(fieldWidth, widestOptionWidth()), Math.max(fieldWidth, windowWidth));
     }
 
-    FontMetrics {
+    TextMetrics {
         id: optionMetrics
-        font.family: Style.fontFor("ui")
         font.pixelSize: Style.fontSizeMedium
         font.weight: Style.fontWeightMedium
     }
 
     function widestOptionWidth() {
         let textWidth = 0;
-        for (const key of root.optionKeys)
-            textWidth = Math.max(textWidth, optionMetrics.advanceWidth(root.labelOf(key)));
+        for (const key of root.optionKeys) {
+            // Each label renders in its own optionFontMap font, so measure it in that font
+            optionMetrics.font.family = Style.fontFor(root.optionFontMap[key] ?? "ui");
+            optionMetrics.text = root.labelOf(key);
+            textWidth = Math.max(textWidth, optionMetrics.advanceWidth);
+        }
         let leading = 0;
         if (Object.keys(root.optionColorMap ?? {}).length > 0)
             leading += Style.iconSizeSmall + Style.spacingS;
