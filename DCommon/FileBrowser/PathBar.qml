@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Effects
 import qs.DCommon.Common
 import qs.DCommon.Widgets
 import "PathCompletion.js" as PathCompletion
@@ -379,6 +380,13 @@ FocusScope {
             readonly property real inset: Style.spacingXXS
             readonly property real lead: bar.pill ? Style.spacingS : 0
             readonly property real overflow: Math.max(0, contentWidth - width)
+            readonly property real fadeStop: Math.min(0.5, Style.spacingXL / Math.max(1, width))
+            readonly property real leftFade: fadeStrength(contentX)
+            readonly property real rightFade: fadeStrength(overflow - contentX)
+
+            function fadeStrength(hidden) {
+                return Math.max(0, Math.min(1, hidden / Style.spacingXL));
+            }
 
             function scrollToCurrent() {
                 contentX = mirrored ? 0 : Math.max(0, contentWidth - width);
@@ -390,6 +398,13 @@ FocusScope {
             flickableDirection: Flickable.HorizontalFlick
             contentWidth: Math.max(width, pills.width + (inset + lead) * 2)
             contentHeight: height
+            layer.enabled: overflow > 0
+            layer.effect: MultiEffect {
+                maskEnabled: true
+                maskSource: edgeMask
+                maskThresholdMin: 0.5
+                maskSpreadAtMin: 1
+            }
 
             onContentWidthChanged: scrollToCurrent()
             onWidthChanged: scrollToCurrent()
@@ -463,6 +478,35 @@ FocusScope {
                             }
                         }
                     }
+                }
+            }
+        }
+
+        Rectangle {
+            id: edgeMask
+
+            anchors.fill: strip
+            visible: false
+            layer.enabled: strip.overflow > 0
+            radius: frame.radius
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+
+                GradientStop {
+                    position: 0
+                    color: Qt.rgba(0, 0, 0, 1 - strip.leftFade)
+                }
+                GradientStop {
+                    position: strip.fadeStop
+                    color: "black"
+                }
+                GradientStop {
+                    position: 1 - strip.fadeStop
+                    color: "black"
+                }
+                GradientStop {
+                    position: 1
+                    color: Qt.rgba(0, 0, 0, 1 - strip.rightFade)
                 }
             }
         }
