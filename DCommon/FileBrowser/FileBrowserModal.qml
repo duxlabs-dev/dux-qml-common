@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import qs.DCommon.Common
 import qs.DCommon.Widgets
+import "../Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: modal
@@ -58,9 +59,9 @@ FloatingWindow {
 
     parentWindow: parentModal
     title: I18n.tr("Files - %1", "file browser window title, %1 is the picker purpose").arg(browserTitle)
-    minimumSize: Qt.size(Math.min(FileBrowserMetrics.pickerMinWidth, screenWidth), Math.min(FileBrowserMetrics.pickerMinHeight, screenHeight))
-    implicitWidth: useFullScreen ? screenWidth : Math.min(FileBrowserMetrics.pickerWidth, screenWidth * FileBrowserMetrics.pickerScreenFraction)
-    implicitHeight: useFullScreen ? screenHeight : Math.min(FileBrowserMetrics.pickerHeight, screenHeight * FileBrowserMetrics.pickerScreenFraction)
+    minimumSize: WindowFit.minimumSize(modal, FileBrowserMetrics.pickerMinWidth, FileBrowserMetrics.pickerMinHeight)
+    implicitWidth: useFullScreen ? screenWidth : WindowFit.width(modal, Math.min(FileBrowserMetrics.pickerWidth, screenWidth * FileBrowserMetrics.pickerScreenFraction))
+    implicitHeight: useFullScreen ? screenHeight : WindowFit.height(modal, Math.min(FileBrowserMetrics.pickerHeight, screenHeight * FileBrowserMetrics.pickerScreenFraction))
     color: "transparent"
     visible: false
 
