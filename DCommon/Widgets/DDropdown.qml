@@ -128,20 +128,54 @@ FocusScope {
         return Math.min(Math.max(fieldWidth, widestOptionWidth()), Math.max(fieldWidth, windowWidth));
     }
 
-    TextMetrics {
+    // Widest label of the metrics below, written only by measureOptions() so menuWidth binds to none of them
+    property real optionTextWidth: 0
+
+    function measureOptions() {
+        let widest = 0;
+        for (let i = 0; i < optionMetrics.count; i++)
+            widest = Math.max(widest, optionMetrics.objectAt(i)?.rowWidth ?? 0);
+        optionTextWidth = widest;
+    }
+
+    // One off-scene Text per key, laid out like its row: own font and render type, ligatures, fallback glyphs, ink overhang
+    Instantiator {
         id: optionMetrics
-        font.pixelSize: Style.fontSizeMedium
-        font.weight: Style.fontWeightMedium
+        model: root.optionKeys
+        // Only measure while menuWidth reads them, so closed dropdowns (font pickers) hold no metrics
+        active: !root.clampMenuWidth && (root.menuOpen || root.menuVisible)
+        // Once per rebuild, synchronously, so the first open is positioned with the right width
+        onObjectAdded: index => {
+            if (index === root.optionKeys.length - 1)
+                root.measureOptions();
+        }
+        delegate: StyledText {
+            id: optionMetric
+            required property var modelData
+            // The current row renders Medium, the others Regular: fit the wider so no row elides and selecting never resizes the menu
+            readonly property real rowWidth: Math.max(implicitWidth, regularMetric.implicitWidth)
+            fontToken: root.optionFontMap[modelData] ?? "ui"
+            font.pixelSize: Style.fontSizeMedium
+            font.weight: Style.fontWeightMedium
+            wrapMode: Text.NoWrap
+            text: root.labelOf(modelData)
+            // A relabel or font map change while open moves every width in place: measure once after all of them
+            onRowWidthChanged: Qt.callLater(root.measureOptions)
+
+            StyledText {
+                id: regularMetric
+                fontToken: optionMetric.fontToken
+                font.pixelSize: optionMetric.font.pixelSize
+                font.weight: Style.fontWeight
+                wrapMode: Text.NoWrap
+                text: optionMetric.text
+            }
+        }
     }
 
     function widestOptionWidth() {
-        let textWidth = 0;
-        for (const key of root.optionKeys) {
-            // Each label renders in its own optionFontMap font, so measure it in that font
-            optionMetrics.font.family = Style.fontFor(root.optionFontMap[key] ?? "ui");
-            optionMetrics.text = root.labelOf(key);
-            textWidth = Math.max(textWidth, optionMetrics.advanceWidth);
-        }
+        // Emptying the model removes the metrics without a rebuild that measures again
+        const textWidth = root.optionKeys.length > 0 ? root.optionTextWidth : 0;
         let leading = 0;
         if (Object.keys(root.optionColorMap ?? {}).length > 0)
             leading += Style.iconSizeSmall + Style.spacingS;
