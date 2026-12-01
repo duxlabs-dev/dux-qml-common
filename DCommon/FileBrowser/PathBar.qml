@@ -351,6 +351,7 @@ FocusScope {
         id: suggestionPopup
 
         anchorItem: field
+        width: field.width
         rows: bar.rows
         errorText: bar.errorText
         visible: bar.editing && !bar.connecting && (bar.rows.length > 0 || bar.errorText !== "")

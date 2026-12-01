@@ -108,7 +108,7 @@ Popup {
             from: 1
             to: 0
             duration: Style.shorterDuration
-            easing.bezierCurve: Style.expressiveCurves.emphasizedAccel
+            easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
         }
     }
 
