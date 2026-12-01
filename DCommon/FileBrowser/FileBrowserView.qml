@@ -87,7 +87,7 @@ FocusScope {
     signal backgroundMenuRequested(real pointX, real pointY)
     signal columnsMenuRequested(real pointX, real pointY)
     signal itemsDropped(string dest, var drop)
-    signal dragRequested(var paths)
+    signal dragRequested(var paths, var entry)
     signal renameRequested(string target, string name)
     signal sortRequested(string key)
     signal zoomRequested(string viewMode, int level)
@@ -521,7 +521,7 @@ FocusScope {
                     root.columnsMenuRequested(point.x, point.y);
                 }
                 onItemsDropped: (dest, drop) => root.itemsDropped(dest, drop)
-                onDragRequested: paths => root.dragRequested(paths)
+                onDragRequested: (paths, entry) => root.dragRequested(paths, entry)
                 onRenameRequested: (target, name) => root.renameRequested(target, name)
                 onSortRequested: key => root.sortRequested(key)
                 onZoomRequested: (mode, level) => root.zoomRequested(mode, level)

@@ -463,7 +463,7 @@ Item {
                 singleClickActivates: column.active && columns.body.singleClickActivates
                 nameHighlight: column.active ? columns.body.nameHighlight : ""
                 multiSelect: column.active && columns.body.multiSelect
-                dragEnabled: column.active && columns.body.dragEnabled
+                dragEnabled: columns.body.dragEnabled && !column.leaving
                 dropEnabled: columns.body.dropEnabled && !column.leaving
                 model: column.model.entries
                 onItemClicked: (index, modifiers) => {
@@ -504,8 +504,13 @@ Item {
                     columns.body.forwardItemMenu(list, index, pointX, pointY, modifiers);
                 }
                 onItemDragStarted: index => {
-                    if (column.active)
+                    if (column.active) {
                         columns.body.startDrag(index);
+                        return;
+                    }
+                    const entry = column.entryAt(index);
+                    if (entry)
+                        columns.body.dragRequested([entry.path], entry);
                 }
                 onItemDropped: (index, drop) => {
                     const entry = column.entryAt(index);

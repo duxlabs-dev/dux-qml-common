@@ -94,7 +94,7 @@ FocusScope {
     signal backgroundMenuRequested(real pointX, real pointY)
     signal columnsMenuRequested(real pointX, real pointY)
     signal itemsDropped(string dest, var drop)
-    signal dragRequested(var paths)
+    signal dragRequested(var paths, var entry)
     signal renameRequested(string path, string name)
     signal openRequested(string path)
     signal tabRequested(string path)
@@ -484,7 +484,7 @@ FocusScope {
             return;
         if (!selection.contains(entry.path))
             selection.select(entry.path);
-        dragRequested(selection.paths.slice());
+        dragRequested(selection.paths.slice(), entry);
     }
 
     function settleNow() {
