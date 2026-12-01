@@ -90,8 +90,8 @@ FileItemSurface {
             StyledText {
                 required property string modelData
 
-                anchors.verticalCenter: parent.verticalCenter
-                width: row.view.columnWidth(modelData)
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                width: row.view?.columnWidth(modelData) ?? 0
                 horizontalAlignment: FileColumns.specFor(modelData)?.align ?? Text.AlignLeft
                 text: FileColumns.value(modelData, row.entry, row.childCount)
                 color: row.supportingColor
