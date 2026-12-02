@@ -225,12 +225,18 @@ FocusScope {
         scrollMenuTo(selectedIndex, ListView.Contain);
     }
 
+    function commitOption(option) {
+        const target = root;
+        target.currentValue = option;
+        target.valueChanged(option);
+        if (Qt.isQtObject(target))
+            target.closeDropdownMenu();
+    }
+
     function selectCurrent() {
         if (selectedIndex < 0 || selectedIndex >= filteredOptions.length)
             return;
-        root.currentValue = filteredOptions[selectedIndex];
-        root.valueChanged(filteredOptions[selectedIndex]);
-        root.closeDropdownMenu();
+        commitOption(filteredOptions[selectedIndex]);
     }
 
     function positionMenuInHost() {
@@ -812,11 +818,7 @@ FocusScope {
                                 Accessible.role: Accessible.ListItem
                                 Accessible.name: root.labelOf(modelData)
                                 Accessible.selected: isCurrentValue
-                                onClicked: {
-                                    root.currentValue = modelData;
-                                    root.valueChanged(modelData);
-                                    root.closeDropdownMenu();
-                                }
+                                onClicked: root.commitOption(modelData)
 
                                 required property var modelData
                                 required property int index
