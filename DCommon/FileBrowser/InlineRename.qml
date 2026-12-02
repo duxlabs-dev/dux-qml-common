@@ -156,6 +156,8 @@ FocusScope {
                     event.accepted = true;
                     field.commit();
                 }
+                Keys.onTabPressed: event => event.accepted = true
+                Keys.onBacktabPressed: event => event.accepted = true
             }
         }
     }
