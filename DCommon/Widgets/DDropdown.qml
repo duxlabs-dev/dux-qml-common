@@ -226,11 +226,9 @@ FocusScope {
     }
 
     function commitOption(option) {
-        const target = root;
-        target.currentValue = option;
-        target.valueChanged(option);
-        if (Qt.isQtObject(target))
-            target.closeDropdownMenu();
+        root.currentValue = option;
+        root.closeDropdownMenu();
+        root.valueChanged(option);
     }
 
     function selectCurrent() {
