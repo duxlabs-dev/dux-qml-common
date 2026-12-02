@@ -102,6 +102,7 @@ FileItemSurface {
                 isDir: tile.isDir
                 onCommitted: name => tile.view.renameSubmitted(tile.path, name)
                 onCancelled: tile.view.renameCancelled()
+                onDismissed: tile.view.renameDismissed()
                 Component.onCompleted: begin()
             }
         }

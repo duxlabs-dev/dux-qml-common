@@ -524,6 +524,7 @@ Item {
                 }
                 onRenameSubmitted: (target, name) => columns.body.finishRename(target, name)
                 onRenameCancelled: columns.body.finishRename("", "")
+                onRenameDismissed: columns.body.dismissRename()
                 onContentYChanged: settle.restart()
                 onCountChanged: settle.restart()
 

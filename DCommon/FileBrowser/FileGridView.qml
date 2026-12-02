@@ -31,6 +31,7 @@ DGridView {
     signal itemSpringLoaded(int index)
     signal renameSubmitted(string path, string name)
     signal renameCancelled
+    signal renameDismissed
 
     function resetScroll() {
         positionViewAtBeginning();

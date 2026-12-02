@@ -19,12 +19,20 @@ FocusScope {
 
     signal committed(string name)
     signal cancelled
+    signal dismissed
 
     function cancel() {
         if (_done)
             return;
         _done = true;
         field.cancelled();
+    }
+
+    function dismiss() {
+        if (_done)
+            return;
+        _done = true;
+        field.dismissed();
     }
 
     function begin() {
@@ -50,8 +58,8 @@ FocusScope {
     implicitWidth: editorLoader.implicitWidth
     implicitHeight: editorLoader.implicitHeight
     onActiveFocusChanged: {
-        if (!activeFocus)
-            cancel();
+        if (!activeFocus && (Window.window?.active ?? true))
+            dismiss();
     }
 
     Loader {
@@ -73,7 +81,7 @@ FocusScope {
                 select(0, FileFormat.stemLength(field.name, field.isDir));
             }
 
-            height: Style.buttonHeightXXS
+            implicitHeight: Style.buttonHeightXXS
             topPadding: 0
             bottomPadding: 0
             outlined: true
@@ -100,89 +108,53 @@ FocusScope {
     Component {
         id: multiEditor
 
-        StyledRect {
-            id: box
-
-            property alias text: multiEdit.text
+        DTextEdit {
+            id: multiEdit
 
             function begin() {
-                multiEdit.text = field.name;
-                multiEdit.forceActiveFocus();
-                multiEdit.select(0, FileFormat.stemLength(field.name, field.isDir));
+                text = field.name;
+                forceActiveFocus();
+                select(0, FileFormat.stemLength(field.name, field.isDir));
             }
 
-            readonly property real padV: Style.spacingXS
-            readonly property real padH: Style.spacingS
-            readonly property real desiredHeight: Math.max(Style.buttonHeightXXS, multiEdit.contentHeight + padV * 2)
+            readonly property real desiredHeight: Math.max(Style.buttonHeightXXS, contentHeight + topPadding + bottomPadding)
 
             implicitHeight: field.maxHeight > 0 ? Math.min(field.maxHeight, desiredHeight) : desiredHeight
-            radius: Style.cornerRadiusS
-            color: Style.chipSurface
-            border.color: (multiEdit.text !== "" && !field.valid) ? Style.error : (multiEdit.activeFocus ? Style.primary : Style.outlineVariant)
-            border.width: multiEdit.activeFocus || (multiEdit.text !== "" && !field.valid) ? Style.outlineWidthFocused : Style.outlineWidth
+            topPadding: Style.spacingXS
+            bottomPadding: Style.spacingXS
+            horizontalPadding: Style.spacingS
+            cornerRadius: Style.cornerRadiusS
+            usePopupTransparency: false
+            isError: text !== "" && !field.valid
+            font.pixelSize: FileBrowserSettings.fileNamePixelSize
+            wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
+            horizontalAlignment: TextEdit.AlignHCenter
+            textFormat: TextEdit.PlainText
+            keyForwardTargets: [multiKeyHandler]
             // Keys the field leaves unhandled must not reach the file view
             Keys.onPressed: event => event.accepted = true
-
-            Flickable {
-                id: scroll
-
-                function ensureCursorVisible() {
-                    if (height <= 0)
-                        return;
-                    const r = multiEdit.cursorRectangle;
-                    if (r.y < contentY) {
-                        contentY = r.y;
-                        return;
-                    }
-                    if (r.y + r.height > contentY + height)
-                        contentY = r.y + r.height - height;
+            onTextEdited: {
+                if (text.indexOf("\n") !== -1 || text.indexOf("\r") !== -1) {
+                    const pos = cursorPosition;
+                    text = text.replace(/\r?\n/g, " ");
+                    cursorPosition = Math.min(pos, text.length);
                 }
+            }
 
-                anchors.fill: parent
-                anchors.leftMargin: box.padH
-                anchors.rightMargin: box.padH
-                anchors.topMargin: box.padV
-                anchors.bottomMargin: box.padV
-                clip: true
-                contentWidth: width
-                contentHeight: multiEdit.contentHeight
-                interactive: contentHeight > height
+            Item {
+                id: multiKeyHandler
 
-                TextEdit {
-                    id: multiEdit
-
-                    width: scroll.width
-                    height: Math.max(scroll.height, contentHeight)
-                    color: Style.surfaceText
-                    selectionColor: Style.primary
-                    selectedTextColor: Style.onPrimary
-                    font.family: Style.fontFamily
-                    font.weight: Style.fontWeight
-                    font.pixelSize: FileBrowserSettings.fileNamePixelSize
-                    wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
-                    horizontalAlignment: TextEdit.AlignHCenter
-                    textFormat: TextEdit.PlainText
-                    selectByMouse: true
-                    onCursorRectangleChanged: scroll.ensureCursorVisible()
-                    onTextChanged: {
-                        if (text.indexOf("\n") !== -1 || text.indexOf("\r") !== -1) {
-                            const pos = cursorPosition;
-                            text = text.replace(/\r?\n/g, " ");
-                            cursorPosition = Math.min(pos, text.length);
-                        }
-                    }
-                    Keys.onEscapePressed: event => {
-                        event.accepted = true;
-                        field.cancel();
-                    }
-                    Keys.onReturnPressed: event => {
-                        event.accepted = true;
-                        field.commit();
-                    }
-                    Keys.onEnterPressed: event => {
-                        event.accepted = true;
-                        field.commit();
-                    }
+                Keys.onEscapePressed: event => {
+                    event.accepted = true;
+                    field.cancel();
+                }
+                Keys.onReturnPressed: event => {
+                    event.accepted = true;
+                    field.commit();
+                }
+                Keys.onEnterPressed: event => {
+                    event.accepted = true;
+                    field.commit();
                 }
             }
         }

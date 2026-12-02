@@ -146,6 +146,7 @@ FileItemSurface {
             isDir: row.isDir
             onCommitted: name => row.view.renameSubmitted(row.path, name)
             onCancelled: row.view.renameCancelled()
+            onDismissed: row.view.renameDismissed()
             Component.onCompleted: begin()
         }
     }

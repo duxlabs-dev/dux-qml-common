@@ -178,6 +178,10 @@ FocusScope {
         renamingPath = target;
     }
 
+    function dismissRename() {
+        renamingPath = "";
+    }
+
     function finishRename(target, name) {
         renamingPath = "";
         focusBody();
@@ -343,7 +347,7 @@ FocusScope {
 
     function click(index, modifiers) {
         if (renamingPath !== "")
-            finishRename("", "");
+            dismissRename();
         focusRequested();
         const entry = entryAt(index);
         if (!entry)
@@ -738,13 +742,13 @@ FocusScope {
         dropPath: body.directory.path
         onCleared: {
             if (body.renamingPath !== "")
-                body.finishRename("", "");
+                body.dismissRename();
             body.focusRequested();
             body.selection.clear();
         }
         onContextMenuRequested: (pointX, pointY) => {
             if (body.renamingPath !== "")
-                body.finishRename("", "");
+                body.dismissRename();
             const point = view.mapToItem(body, pointX, pointY);
             body.backgroundMenuRequested(point.x, point.y);
         }
@@ -782,6 +786,7 @@ FocusScope {
             onItemSpringLoaded: index => body.springLoad(index)
             onRenameSubmitted: (target, name) => body.finishRename(target, name)
             onRenameCancelled: body.finishRename("", "")
+            onRenameDismissed: body.dismissRename()
             onContentYChanged: settle.restart()
             onCountChanged: settle.restart()
 
@@ -829,6 +834,7 @@ FocusScope {
             onItemSpringLoaded: index => body.springLoad(index)
             onRenameSubmitted: (target, name) => body.finishRename(target, name)
             onRenameCancelled: body.finishRename("", "")
+            onRenameDismissed: body.dismissRename()
             onContentYChanged: settle.restart()
             onCountChanged: settle.restart()
 

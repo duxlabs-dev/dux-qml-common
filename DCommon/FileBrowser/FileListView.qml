@@ -41,6 +41,7 @@ DListView {
     signal itemSpringLoaded(int index)
     signal renameSubmitted(string path, string name)
     signal renameCancelled
+    signal renameDismissed
 
     function columnWidth(id) {
         return FileColumns.widthFor(id, storedWidths);
