@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
+import Quickshell.Widgets
 import qs.DCommon.Common
 import qs.DCommon.Widgets
 
@@ -165,113 +166,128 @@ Popup {
         }
     }
 
-    contentItem: Column {
-        LayoutMirroring.enabled: I18n.isRtl
-        LayoutMirroring.childrenInherit: true
-        spacing: 0
-        clip: true
+    contentItem: ClippingRectangle {
+        readonly property color surfaceColor: root.containerColor
 
-        Item {
-            width: parent.width
-            height: root.rowHeight
-            visible: root.shownError !== ""
+        implicitWidth: column.implicitWidth
+        implicitHeight: column.implicitHeight
+        color: "transparent"
+        topLeftRadius: Math.max(0, (I18n.isRtl ? root.overhangRadius : 0) - root.padding)
+        topRightRadius: Math.max(0, (I18n.isRtl ? 0 : root.overhangRadius) - root.padding)
+        bottomLeftRadius: Math.max(0, root.cornerRadius - root.padding)
+        bottomRightRadius: Math.max(0, root.cornerRadius - root.padding)
 
-            DIcon {
-                id: errorIcon
-
-                anchors.left: parent.left
-                anchors.leftMargin: Style.spacingM
-                anchors.verticalCenter: parent.verticalCenter
-                name: "error"
-                size: Style.menuItemIconSize
-                color: Style.error
-            }
-
-            StyledText {
-                anchors.left: errorIcon.right
-                anchors.leftMargin: Style.spacingM
-                anchors.right: parent.right
-                anchors.rightMargin: Style.spacingM
-                anchors.verticalCenter: parent.verticalCenter
-                text: root.shownError
-                color: Style.error
-                font.pixelSize: Style.fontSizeMedium
-                horizontalAlignment: Text.AlignLeft
-                wrapMode: Text.NoWrap
-                elide: Text.ElideRight
-            }
-        }
-
-        DListView {
-            id: list
+        Column {
+            id: column
 
             width: parent.width
-            height: Math.min(root.shownRows.length, FileBrowserMetrics.suggestionRows) * root.rowHeight
-            visible: root.shownRows.length > 0
+            LayoutMirroring.enabled: I18n.isRtl
+            LayoutMirroring.childrenInherit: true
+            spacing: 0
             clip: true
-            model: root.shownRows
 
-            delegate: StyledButton {
-                id: entry
-
-                required property var modelData
-                required property int index
-
-                width: ListView.view.width
-                implicitHeight: root.rowHeight
-                radius: Style.cornerRadiusS
-                color: "transparent"
-                focusPolicy: Qt.NoFocus
-                onClicked: root.chosen(modelData)
-
-                StateLayer {
-                    control: entry
-                    hovered: entry.hovered
-                    focused: entry.index === root.highlightIndex
-                    stateColor: Style.surfaceText
-                }
+            Item {
+                width: parent.width
+                height: root.rowHeight
+                visible: root.shownError !== ""
 
                 DIcon {
-                    id: entryIcon
+                    id: errorIcon
 
                     anchors.left: parent.left
                     anchors.leftMargin: Style.spacingM
                     anchors.verticalCenter: parent.verticalCenter
-                    name: entry.modelData.kind === "visited" ? "history" : "folder"
+                    name: "error"
                     size: Style.menuItemIconSize
-                    color: Style.surfaceVariantText
+                    color: Style.error
                 }
 
                 StyledText {
-                    id: entryHint
-
+                    anchors.left: errorIcon.right
+                    anchors.leftMargin: Style.spacingM
                     anchors.right: parent.right
                     anchors.rightMargin: Style.spacingM
                     anchors.verticalCenter: parent.verticalCenter
-                    width: Math.min(implicitWidth, parent.width * FileBrowserMetrics.suggestionHintRatio)
-                    visible: entry.modelData.hint !== ""
-                    text: FileFormat.markRanges(entry.modelData.hint, entry.modelData.hintMarks, Style.primary)
-                    textFormat: Text.StyledText
-                    color: Style.surfaceVariantText
-                    font.pixelSize: Style.fontSizeSmall
-                    horizontalAlignment: Text.AlignRight
-                    wrapMode: Text.NoWrap
-                    elide: Text.ElideLeft
-                }
-
-                StyledText {
-                    anchors.left: entryIcon.right
-                    anchors.leftMargin: Style.spacingM
-                    anchors.right: entryHint.visible ? entryHint.left : parent.right
-                    anchors.rightMargin: Style.spacingM
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: FileFormat.markRanges(entry.modelData.name, entry.modelData.nameMarks, Style.primary)
-                    textFormat: Text.StyledText
-                    color: Style.surfaceText
+                    text: root.shownError
+                    color: Style.error
                     font.pixelSize: Style.fontSizeMedium
                     horizontalAlignment: Text.AlignLeft
                     wrapMode: Text.NoWrap
                     elide: Text.ElideRight
+                }
+            }
+
+            DListView {
+                id: list
+
+                width: parent.width
+                height: Math.min(root.shownRows.length, FileBrowserMetrics.suggestionRows) * root.rowHeight
+                visible: root.shownRows.length > 0
+                clip: true
+                model: root.shownRows
+
+                delegate: StyledButton {
+                    id: entry
+
+                    required property var modelData
+                    required property int index
+
+                    width: ListView.view.width
+                    implicitHeight: root.rowHeight
+                    radius: Style.cornerRadiusS
+                    color: "transparent"
+                    focusPolicy: Qt.NoFocus
+                    onClicked: root.chosen(modelData)
+
+                    StateLayer {
+                        control: entry
+                        hovered: entry.hovered
+                        focused: entry.index === root.highlightIndex
+                        stateColor: Style.surfaceText
+                    }
+
+                    DIcon {
+                        id: entryIcon
+
+                        anchors.left: parent.left
+                        anchors.leftMargin: Style.spacingM
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: entry.modelData.kind === "visited" ? "history" : "folder"
+                        size: Style.menuItemIconSize
+                        color: Style.surfaceVariantText
+                    }
+
+                    StyledText {
+                        id: entryHint
+
+                        anchors.right: parent.right
+                        anchors.rightMargin: Style.spacingM
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.min(implicitWidth, parent.width * FileBrowserMetrics.suggestionHintRatio)
+                        visible: entry.modelData.hint !== ""
+                        text: FileFormat.markRanges(entry.modelData.hint, entry.modelData.hintMarks, Style.primary)
+                        textFormat: Text.StyledText
+                        color: Style.surfaceVariantText
+                        font.pixelSize: Style.fontSizeSmall
+                        horizontalAlignment: Text.AlignRight
+                        wrapMode: Text.NoWrap
+                        elide: Text.ElideLeft
+                    }
+
+                    StyledText {
+                        anchors.left: entryIcon.right
+                        anchors.leftMargin: Style.spacingM
+                        anchors.right: entryHint.visible ? entryHint.left : parent.right
+                        anchors.rightMargin: Style.spacingM
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: FileFormat.markRanges(entry.modelData.name, entry.modelData.nameMarks, Style.primary)
+                        textFormat: Text.StyledText
+                        color: Style.surfaceText
+                        font.pixelSize: Style.fontSizeMedium
+                        horizontalAlignment: Text.AlignLeft
+                        wrapMode: Text.NoWrap
+                        elide: Text.ElideRight
+                    }
                 }
             }
         }
