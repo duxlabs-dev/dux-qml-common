@@ -342,6 +342,8 @@ FocusScope {
     }
 
     function click(index, modifiers) {
+        if (renamingPath !== "")
+            finishRename("", "");
         focusRequested();
         const entry = entryAt(index);
         if (!entry)
@@ -735,10 +737,14 @@ FocusScope {
         selection: body.selection
         dropPath: body.directory.path
         onCleared: {
+            if (body.renamingPath !== "")
+                body.finishRename("", "");
             body.focusRequested();
             body.selection.clear();
         }
         onContextMenuRequested: (pointX, pointY) => {
+            if (body.renamingPath !== "")
+                body.finishRename("", "");
             const point = view.mapToItem(body, pointX, pointY);
             body.backgroundMenuRequested(point.x, point.y);
         }

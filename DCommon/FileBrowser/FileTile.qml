@@ -30,7 +30,6 @@ FileItemSurface {
     cursor: view?.selection?.showsCursor(path) ?? false
     cut: view?.cutSet?.[path] === true
     renaming: (view?.renamingPath ?? "") === path
-    z: renaming ? 1 : 0
 
     Column {
         id: stack
@@ -93,14 +92,12 @@ FileItemSurface {
         }
 
         Loader {
-            readonly property real room: tile.view?.width ?? parent.width
-            readonly property real origin: tile.x + stack.x
-
-            width: Math.max(parent.width, Math.min(FileBrowserMetrics.renameWidth, room))
-            x: Math.max(-origin, Math.min(room - width - origin, (parent.width - width) / 2))
+            width: parent.width
             active: tile.renaming
             sourceComponent: InlineRename {
                 width: parent.width
+                multiline: true
+                maxHeight: Math.max(Style.buttonHeightXXS, tile.height - stack.anchors.topMargin - visual.height - stack.spacing - FileBrowserMetrics.gridTileVerticalPadding)
                 name: tile.name
                 isDir: tile.isDir
                 onCommitted: name => tile.view.renameSubmitted(tile.path, name)
