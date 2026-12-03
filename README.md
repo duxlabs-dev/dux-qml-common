@@ -7,6 +7,7 @@ import qs.DCommon.Widgets
 import qs.DCommon.Common
 import qs.DCommon.FileBrowser
 import qs.DCommon.Session
+import qs.DCommon.Settings
 ```
 
 ## What's in here
@@ -15,6 +16,7 @@ import qs.DCommon.Session
 - **Common** (`DCommon/Common`): `Style` (every theme token, with fallbacks), `Fonts` (bundled faces), `I18n`, `Paths`, `Log` and `Host` bridges, `JsonStore` (one JSON file, debounced atomic writes), plus JS helpers for contrast, tonal colors, accents, HCT, shapes, wheel input and the stock preset palettes (`StockTheme.js`).
 - **FileBrowser** (`DCommon/FileBrowser`): the browser behind Dux Files and the DMS file picker. `FilePicker` is the dialog, `FileBrowserView` is the browser without dialog behavior, and the parts (list, grid and column views, path bar, preview pane, selection, history) work on their own too.
 - **Session** (`DCommon/Session`): the power menu and on-screen keyboard shared by the DMS lock screen and [dms-greeter](https://github.com/duxlabs-dev/dux-greeter).
+- **Settings** (`DCommon/Settings`): the settings page pieces shared by the apps. `SettingsPage`, `SettingsCard`, `SettingsGroup`, `SettingsSectionLabel`, `SettingsRow` and the toggle, slider, dropdown, button group and link rows built on it. `SettingsTokens` holds their metrics; an app's own metrics singleton extends it.
 
 [SHAPES.md](SHAPES.md) covers corner radius strength and the shape scale.
 
@@ -45,6 +47,8 @@ DC.Host.session = SessionService
 DC.Host.cache = CacheData
 DC.Host.files = filesBackend
 ```
+
+Settings rows read two optional hooks. A row with a `settingKey` shows a reset button when `DC.Style.settings` has `hasSetting(key)`, `isDefault(keys)` and `resetToDefault(keys)`. `DC.Host.settingsSearch` takes an app's settings search: rows and cards with a `settingKey` register with it and highlight while its `highlightSection` names them.
 
 The stubs in `Common/` and `Services/` are the full list of what the library reads. `Services/FilesBackend.qml` implements the whole file browser backend over an in-memory tree. If a widget needs a new property, add it to the stub in the same change, or the gallery won't run.
 

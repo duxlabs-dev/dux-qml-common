@@ -35,6 +35,7 @@ Singleton {
     property bool popoutElevationEnabled: true
     property bool scrollbarsEnabled: true
     property bool scrollShadowsEnabled: true
+    property real sectionDividerOpacity: 0.1
     property bool switchStateIcons: false
     property bool showExtensions: true
     property string dateFormat: "locale"

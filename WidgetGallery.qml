@@ -1,6 +1,7 @@
 import QtQuick
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
+import qs.DCommon.Settings
 import qs.Common
 
 Column {
@@ -384,6 +385,76 @@ Column {
                 text: tile.index + 1
                 font.pixelSize: Theme.fontSizeLarge
                 opacity: tile.maskWidth > width + Theme.spacingM ? 1 : 0
+            }
+        }
+    }
+
+    Section {
+        text: "Settings"
+    }
+
+    Column {
+        id: settingsExample
+
+        property bool notifications: true
+        property int volume: 40
+        property string density: "Comfortable"
+        property string alignment: "start"
+
+        width: parent.width
+        spacing: SettingsMetrics.cardGap
+
+        SettingsCard {
+            title: "Rows"
+
+            SettingsToggleRow {
+                text: "Notifications"
+                description: "Show a banner for new messages"
+                iconName: "notifications"
+                checked: settingsExample.notifications
+                onToggled: checked => settingsExample.notifications = checked
+            }
+
+            SettingsSliderRow {
+                text: "Volume"
+                value: settingsExample.volume
+                unit: "%"
+                minimumLabel: "Muted"
+                onSliderValueChanged: newValue => settingsExample.volume = newValue
+            }
+
+            SettingsDropdownRow {
+                text: "Density"
+                options: ["Compact", "Comfortable", "Spacious"]
+                currentValue: settingsExample.density
+                onValueChanged: value => settingsExample.density = value
+            }
+
+            SettingsButtonGroupRow {
+                text: "Alignment"
+                model: ["Start", "Center", "End"]
+                values: ["start", "center", "end"]
+                value: settingsExample.alignment
+                onValueSelected: value => settingsExample.alignment = value
+            }
+
+            SettingsLinkRow {
+                title: "Source"
+                subtitle: "github.com/duxlabs-dev/dux-qml-common"
+                url: "https://github.com/duxlabs-dev/dux-qml-common"
+            }
+        }
+
+        SettingsCard {
+            title: "Collapsible"
+            collapsible: true
+            expanded: false
+
+            SettingsRow {
+                title: "Clickable row"
+                subtitle: "With a chevron"
+                clickable: true
+                showChevron: true
             }
         }
     }

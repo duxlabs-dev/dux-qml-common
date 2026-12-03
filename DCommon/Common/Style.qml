@@ -69,6 +69,7 @@ Singleton {
     readonly property color cardSurface: theme?.cardSurface ?? surfaceLadder.card
     readonly property color chipSurface: theme?.chipSurface ?? surfaceLadder.chip
     readonly property color chipSurfaceNested: theme?.chipSurfaceNested ?? surfaceLadder.nested
+    readonly property bool lightSurfaces: theme?.lightSurfaces ?? Tonal.isLight(surface)
     readonly property color hostChipSurface: theme?.hostChipSurface ?? (Tonal.isLight(surface) ? cardSurface : chipSurface)
     readonly property color tooltipSurface: theme?.tooltipSurface ?? inverseSurface
     readonly property color tooltipText: theme?.tooltipText ?? Contrast.readableOn(tooltipSurface, [inverseOnSurface, surfaceText, contrastLight, contrastDark])
@@ -238,6 +239,7 @@ Singleton {
     readonly property bool shapeMorph: theme?.shapeMorph ?? true
     readonly property bool buttonPressExpand: theme?.buttonPressExpand ?? true
     readonly property bool pillControls: theme?.pillControls ?? true
+    readonly property bool classicStyle: theme?.classicStyle ?? false
 
     // Steps of 4 keep a raster within a few pixels of the size it is drawn at, and bound how often
     // a size animation reloads it.
@@ -565,6 +567,7 @@ Singleton {
     readonly property bool popoutElevationEnabled: settings?.popoutElevationEnabled ?? true
     readonly property bool scrollbarsEnabled: settings?.scrollbarsEnabled ?? true
     readonly property bool scrollShadowsEnabled: settings?.scrollShadowsEnabled ?? true
+    readonly property real sectionDividerOpacity: settings?.sectionDividerOpacity ?? 0.1
     readonly property bool switchStateIcons: settings?.switchStateIcons ?? false
     readonly property int textRenderType: settings?.textRenderType ?? Style.TextRenderType.Qt
     readonly property int textRenderQuality: settings?.textRenderQuality ?? Style.TextRenderQuality.Default
@@ -612,6 +615,10 @@ Singleton {
         if (!col)
             return Qt.rgba(0, 0, 0, 0);
         return Qt.rgba(col.r, col.g, col.b, col.a * a);
+    }
+
+    function blend(c1, c2, r) {
+        return _blend(c1, c2, r);
     }
 
     function _blend(c1, c2, r) {

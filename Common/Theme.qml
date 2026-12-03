@@ -228,6 +228,7 @@ Singleton {
     property bool shapeMorph: true
     property bool buttonPressExpand: true
     property bool pillControls: true
+    property bool classicStyle: false
 
     function buttonRadius(width, height, sizeHeight, pressed, round) {
         return Shape.buttonRadius(width, height, sizeHeight, pressed, round, shapeScale, fixedRadius, shapeMorph, pillControls);
