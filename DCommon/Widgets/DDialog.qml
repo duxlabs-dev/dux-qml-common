@@ -16,9 +16,9 @@ FocusScope {
     property bool popout: false
     property bool opened: true
     readonly property bool nativeWindow: windowControls !== null
-    property real contentSpacing: nativeWindow || popout ? Style.spacingM : Style.spacingL
-    property real actionSpacing: nativeWindow || popout ? contentSpacing : Style.spacingXL
-    property real padding: nativeWindow || popout ? Style.spacingL : Style.spacingXL
+    property real contentSpacing: Style.spacingM
+    property real actionSpacing: contentSpacing
+    property real padding: Style.spacingL
     property real maximumWidth: Style.dialogMaxWidth
     property real maximumHeight: Infinity
     property color surfaceColor: nativeWindow ? Style.cardSurface : Style.hostSurface
@@ -193,8 +193,9 @@ FocusScope {
                 titleWeight: root.nativeWindow ? Style.fontWeightMedium : Style.fontWeight
                 wrapTitle: !root.nativeWindow
                 horizontalPadding: root.nativeWindow ? -1 : 0
-                verticalPadding: root.nativeWindow ? Style.windowInset : Style.spacingXS
+                verticalPadding: root.nativeWindow ? Style.windowInset : 0
                 closeEnabled: root.closeEnabled
+                closeVisible: root.nativeWindow
                 onCloseRequested: root.rejected()
             }
 

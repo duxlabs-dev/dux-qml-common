@@ -16,6 +16,7 @@ Item {
     property string subtitle: ""
     property string iconName: "" // !TODO: plugin compat, the header no longer draws an icon
     property bool closeEnabled: true
+    property bool closeVisible: true
     property string closeTooltipText: ""
     default property alias actions: extraActions.data
 
@@ -113,7 +114,7 @@ Item {
 
         WindowButton {
             objectName: "closeWindow"
-            visible: !root.compositorDecorated
+            visible: root.closeVisible && !root.compositorDecorated
             enabled: root.closeEnabled
             iconName: "close"
             tooltipText: root.closeTooltipText || null
