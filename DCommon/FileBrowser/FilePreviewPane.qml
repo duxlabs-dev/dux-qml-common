@@ -427,7 +427,7 @@ Item {
             tooltipText: I18n.tr("Open in large view", "tooltip on button opening the preview in an expanded overlay")
             onClicked: {
                 if (pane.entry && typeof FileBrowserMetrics.previewExpandAction === "function")
-                    FileBrowserMetrics.previewExpandAction(pane.entry, pane.Window.window);
+                    FileBrowserMetrics.previewExpandAction(pane.entry, Window.window);
             }
         }
 
