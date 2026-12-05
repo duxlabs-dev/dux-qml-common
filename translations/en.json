@@ -8,7 +8,7 @@
   {
     "term": "%1 of %2",
     "context": "%1 of %2",
-    "reference": "FileBrowser/FilePreviewDrawer.qml:177",
+    "reference": "FileBrowser/FilePreviewDrawer.qml:210",
     "comment": "position of the previewed item among the selected items"
   },
   {
@@ -44,31 +44,31 @@
   {
     "term": "A file with this name already exists. Do you want to overwrite it?",
     "context": "A file with this name already exists. Do you want to overwrite it?",
-    "reference": "FileBrowser/FilePicker.qml:689",
+    "reference": "FileBrowser/FilePicker.qml:978",
     "comment": "file browser overwrite dialog message"
   },
   {
     "term": "A name cannot be empty or contain a slash",
     "context": "A name cannot be empty or contain a slash",
-    "reference": "FileBrowser/InlineRename.qml:55",
+    "reference": "FileBrowser/InlineRename.qml:170",
     "comment": "inline rename validation message"
   },
   {
     "term": "AM",
     "context": "AM",
-    "reference": "Widgets/DTimePicker.qml:350, Widgets/DTimePicker.qml:362",
+    "reference": "Widgets/DTimePicker.qml:510, Widgets/DTimePicker.qml:522",
     "comment": ""
   },
   {
     "term": "Actions",
     "context": "Actions",
-    "reference": "Widgets/DIconPicker.qml:66",
+    "reference": "Widgets/DIconPicker.qml:67",
     "comment": ""
   },
   {
     "term": "Ascending",
     "context": "Ascending",
-    "reference": "FileBrowser/FileSortButton.qml:186",
+    "reference": "FileBrowser/FileSortButton.qml:58",
     "comment": "file browser sort order option"
   },
   {
@@ -80,8 +80,8 @@
   {
     "term": "Back",
     "context": "Back",
-    "reference": "FileBrowser/NavButtonPair.qml:64",
-    "comment": "tooltip on the button going to the previous location"
+    "reference": "FileBrowser/FileMenu.qml:19, FileBrowser/FilePicker.qml:555, FileBrowser/NavButtonPair.qml:27",
+    "comment": "menu row that returns to the parent menu | tooltip on the button going to the previous location"
   },
   {
     "term": "Backspace",
@@ -104,8 +104,20 @@
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "FileBrowser/FilePicker.qml:527, FileBrowser/FilePicker.qml:669, FileBrowser/FilePicker.qml:706, Widgets/DTimePicker.qml:552, Widgets/DConfirmDialogContent.qml:10",
+    "reference": "FileBrowser/FilePicker.qml:832, FileBrowser/FilePicker.qml:959, FileBrowser/FilePicker.qml:995, Widgets/DConfirmDialogContent.qml:10, Widgets/DTimePicker.qml:786",
     "comment": "file browser overwrite dialog cancel button"
+  },
+  {
+    "term": "Cards",
+    "context": "Cards",
+    "reference": "Settings/SettingsSurfacePreview.qml:48",
+    "comment": "surface role"
+  },
+  {
+    "term": "Chip",
+    "context": "Chip",
+    "reference": "Settings/SettingsSurfacePreview.qml:55",
+    "comment": "surface role"
   },
   {
     "term": "Choose icon",
@@ -116,7 +128,7 @@
   {
     "term": "Clear",
     "context": "Clear",
-    "reference": "Widgets/DTextField.qml:596",
+    "reference": "Widgets/DTextField.qml:599",
     "comment": ""
   },
   {
@@ -128,7 +140,7 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Widgets/DIconPicker.qml:212, Widgets/DWindowHeader.qml:122",
+    "reference": "Widgets/DIconPicker.qml:213, Widgets/DWindowHeader.qml:120",
     "comment": ""
   },
   {
@@ -140,7 +152,7 @@
   {
     "term": "Communication",
     "context": "Communication",
-    "reference": "Widgets/DIconPicker.qml:50",
+    "reference": "Widgets/DIconPicker.qml:51",
     "comment": ""
   },
   {
@@ -150,45 +162,63 @@
     "comment": ""
   },
   {
+    "term": "Copy",
+    "context": "Copy",
+    "reference": "FileBrowser/FilePreviewText.qml:149",
+    "comment": "context menu action copying selected preview text"
+  },
+  {
     "term": "Copy path",
     "context": "Copy path",
-    "reference": "FileBrowser/FilePicker.qml:602, FileBrowser/FilePicker.qml:627",
+    "reference": "FileBrowser/FilePicker.qml:896, FileBrowser/FilePicker.qml:921",
     "comment": "file browser item context menu action"
   },
   {
     "term": "Create",
     "context": "Create",
-    "reference": "FileBrowser/FilePicker.qml:676",
+    "reference": "FileBrowser/FilePicker.qml:965",
     "comment": "confirm button of the new folder dialog"
   },
   {
     "term": "Created",
     "context": "Created",
-    "reference": "FileBrowser/FileColumns.qml:93",
+    "reference": "FileBrowser/FileColumns.qml:102",
     "comment": "file list column header"
+  },
+  {
+    "term": "Custom",
+    "context": "Custom",
+    "reference": "Settings/SettingsSurfaceColorRow.qml:18",
+    "comment": "surface color option"
   },
   {
     "term": "Decrease",
     "context": "Decrease",
-    "reference": "Widgets/DSlider.qml:295, Widgets/DNumberStepper.qml:55",
+    "reference": "Settings/SettingsSliderControl.qml:55, Widgets/DNumberStepper.qml:55, Widgets/DSlider.qml:295",
     "comment": "Accessible name for a button that decreases a numeric value"
+  },
+  {
+    "term": "Default",
+    "context": "Default",
+    "reference": "Settings/SettingsSurfaceColorRow.qml:18",
+    "comment": "surface color option"
   },
   {
     "term": "Deleted",
     "context": "Deleted",
-    "reference": "FileBrowser/FileColumns.qml:99",
+    "reference": "FileBrowser/FileColumns.qml:108",
     "comment": "trash list column header, when an item was moved to the trash"
   },
   {
     "term": "Descending",
     "context": "Descending",
-    "reference": "FileBrowser/FileSortButton.qml:186",
+    "reference": "FileBrowser/FileSortButton.qml:58",
     "comment": "file browser sort order option"
   },
   {
     "term": "Development",
     "context": "Development",
-    "reference": "Widgets/DIconPicker.qml:46",
+    "reference": "Widgets/DIconPicker.qml:47",
     "comment": ""
   },
   {
@@ -218,8 +248,14 @@
   {
     "term": "Enter filename...",
     "context": "Enter filename...",
-    "reference": "FileBrowser/FilePicker.qml:495",
+    "reference": "FileBrowser/FilePicker.qml:812",
     "comment": "file browser save filename input placeholder"
+  },
+  {
+    "term": "Enter time",
+    "context": "Enter time",
+    "reference": "Widgets/DTimePicker.qml:13",
+    "comment": ""
   },
   {
     "term": "File",
@@ -230,7 +266,7 @@
   {
     "term": "File Already Exists",
     "context": "File Already Exists",
-    "reference": "FileBrowser/FilePicker.qml:688",
+    "reference": "FileBrowser/FilePicker.qml:977",
     "comment": "file browser overwrite dialog title"
   },
   {
@@ -242,7 +278,7 @@
   {
     "term": "Files - %1",
     "context": "Files - %1",
-    "reference": "FileBrowser/FileBrowserModal.qml:60",
+    "reference": "FileBrowser/FileBrowserModal.qml:61",
     "comment": "file browser window title, %1 is the picker purpose"
   },
   {
@@ -266,19 +302,19 @@
   {
     "term": "Folder name",
     "context": "Folder name",
-    "reference": "FileBrowser/FilePicker.qml:660",
+    "reference": "FileBrowser/FilePicker.qml:954",
     "comment": "label of the name field in the new folder dialog"
   },
   {
     "term": "Forward",
     "context": "Forward",
-    "reference": "FileBrowser/NavButtonPair.qml:72",
+    "reference": "FileBrowser/FilePicker.qml:562, FileBrowser/NavButtonPair.qml:36",
     "comment": "tooltip on the button going to the next location"
   },
   {
     "term": "Fun",
     "context": "Fun",
-    "reference": "Widgets/DIconPicker.qml:74",
+    "reference": "Widgets/DIconPicker.qml:75",
     "comment": ""
   },
   {
@@ -290,7 +326,7 @@
   {
     "term": "Grid view",
     "context": "Grid view",
-    "reference": "FileBrowser/FilePicker.qml:463",
+    "reference": "FileBrowser/FilePicker.qml:49",
     "comment": "file browser toolbar button switching to the grid"
   },
   {
@@ -298,6 +334,12 @@
     "context": "Hibernate",
     "reference": "Session/LockPowerMenu.qml:138",
     "comment": ""
+  },
+  {
+    "term": "Hide details",
+    "context": "Hide details",
+    "reference": "FileBrowser/FilePreviewPane.qml:347",
+    "comment": "tooltip on button collapsing file metadata in the preview pane"
   },
   {
     "term": "Hide keyboard",
@@ -308,73 +350,85 @@
   {
     "term": "Hide password",
     "context": "Hide password",
-    "reference": "Widgets/DTextField.qml:582",
+    "reference": "Widgets/DTextField.qml:584",
     "comment": "Accessible name for the password visibility button"
   },
   {
     "term": "Hide preview",
     "context": "Hide preview",
-    "reference": "FileBrowser/FilePreviewPane.qml:330",
+    "reference": "FileBrowser/FilePreviewPane.qml:440",
     "comment": "tooltip on the button closing the preview drawer"
   },
   {
     "term": "Hold longer to confirm",
     "context": "Hold longer to confirm",
-    "reference": "Session/LockPowerMenu.qml:529, Session/LockPowerMenu.qml:864",
+    "reference": "Session/LockPowerMenu.qml:529, Session/LockPowerMenu.qml:866",
     "comment": ""
   },
   {
     "term": "Hold to confirm (%1 ms)",
     "context": "Hold to confirm (%1 ms)",
-    "reference": "Session/LockPowerMenu.qml:533, Session/LockPowerMenu.qml:534, Session/LockPowerMenu.qml:867, Session/LockPowerMenu.qml:871",
+    "reference": "Session/LockPowerMenu.qml:533, Session/LockPowerMenu.qml:534, Session/LockPowerMenu.qml:869, Session/LockPowerMenu.qml:873",
     "comment": ""
   },
   {
     "term": "Hold to confirm (%1s)",
     "context": "Hold to confirm (%1s)",
-    "reference": "Session/LockPowerMenu.qml:533, Session/LockPowerMenu.qml:534, Session/LockPowerMenu.qml:868, Session/LockPowerMenu.qml:872",
+    "reference": "Session/LockPowerMenu.qml:533, Session/LockPowerMenu.qml:534, Session/LockPowerMenu.qml:870, Session/LockPowerMenu.qml:874",
     "comment": ""
   },
   {
     "term": "Home",
     "context": "Home",
-    "reference": "FileBrowser/PathBar.qml:437, FileBrowser/FileBrowserSidebar.qml:27",
+    "reference": "FileBrowser/FileBrowserSidebar.qml:27, FileBrowser/PathBar.qml:464",
     "comment": "file browser quick access location"
+  },
+  {
+    "term": "Host",
+    "context": "Host",
+    "reference": "Settings/SettingsSurfacePreview.qml:41",
+    "comment": "surface role"
   },
   {
     "term": "Hour",
     "context": "Hour",
-    "reference": "Widgets/DTimePicker.qml:229",
+    "reference": "Widgets/DTimePicker.qml:366, Widgets/DTimePicker.qml:410",
     "comment": ""
   },
   {
     "term": "Increase",
     "context": "Increase",
-    "reference": "Widgets/DSlider.qml:295, Widgets/DNumberStepper.qml:34",
+    "reference": "Settings/SettingsSliderControl.qml:82, Widgets/DNumberStepper.qml:34, Widgets/DSlider.qml:295",
     "comment": "Accessible name for a button that increases a numeric value"
+  },
+  {
+    "term": "Inverse Surface",
+    "context": "Inverse Surface",
+    "reference": "Settings/SettingsSurfaceColorRow.qml:18",
+    "comment": "surface color option"
   },
   {
     "term": "Jump to a folder you visited",
     "context": "Jump to a folder you visited",
-    "reference": "FileBrowser/PathBar.qml:470",
+    "reference": "FileBrowser/PathBar.qml:532",
     "comment": "location bar placeholder in folder jump mode"
   },
   {
     "term": "Last used",
     "context": "Last used",
-    "reference": "FileBrowser/FileColumns.qml:101",
+    "reference": "FileBrowser/FileColumns.qml:110",
     "comment": "recent files list column header, when a file was last opened"
   },
   {
     "term": "List view",
     "context": "List view",
-    "reference": "FileBrowser/FilePicker.qml:463",
+    "reference": "FileBrowser/FilePicker.qml:54",
     "comment": "file browser toolbar button switching to the list"
   },
   {
     "term": "Location",
     "context": "Location",
-    "reference": "FileBrowser/FileColumns.qml:95",
+    "reference": "FileBrowser/FileColumns.qml:104",
     "comment": "file list column header"
   },
   {
@@ -390,6 +444,12 @@
     "comment": "file size unit"
   },
   {
+    "term": "Match",
+    "context": "Match",
+    "reference": "FileBrowser/FileColumns.qml:112",
+    "comment": "search results list column header, the line of text a content search found"
+  },
+  {
     "term": "Maximize",
     "context": "Maximize",
     "reference": "Widgets/DWindowHeader.qml:110",
@@ -398,7 +458,7 @@
   {
     "term": "Media",
     "context": "Media",
-    "reference": "Widgets/DIconPicker.qml:54",
+    "reference": "Widgets/DIconPicker.qml:55",
     "comment": ""
   },
   {
@@ -410,97 +470,115 @@
   {
     "term": "Minute",
     "context": "Minute",
-    "reference": "Widgets/DTimePicker.qml:285",
+    "reference": "Widgets/DTimePicker.qml:434, Widgets/DTimePicker.qml:476",
     "comment": ""
   },
   {
     "term": "Modified",
     "context": "Modified",
-    "reference": "FileBrowser/FileColumns.qml:85, FileBrowser/FileSortButton.qml:32",
+    "reference": "FileBrowser/FileColumns.qml:94, FileBrowser/FileSortButton.qml:33",
     "comment": "file browser sort criterion option"
   },
   {
     "term": "Move to Trash",
     "context": "Move to Trash",
-    "reference": "FileBrowser/FilePicker.qml:592",
+    "reference": "FileBrowser/FilePicker.qml:886",
     "comment": "file browser item context menu action"
   },
   {
     "term": "Name",
     "context": "Name",
-    "reference": "FileBrowser/FileColumns.qml:81, FileBrowser/FileSortButton.qml:22",
+    "reference": "FileBrowser/FileColumns.qml:90, FileBrowser/FileSortButton.qml:23",
     "comment": "file browser sort criterion option"
   },
   {
     "term": "Navigation",
     "context": "Navigation",
-    "reference": "Widgets/DIconPicker.qml:62",
+    "reference": "Widgets/DIconPicker.qml:63",
     "comment": ""
+  },
+  {
+    "term": "Nested chip",
+    "context": "Nested chip",
+    "reference": "Settings/SettingsSurfacePreview.qml:72",
+    "comment": "surface role"
   },
   {
     "term": "New folder",
     "context": "New folder",
-    "reference": "FileBrowser/FilePicker.qml:449, FileBrowser/FilePicker.qml:618, FileBrowser/FilePicker.qml:647",
+    "reference": "FileBrowser/FilePicker.qml:570, FileBrowser/FilePicker.qml:912, FileBrowser/FilePicker.qml:941",
     "comment": "file browser toolbar button creating a folder"
   },
   {
     "term": "No locations found",
     "context": "No locations found",
-    "reference": "Widgets/DLocationSearch.qml:299",
+    "reference": "Widgets/DLocationSearch.qml:298",
+    "comment": ""
+  },
+  {
+    "term": "No matches",
+    "context": "No matches",
+    "reference": "FileBrowser/FilePicker.qml:669",
     "comment": ""
   },
   {
     "term": "Nothing is at this location",
     "context": "Nothing is at this location",
-    "reference": "FileBrowser/PathBar.qml:190",
+    "reference": "FileBrowser/PathBar.qml:200",
     "comment": "location bar error when the typed location does not exist"
   },
   {
     "term": "Numbers",
     "context": "Numbers",
-    "reference": "Widgets/DIconPicker.qml:38",
+    "reference": "Widgets/DIconPicker.qml:39",
     "comment": ""
   },
   {
     "term": "OK",
     "context": "OK",
-    "reference": "Widgets/DTimePicker.qml:564",
+    "reference": "Widgets/DTimePicker.qml:797",
     "comment": ""
   },
   {
     "term": "Open",
     "context": "Open",
-    "reference": "FileBrowser/FilePicker.qml:542, FileBrowser/FilePicker.qml:572",
+    "reference": "FileBrowser/FilePicker.qml:846, FileBrowser/FilePicker.qml:866",
     "comment": "file browser open button"
+  },
+  {
+    "term": "Open in large view",
+    "context": "Open in large view",
+    "reference": "FileBrowser/FilePreviewPane.qml:427",
+    "comment": "tooltip on button opening the preview in an expanded overlay"
   },
   {
     "term": "Original location",
     "context": "Original location",
-    "reference": "FileBrowser/FileColumns.qml:97",
+    "reference": "FileBrowser/FileColumns.qml:106",
     "comment": "trash list column header, where an item was deleted from"
   },
   {
     "term": "Overwrite",
     "context": "Overwrite",
-    "reference": "FileBrowser/FilePicker.qml:712",
+    "reference": "FileBrowser/FilePicker.qml:1000",
     "comment": "file browser overwrite dialog confirm button"
   },
   {
     "term": "Owner",
     "context": "Owner",
-    "reference": "FileBrowser/FileColumns.qml:89",
+    "reference": "FileBrowser/FileColumns.qml:98",
     "comment": "file list column header"
   },
   {
     "term": "PM",
     "context": "PM",
-    "reference": "Widgets/DTimePicker.qml:391, Widgets/DTimePicker.qml:403",
+    "reference": "Widgets/DTimePicker.qml:551, Widgets/DTimePicker.qml:563",
     "comment": ""
   },
   {
     "term": "Permissions",
     "context": "Permissions",
-    "reference": "FileBrowser/FileColumns.qml:91",
+    "reference": "FileBrowser/FileColumns.qml:100",
     "comment": "file list column header"
   },
   {
@@ -516,9 +594,15 @@
     "comment": ""
   },
   {
+    "term": "Primary Container",
+    "context": "Primary Container",
+    "reference": "Settings/SettingsSurfaceColorRow.qml:18",
+    "comment": "surface color option"
+  },
+  {
     "term": "Quick Access",
     "context": "Quick Access",
-    "reference": "FileBrowser/FilePicker.qml:442, FileBrowser/FileBrowserSidebar.qml:44",
+    "reference": "FileBrowser/FileBrowserSidebar.qml:44, FileBrowser/FilePicker.qml:548",
     "comment": "file browser sidebar section header"
   },
   {
@@ -536,8 +620,14 @@
   {
     "term": "Rename",
     "context": "Rename",
-    "reference": "FileBrowser/FilePicker.qml:582",
+    "reference": "FileBrowser/FilePicker.qml:876",
     "comment": "file browser item context menu action"
+  },
+  {
+    "term": "Reset to default",
+    "context": "Reset to default",
+    "reference": "Settings/SettingsRow.qml:388, Settings/SettingsRow.qml:408",
+    "comment": ""
   },
   {
     "term": "Restore",
@@ -560,7 +650,7 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "FileBrowser/FilePicker.qml:538",
+    "reference": "FileBrowser/FilePicker.qml:842",
     "comment": "file browser save button"
   },
   {
@@ -572,25 +662,37 @@
   {
     "term": "Search...",
     "context": "Search...",
-    "reference": "Widgets/DDropdown.qml:675, Widgets/DIconPicker.qml:203",
+    "reference": "FileBrowser/FilePicker.qml:600, FileBrowser/FilePicker.qml:625, Widgets/DDropdown.qml:718, Widgets/DIconPicker.qml:204",
     "comment": ""
   },
   {
     "term": "Searching...",
     "context": "Searching...",
-    "reference": "Widgets/DLocationSearch.qml:299",
+    "reference": "Widgets/DLocationSearch.qml:298",
     "comment": ""
+  },
+  {
+    "term": "Secondary Container",
+    "context": "Secondary Container",
+    "reference": "Settings/SettingsSurfaceColorRow.qml:18",
+    "comment": "surface color option"
   },
   {
     "term": "Select File",
     "context": "Select File",
-    "reference": "FileBrowser/FilePicker.qml:19, FileBrowser/FileBrowserModal.qml:20",
+    "reference": "FileBrowser/FileBrowserModal.qml:21, FileBrowser/FilePicker.qml:19",
     "comment": "default file browser window title"
+  },
+  {
+    "term": "Select all",
+    "context": "Select all",
+    "reference": "FileBrowser/FilePreviewText.qml:159",
+    "comment": "context menu action selecting all preview text"
   },
   {
     "term": "Select time",
     "context": "Select time",
-    "reference": "Widgets/DTimePicker.qml:11",
+    "reference": "Widgets/DTimePicker.qml:12",
     "comment": ""
   },
   {
@@ -600,27 +702,33 @@
     "comment": ""
   },
   {
+    "term": "Show details",
+    "context": "Show details",
+    "reference": "FileBrowser/FilePreviewPane.qml:348",
+    "comment": "tooltip on button expanding file metadata in the preview pane"
+  },
+  {
     "term": "Show hidden files",
     "context": "Show hidden files",
-    "reference": "FileBrowser/FilePicker.qml:457",
+    "reference": "FileBrowser/FilePicker.qml:633",
     "comment": "file browser toolbar toggle"
   },
   {
     "term": "Show password",
     "context": "Show password",
-    "reference": "Widgets/DTextField.qml:582",
+    "reference": "Widgets/DTextField.qml:584",
     "comment": "Accessible name for the password visibility button"
   },
   {
     "term": "Size",
     "context": "Size",
-    "reference": "FileBrowser/FileColumns.qml:83, FileBrowser/FileSortButton.qml:27",
+    "reference": "FileBrowser/FileColumns.qml:92, FileBrowser/FileSortButton.qml:28",
     "comment": "file browser sort criterion option"
   },
   {
     "term": "Sort By",
     "context": "Sort By",
-    "reference": "FileBrowser/FileSortButton.qml:121, FileBrowser/FileSortButton.qml:122",
+    "reference": "FileBrowser/FileSortButton.qml:60, FileBrowser/FileSortButton.qml:101",
     "comment": "file browser sort menu section header"
   },
   {
@@ -632,8 +740,32 @@
   {
     "term": "Status",
     "context": "Status",
-    "reference": "Widgets/DIconPicker.qml:70",
+    "reference": "Widgets/DIconPicker.qml:71",
     "comment": ""
+  },
+  {
+    "term": "Surface",
+    "context": "Surface",
+    "reference": "Settings/SettingsSurfaceColorRow.qml:18",
+    "comment": "surface color option"
+  },
+  {
+    "term": "Surface Container",
+    "context": "Surface Container",
+    "reference": "Settings/SettingsSurfaceColorRow.qml:18",
+    "comment": "surface color option"
+  },
+  {
+    "term": "Surface High",
+    "context": "Surface High",
+    "reference": "Settings/SettingsSurfaceColorRow.qml:18",
+    "comment": "surface color option"
+  },
+  {
+    "term": "Surface Highest",
+    "context": "Surface Highest",
+    "reference": "Settings/SettingsSurfaceColorRow.qml:18",
+    "comment": "surface color option"
   },
   {
     "term": "Suspend",
@@ -648,9 +780,21 @@
     "comment": ""
   },
   {
+    "term": "Switch to clock",
+    "context": "Switch to clock",
+    "reference": "Widgets/DTimePicker.qml:776",
+    "comment": "time picker input mode toggle"
+  },
+  {
+    "term": "Switch to text input",
+    "context": "Switch to text input",
+    "reference": "Widgets/DTimePicker.qml:776",
+    "comment": "time picker input mode toggle"
+  },
+  {
     "term": "System",
     "context": "System",
-    "reference": "Widgets/DIconPicker.qml:58",
+    "reference": "Widgets/DIconPicker.qml:59",
     "comment": ""
   },
   {
@@ -660,15 +804,21 @@
     "comment": "file size unit"
   },
   {
+    "term": "Tertiary Container",
+    "context": "Tertiary Container",
+    "reference": "Settings/SettingsSurfaceColorRow.qml:18",
+    "comment": "surface color option"
+  },
+  {
     "term": "This folder could not be opened",
     "context": "This folder could not be opened",
-    "reference": "FileBrowser/PathBar.qml:200, FileBrowser/FileFormat.qml:91",
+    "reference": "FileBrowser/FileFormat.qml:91, FileBrowser/PathBar.qml:210",
     "comment": "directory listing error"
   },
   {
     "term": "This folder is empty",
     "context": "This folder is empty",
-    "reference": "FileBrowser/FileBrowserView.qml:36, FileBrowser/FileViewBody.qml:30, FileBrowser/FileColumnsView.qml:542",
+    "reference": "FileBrowser/FileBrowserView.qml:38, FileBrowser/FileColumnsView.qml:564, FileBrowser/FilePicker.qml:669, FileBrowser/FileViewBody.qml:31",
     "comment": "empty directory placeholder"
   },
   {
@@ -710,7 +860,7 @@
   {
     "term": "This kind of location is not supported",
     "context": "This kind of location is not supported",
-    "reference": "FileBrowser/PathBar.qml:198",
+    "reference": "FileBrowser/PathBar.qml:208",
     "comment": "location bar error for an unknown address scheme"
   },
   {
@@ -720,39 +870,45 @@
     "comment": "relative file time, %1 is the time of day"
   },
   {
+    "term": "Tooltip",
+    "context": "Tooltip",
+    "reference": "Settings/SettingsSurfacePreview.qml:89",
+    "comment": "surface role"
+  },
+  {
     "term": "Type",
     "context": "Type",
-    "reference": "FileBrowser/FileColumns.qml:87, FileBrowser/FileSortButton.qml:37",
+    "reference": "FileBrowser/FileColumns.qml:96, FileBrowser/FileSortButton.qml:38",
     "comment": "file browser sort criterion option"
   },
   {
     "term": "Type a path, ~ or an address such as sftp://host",
     "context": "Type a path, ~ or an address such as sftp://host",
-    "reference": "FileBrowser/PathBar.qml:196",
+    "reference": "FileBrowser/PathBar.qml:206",
     "comment": "location bar error when the text is not a location"
   },
   {
     "term": "Unknown",
     "context": "Unknown",
-    "reference": "Widgets/DLocationSearch.qml:246, Widgets/DLocationSearch.qml:286",
+    "reference": "Widgets/DLocationSearch.qml:245, Widgets/DLocationSearch.qml:285",
     "comment": ""
   },
   {
     "term": "Use this folder",
     "context": "Use this folder",
-    "reference": "FileBrowser/FilePicker.qml:540",
+    "reference": "FileBrowser/FilePicker.qml:844",
     "comment": "file browser folder selection confirm button"
   },
   {
     "term": "Use ~ for your own home folder or type the full path",
     "context": "Use ~ for your own home folder or type the full path",
-    "reference": "FileBrowser/PathBar.qml:194",
+    "reference": "FileBrowser/PathBar.qml:204",
     "comment": "location bar error when another user's home was typed as ~name"
   },
   {
     "term": "Workspace",
     "context": "Workspace",
-    "reference": "Widgets/DIconPicker.qml:42",
+    "reference": "Widgets/DIconPicker.qml:43",
     "comment": ""
   },
   {
@@ -770,7 +926,7 @@
   {
     "term": "You do not have permission to view this folder",
     "context": "You do not have permission to view this folder",
-    "reference": "FileBrowser/PathBar.qml:192, FileBrowser/FileFormat.qml:87",
+    "reference": "FileBrowser/FileFormat.qml:87, FileBrowser/PathBar.qml:202",
     "comment": "directory listing error"
   },
   {

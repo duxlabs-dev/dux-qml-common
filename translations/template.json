@@ -93,7 +93,7 @@
   {
     "term": "Back",
     "translation": "",
-    "context": "tooltip on the button going to the previous location",
+    "context": "menu row that returns to the parent menu | tooltip on the button going to the previous location",
     "reference": "",
     "comment": ""
   },
@@ -122,6 +122,20 @@
     "term": "Cancel",
     "translation": "",
     "context": "file browser overwrite dialog cancel button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Cards",
+    "translation": "",
+    "context": "surface role",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Chip",
+    "translation": "",
+    "context": "surface role",
     "reference": "",
     "comment": ""
   },
@@ -175,6 +189,13 @@
     "comment": ""
   },
   {
+    "term": "Copy",
+    "translation": "",
+    "context": "context menu action copying selected preview text",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Copy path",
     "translation": "",
     "context": "file browser item context menu action",
@@ -196,9 +217,23 @@
     "comment": ""
   },
   {
+    "term": "Custom",
+    "translation": "",
+    "context": "surface color option",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Decrease",
     "translation": "",
     "context": "Accessible name for a button that decreases a numeric value",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Default",
+    "translation": "",
+    "context": "surface color option",
     "reference": "",
     "comment": ""
   },
@@ -255,6 +290,13 @@
     "term": "Enter filename...",
     "translation": "",
     "context": "file browser save filename input placeholder",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Enter time",
+    "translation": "",
+    "context": "",
     "reference": "",
     "comment": ""
   },
@@ -350,6 +392,13 @@
     "comment": ""
   },
   {
+    "term": "Hide details",
+    "translation": "",
+    "context": "tooltip on button collapsing file metadata in the preview pane",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Hide keyboard",
     "translation": "",
     "context": "",
@@ -399,6 +448,13 @@
     "comment": ""
   },
   {
+    "term": "Host",
+    "translation": "",
+    "context": "surface role",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Hour",
     "translation": "",
     "context": "",
@@ -409,6 +465,13 @@
     "term": "Increase",
     "translation": "",
     "context": "Accessible name for a button that increases a numeric value",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Inverse Surface",
+    "translation": "",
+    "context": "surface color option",
     "reference": "",
     "comment": ""
   },
@@ -451,6 +514,13 @@
     "term": "MB",
     "translation": "",
     "context": "file size unit",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Match",
+    "translation": "",
+    "context": "search results list column header, the line of text a content search found",
     "reference": "",
     "comment": ""
   },
@@ -511,6 +581,13 @@
     "comment": ""
   },
   {
+    "term": "Nested chip",
+    "translation": "",
+    "context": "surface role",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "New folder",
     "translation": "",
     "context": "file browser toolbar button creating a folder",
@@ -519,6 +596,13 @@
   },
   {
     "term": "No locations found",
+    "translation": "",
+    "context": "",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "No matches",
     "translation": "",
     "context": "",
     "reference": "",
@@ -549,6 +633,13 @@
     "term": "Open",
     "translation": "",
     "context": "file browser open button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Open in large view",
+    "translation": "",
+    "context": "tooltip on button opening the preview in an expanded overlay",
     "reference": "",
     "comment": ""
   },
@@ -602,6 +693,13 @@
     "comment": ""
   },
   {
+    "term": "Primary Container",
+    "translation": "",
+    "context": "surface color option",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Quick Access",
     "translation": "",
     "context": "file browser sidebar section header",
@@ -626,6 +724,13 @@
     "term": "Rename",
     "translation": "",
     "context": "file browser item context menu action",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Reset to default",
+    "translation": "",
+    "context": "",
     "reference": "",
     "comment": ""
   },
@@ -679,9 +784,23 @@
     "comment": ""
   },
   {
+    "term": "Secondary Container",
+    "translation": "",
+    "context": "surface color option",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Select File",
     "translation": "",
     "context": "default file browser window title",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Select all",
+    "translation": "",
+    "context": "context menu action selecting all preview text",
     "reference": "",
     "comment": ""
   },
@@ -696,6 +815,13 @@
     "term": "Shift",
     "translation": "",
     "context": "",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show details",
+    "translation": "",
+    "context": "tooltip on button expanding file metadata in the preview pane",
     "reference": "",
     "comment": ""
   },
@@ -742,6 +868,34 @@
     "comment": ""
   },
   {
+    "term": "Surface",
+    "translation": "",
+    "context": "surface color option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Surface Container",
+    "translation": "",
+    "context": "surface color option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Surface High",
+    "translation": "",
+    "context": "surface color option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Surface Highest",
+    "translation": "",
+    "context": "surface color option",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Suspend",
     "translation": "",
     "context": "",
@@ -756,6 +910,20 @@
     "comment": ""
   },
   {
+    "term": "Switch to clock",
+    "translation": "",
+    "context": "time picker input mode toggle",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Switch to text input",
+    "translation": "",
+    "context": "time picker input mode toggle",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "System",
     "translation": "",
     "context": "",
@@ -766,6 +934,13 @@
     "term": "TB",
     "translation": "",
     "context": "file size unit",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Tertiary Container",
+    "translation": "",
+    "context": "surface color option",
     "reference": "",
     "comment": ""
   },
@@ -836,6 +1011,13 @@
     "term": "Today, %1",
     "translation": "",
     "context": "relative file time, %1 is the time of day",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Tooltip",
+    "translation": "",
+    "context": "surface role",
     "reference": "",
     "comment": ""
   },
