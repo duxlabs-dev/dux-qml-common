@@ -191,8 +191,8 @@ Rectangle {
             mipmap: true
             cache: root.cacheImages
             visible: root.activeImage === staticImage && staticImage.status === Image.Ready && root.imageSource !== ""
-            sourceSize.width: Math.max(1, Math.ceil(width * Screen.devicePixelRatio))
-            sourceSize.height: Math.max(1, Math.ceil(height * Screen.devicePixelRatio))
+            sourceSize.width: Math.max(1, Math.ceil(root.width * Screen.devicePixelRatio))
+            sourceSize.height: Math.max(1, Math.ceil(root.height * Screen.devicePixelRatio))
             source: !root.shouldProbe || (root.probeSettled && !root.isAnimated) ? root.imageSource : ""
         }
     }
@@ -201,7 +201,7 @@ Rectangle {
         anchors.centerIn: parent
         width: Math.round(parent.width * 0.75)
         height: width
-        visible: (root.activeImage.status !== Image.Ready || root.imageSource === "") && root.fallbackIcon !== ""
+        visible: (root.imageSource === "" || root.activeImage.status === Image.Error || root.activeImage.status === Image.Null) && root.fallbackIcon !== ""
         iconValue: root.fallbackIcon
         iconSize: width
         iconColor: Style.surfaceVariantText
