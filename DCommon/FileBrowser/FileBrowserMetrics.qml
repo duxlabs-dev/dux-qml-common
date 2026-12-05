@@ -157,4 +157,10 @@ Singleton {
     readonly property int completionLimit: 500
 
     readonly property bool animationsEnabled: !Style.reduceMotion
+
+    property url richPreviewViewer: ""
+    property var richPreviewSupports: null
+    property var previewExpandSupports: null
+    property var previewExpandAction: null
+    property bool previewOverlayOpen: false
 }

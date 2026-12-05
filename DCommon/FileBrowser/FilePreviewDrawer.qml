@@ -252,6 +252,9 @@ Item {
 
             TapHandler {
                 onTapped: {
+                    const focused = Window.activeFocusItem;
+                    if (focused instanceof TextInput || focused instanceof TextEdit)
+                        return;
                     drawer.focusRequested();
                     drawer.body.focusBody();
                 }
