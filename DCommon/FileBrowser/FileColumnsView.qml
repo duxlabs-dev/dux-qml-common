@@ -67,6 +67,10 @@ Item {
         return currentList()?.visibleRange() ?? [0, -1];
     }
 
+    function scrollPreview(direction) {
+        trailingPreview.item?.scrollPage(direction);
+    }
+
     function logicalX(depth) {
         return depth * columnWidth;
     }
@@ -637,6 +641,8 @@ Item {
             height: strip.height
 
             Loader {
+                id: trailingPreview
+
                 x: columns.physicalX(columns.activeEnd + FileBrowserMetrics.contentSpacing, width)
                 width: Math.max(0, columns.trailingWidth - FileBrowserMetrics.contentSpacing)
                 height: lane.height
