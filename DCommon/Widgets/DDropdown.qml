@@ -23,7 +23,8 @@ FocusScope {
     property var optionIconMap: ({})
     property var optionImageMap: ({})
     property var optionColorMap: ({})
-    // Option key to font token or family, to preview fonts in the menu
+    // Option key to font token or family, to preview fonts in the menu.
+    // The menu is sized in the UI font: an icon font would widen it, and opening would load every font.
     property var optionFontMap: ({})
     // Handlers can fire mid-initialisation before this has a value, so rebuild from it, not from its inputs
     readonly property var optionKeys: {
@@ -138,7 +139,7 @@ FocusScope {
         optionTextWidth = widest;
     }
 
-    // One off-scene Text per key, laid out like its row: own font and render type, ligatures, fallback glyphs, ink overhang
+    // One off-scene Text per key, laid out like a UI-font row: render type, ligatures, fallback glyphs, ink overhang
     Instantiator {
         id: optionMetrics
         model: root.optionKeys
@@ -152,19 +153,17 @@ FocusScope {
         delegate: StyledText {
             id: optionMetric
             required property var modelData
-            // The current row renders Medium, the others Regular: fit the wider so no row elides and selecting never resizes the menu
+            // The current row renders Medium, the others Regular: fit the wider so no UI-font row elides and selecting never resizes the menu
             readonly property real rowWidth: Math.max(implicitWidth, regularMetric.implicitWidth)
-            fontToken: root.optionFontMap[modelData] ?? "ui"
             font.pixelSize: Style.fontSizeMedium
             font.weight: Style.fontWeightMedium
             wrapMode: Text.NoWrap
             text: root.labelOf(modelData)
-            // A relabel or font map change while open moves every width in place: measure once after all of them
+            // A relabel while open moves every width in place: measure once after all of them
             onRowWidthChanged: Qt.callLater(root.measureOptions)
 
             StyledText {
                 id: regularMetric
-                fontToken: optionMetric.fontToken
                 font.pixelSize: optionMetric.font.pixelSize
                 font.weight: Style.fontWeight
                 wrapMode: Text.NoWrap
