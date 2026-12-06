@@ -262,15 +262,13 @@ Flickable {
     Loader {
         parent: flickable
         anchors.fill: parent
-        anchors.topMargin: flickable.fadeTopInset
-        anchors.bottomMargin: flickable.fadeBottomInset
-        anchors.leftMargin: flickable.fadeSideInset
-        anchors.rightMargin: flickable.fadeSideInset
-        z: 1
         active: Style.scrollShadowsEnabled && flickable.fadeEdges && !flickable.horizontal && flickable.contentHeight > flickable.height + 1
         sourceComponent: DEdgeFade {
             target: flickable
             length: flickable.fadeLength
+            topInset: flickable.fadeTopInset
+            bottomInset: flickable.fadeBottomInset
+            sideInset: flickable.fadeSideInset
         }
     }
 

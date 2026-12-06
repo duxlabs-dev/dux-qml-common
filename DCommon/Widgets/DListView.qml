@@ -412,15 +412,13 @@ ListView {
     Loader {
         parent: listView
         anchors.fill: parent
-        anchors.topMargin: listView.fadeTopInset
-        anchors.bottomMargin: listView.fadeBottomInset
-        anchors.leftMargin: listView.fadeSideInset
-        anchors.rightMargin: listView.fadeSideInset
-        z: 1
         active: Style.scrollShadowsEnabled && listView.fadeEdges && listView.contentHeight > listView.height + 1
         sourceComponent: DEdgeFade {
             target: listView
             length: listView.fadeLength
+            topInset: listView.fadeTopInset
+            bottomInset: listView.fadeBottomInset
+            sideInset: listView.fadeSideInset
         }
     }
 
