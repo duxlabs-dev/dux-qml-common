@@ -19,8 +19,9 @@ Item {
     property real contrastOverride: 0.0
     property real saturationOverride: 0.0
     property bool asynchronous: true
+    property real loadScale: 1
 
-    readonly property int rasterSize: Style.iconRasterSize(size) * 2
+    readonly property int rasterSize: Paths.iconSourceSize(resolvedSource, size, Screen.devicePixelRatio, loadScale)
     readonly property bool hasCornerIcon: cornerIcon !== ""
     readonly property bool hasColorOverride: colorOverride.a > 0
     readonly property bool hasColorEffect: hasColorOverride || brightnessOverride !== 0.0 || contrastOverride !== 0.0 || saturationOverride !== 0.0
@@ -52,6 +53,7 @@ Item {
         backer.cache: true
         backer.retainWhileLoading: true
         layer.enabled: root.hasColorEffect
+        layer.textureSize: root.loadScale > 1 ? Qt.size(Math.ceil(width * root.loadScale * Screen.devicePixelRatio), Math.ceil(height * root.loadScale * Screen.devicePixelRatio)) : Qt.size(0, 0)
         layer.smooth: true
         layer.mipmap: true
         layer.effect: MultiEffect {
@@ -83,6 +85,7 @@ Item {
                 name: root.cornerIcon
                 size: root.cornerIconSize
                 color: root.cornerIconColor
+                smoothTransform: root.loadScale > 1
             }
         }
     }

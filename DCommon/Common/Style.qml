@@ -7,6 +7,7 @@ import "Surface.js" as Surface
 import "Contrast.js" as Contrast
 import "Accents.js" as Accents
 import "Tonal.js" as Tonal
+import "IconUrl.js" as IconUrl
 import Quickshell
 
 Singleton {
@@ -241,10 +242,8 @@ Singleton {
     readonly property bool pillControls: theme?.pillControls ?? true
     readonly property bool classicStyle: theme?.classicStyle ?? false
 
-    // Steps of 4 keep a raster within a few pixels of the size it is drawn at, and bound how often
-    // a size animation reloads it.
     function iconRasterSize(size) {
-        return Math.max(16, Math.ceil(size / 4) * 4);
+        return IconUrl.stepSize(size);
     }
 
     function scaledRadius(radius, limit) {

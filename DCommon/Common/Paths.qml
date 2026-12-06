@@ -50,6 +50,22 @@ Singleton {
         return iconThemeLive ? IconUrl.withRevision(url, iconThemeRevision) : url;
     }
 
+    function iconLoadSize(url, size, pixelRatio) {
+        return Math.ceil(IconUrl.loadSize(String(url || ""), size, pixelRatio));
+    }
+
+    // For an icon a transform draws up to scale times larger; a transform alone never raises the decode size.
+    function iconSourceSize(url, size, pixelRatio, scale) {
+        return IconUrl.stepSize(IconUrl.loadSize(String(url || ""), size * (scale || 1), pixelRatio));
+    }
+
+    function expandTilde(path) {
+        const text = String(path || "");
+        if (!text.startsWith("~"))
+            return text;
+        return strip(StandardPaths.standardLocations(StandardPaths.HomeLocation)[0]) + text.substring(1);
+    }
+
     function copyPathToClipboard(path) {
         if (backend)
             backend.copyPathToClipboard(path);

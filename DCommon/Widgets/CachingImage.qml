@@ -1,5 +1,6 @@
 import QtQuick
 import qs.DCommon.Common
+import "../Common/IconUrl.js" as IconUrl
 
 Item {
     id: root
@@ -141,7 +142,8 @@ Item {
         if (animate && hasAnimatedExtension(path))
             return;
         const remote = path.startsWith("http://") || path.startsWith("https://");
-        if (remote && !cacheRemote) {
+        // Only files and opted-in remote images are cached; any other URL loads as given.
+        if (!IconUrl.isFilePath(path) && !(remote && cacheRemote)) {
             staticImg.sourceSize = Qt.size(maxCacheSize, maxCacheSize);
             staticImg.source = path;
             return;

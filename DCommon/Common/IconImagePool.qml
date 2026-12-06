@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
+import "IconUrl.js" as IconUrl
 
 Singleton {
     id: root
@@ -23,7 +24,7 @@ Singleton {
         IconImage {
             required property string poolKey
             required property int poolSize
-            required property int poolBytes
+            property int poolBytes: 0
 
             anchors.fill: parent
             backer.sourceSize: Qt.size(poolSize, poolSize)
@@ -43,7 +44,6 @@ Singleton {
             item = imageComponent.createObject(shelf, {
                 poolKey: key,
                 poolSize: size,
-                poolBytes: size * size * 4,
                 source: source
             });
         }
@@ -57,6 +57,7 @@ Singleton {
             item.destroy();
             return;
         }
+        item.poolBytes = IconUrl.shelfBytes(String(item.source), item.poolSize, _appPixelRatio());
         _idle[item.poolKey] = item;
         _idleKeys.push(item.poolKey);
         _idleBytes += item.poolBytes;
@@ -67,5 +68,13 @@ Singleton {
             _idleBytes -= old.poolBytes;
             old.destroy();
         }
+    }
+
+    function _appPixelRatio() {
+        let ratio = 1;
+        const screens = Quickshell.screens;
+        for (let i = 0; i < screens.length; i++)
+            ratio = Math.max(ratio, screens[i].devicePixelRatio);
+        return ratio;
     }
 }

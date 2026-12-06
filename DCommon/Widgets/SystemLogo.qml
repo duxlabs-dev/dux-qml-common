@@ -10,6 +10,7 @@ Item {
     property string colorOverride: ""
     property real brightnessOverride: 0.5
     property real contrastOverride: 1
+    property real loadScale: 1
 
     readonly property bool hasColorOverride: colorOverride !== ""
 
@@ -22,10 +23,15 @@ Item {
         anchors.fill: parent
         visible: !root.useNerdFont
         source: Paths.themeIconUrl(root.themeLogo)
+        backer.sourceSize: {
+            const size = root.loadScale > 1 ? Paths.iconSourceSize(iconImage.source, iconImage.actualSize, Screen.devicePixelRatio, root.loadScale) : Paths.iconLoadSize(iconImage.source, iconImage.actualSize, Screen.devicePixelRatio);
+            return Qt.size(size, size);
+        }
 
         smooth: true
         asynchronous: true
         layer.enabled: hasColorOverride
+        layer.textureSize: root.loadScale > 1 ? Qt.size(Math.ceil(width * root.loadScale * Screen.devicePixelRatio), Math.ceil(height * root.loadScale * Screen.devicePixelRatio)) : Qt.size(0, 0)
 
         layer.effect: MultiEffect {
             colorization: 1
@@ -41,6 +47,7 @@ Item {
         visible: root.useNerdFont
         name: root.nerdFontIcon
         size: Math.min(root.width, root.height)
+        smoothTransform: root.loadScale > 1
         color: hasColorOverride ? colorOverride : Style.surfaceText
     }
 

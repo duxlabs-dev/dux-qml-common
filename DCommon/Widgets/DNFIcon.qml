@@ -7,6 +7,7 @@ Item {
     property string name: ""
     property int size: Style.fontSizeMedium
     property alias color: icon.color
+    property bool smoothTransform: false
 
     width: size
     height: size
@@ -156,5 +157,6 @@ Item {
         color: Style.surfaceText
         text: root.text
         antialiasing: true
+        renderType: root.smoothTransform ? Text.QtRendering : resolvedRenderType
     }
 }
