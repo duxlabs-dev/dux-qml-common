@@ -47,7 +47,7 @@ Singleton {
 
     function selectableFamilies(defaultFamily) {
         const bundled = bundledFamilies.filter(f => f !== defaultFamily);
-        const installed = Qt.fontFamilies().filter(f => !f.startsWith(".") && f !== defaultFamily && !bundled.includes(f));
+        const installed = Qt.fontFamilies().filter(f => !f.startsWith(".") && f !== defaultFamily && f !== icons && !bundled.includes(f));
         installed.sort();
         return bundled.concat(installed);
     }
