@@ -11,9 +11,7 @@ Singleton {
 
     property var backend: null
 
-    // False on a dux-qt-base without iconThemeRevision, whose icon provider fails on "?rev=".
-    readonly property bool iconThemeLive: "iconThemeRevision" in Quickshell
-    readonly property int iconThemeRevision: iconThemeLive ? Quickshell.iconThemeRevision : 0
+    readonly property int iconThemeRevision: Quickshell.iconThemeRevision
 
     readonly property bool ready: backend?.ready ?? true
     readonly property url xdgCache: backend?.xdgCache ?? StandardPaths.standardLocations(StandardPaths.GenericCacheLocation)[0]
@@ -47,7 +45,7 @@ Singleton {
         if (!iconName)
             return "";
         const url = (fallbackName ? Quickshell.iconPath(iconName, fallbackName) : Quickshell.iconPath(iconName, true)) || "";
-        return iconThemeLive ? IconUrl.withRevision(url, iconThemeRevision) : url;
+        return IconUrl.withRevision(url, iconThemeRevision);
     }
 
     function iconLoadSize(url, size, pixelRatio) {
