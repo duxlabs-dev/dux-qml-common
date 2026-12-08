@@ -24,6 +24,7 @@ Item {
             "freebsd": "\u{f08e0}",
             "nixos": "\u{f1105}",
             "ubuntu": "\u{f0548}",
+            "linuxmint": "\u{f30e}",
             "gentoo": "\u{f08e8}",
             "endeavouros": "\u{f322}",
             "manjaro": "\u{f160a}",
