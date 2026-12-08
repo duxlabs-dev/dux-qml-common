@@ -33,6 +33,45 @@ Item {
         id: mouseHover
     }
 
+    function itemAt(pointX, pointY) {
+        const contentY = pointY + background.y;
+        if (contentY < background.view.contentOrigin)
+            return null;
+        const index = background.view.indexAt(pointX, contentY);
+        return index >= 0 ? background.view.itemAtIndex(index) : null;
+    }
+
+    TapHandler {
+        id: backgroundTouch
+        acceptedDevices: PointerDevice.TouchScreen
+        longPressThreshold: 500
+
+        onPressedChanged: {
+            if (pressed && background.itemAt(point.position.x, point.position.y)) {
+                enabled = false;
+                backgroundTouchReenable.restart();
+            }
+        }
+
+        onTapped: point => {
+            if (background.itemAt(point.position.x, point.position.y))
+                return;
+            background.cleared();
+        }
+
+        onLongPressed: point => {
+            if (background.itemAt(point.position.x, point.position.y))
+                return;
+            background.contextMenuRequested(point.position.x, point.position.y);
+        }
+    }
+
+    Timer {
+        id: backgroundTouchReenable
+        interval: 700
+        onTriggered: backgroundTouch.enabled = true
+    }
+
     MouseArea {
         id: area
 
