@@ -74,8 +74,7 @@ StyledButton {
     }
 
     StateLayer {
-        // Visual only. MouseArea taps inside a Flickable do not receive
-        // synthesized touch taps; the pointer handler below does.
+        id: rowState
         acceptedButtons: Qt.NoButton
         enabled: false
         hovered: surface.hovered
@@ -84,8 +83,17 @@ StyledButton {
     }
 
     TapHandler {
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         enabled: !surface.renaming
+        longPressThreshold: 500
+
+        onPressedChanged: {
+            if (pressed)
+                rowState.pressRipple(point.position.x, point.position.y);
+            else
+                rowState.endPress();
+        }
 
         onTapped: (point, button) => {
             if (button === Qt.RightButton) {
@@ -100,6 +108,46 @@ StyledButton {
             if (button !== Qt.LeftButton || surface.view?.singleClickActivates === true)
                 return;
             surface.view.itemActivated(surface.index);
+        }
+
+        onLongPressed: point => {
+            const viewPoint = surface.mapToItem(surface.view, point.position.x, point.position.y);
+            surface.view.itemContextMenu(surface.index, viewPoint.x, viewPoint.y, Qt.keyboardModifiers());
+        }
+    }
+
+    TapHandler {
+        acceptedDevices: PointerDevice.TouchScreen
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        enabled: !surface.renaming
+        longPressThreshold: 500
+
+        onPressedChanged: {
+            if (pressed)
+                rowState.pressRipple(point.position.x, point.position.y);
+            else
+                rowState.endPress();
+        }
+
+        onTapped: (point, button) => {
+            if (button === Qt.RightButton) {
+                const viewPoint = surface.mapToItem(surface.view, point.position.x, point.position.y);
+                surface.view.itemContextMenu(surface.index, viewPoint.x, viewPoint.y, Qt.keyboardModifiers());
+                return;
+            }
+            const mods = surface.view?.touchSelection ? (Qt.keyboardModifiers() | Qt.ControlModifier) : Qt.keyboardModifiers();
+            surface.view.itemClicked(surface.index, mods);
+        }
+
+        onDoubleTapped: (point, button) => {
+            if (button !== Qt.LeftButton || surface.view?.singleClickActivates === true)
+                return;
+            surface.view.itemActivated(surface.index);
+        }
+
+        onLongPressed: point => {
+            const viewPoint = surface.mapToItem(surface.view, point.position.x, point.position.y);
+            surface.view.itemLongPressed(surface.index, viewPoint.x, viewPoint.y, Qt.keyboardModifiers());
         }
     }
 
