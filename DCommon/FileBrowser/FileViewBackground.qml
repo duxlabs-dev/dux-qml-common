@@ -29,6 +29,10 @@ Item {
     width: Math.max(view.contentWidth, view.width)
     height: Math.max(view.contentHeight, view.height)
 
+    HoverHandler {
+        id: mouseHover
+    }
+
     MouseArea {
         id: area
 
@@ -47,6 +51,8 @@ Item {
         z: 2
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         preventStealing: true
+        // Band selection is a mouse gesture; touch drags must scroll.
+        enabled: mouseHover.hovered
 
         onPressed: mouse => {
             const contentY = mouse.y + background.y;
