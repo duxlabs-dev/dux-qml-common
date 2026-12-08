@@ -74,23 +74,30 @@ StyledButton {
     }
 
     StateLayer {
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        enabled: !surface.renaming
+        // Visual only. MouseArea taps inside a Flickable do not receive
+        // synthesized touch taps; the pointer handler below does.
+        acceptedButtons: Qt.NoButton
+        enabled: false
         hovered: surface.hovered
         stateColor: surface.contentColor
         cornerRadius: surface.radius
+    }
 
-        onClicked: mouse => {
-            if (mouse.button === Qt.RightButton) {
-                const point = mapToItem(surface.view, mouse.x, mouse.y);
-                surface.view.itemContextMenu(surface.index, point.x, point.y, mouse.modifiers);
+    TapHandler {
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        enabled: !surface.renaming
+
+        onTapped: (point, button) => {
+            if (button === Qt.RightButton) {
+                const viewPoint = surface.mapToItem(surface.view, point.position.x, point.position.y);
+                surface.view.itemContextMenu(surface.index, viewPoint.x, viewPoint.y, Qt.keyboardModifiers());
                 return;
             }
-            surface.view.itemClicked(surface.index, mouse.modifiers);
+            surface.view.itemClicked(surface.index, Qt.keyboardModifiers());
         }
 
-        onDoubleClicked: mouse => {
-            if (mouse.button !== Qt.LeftButton || surface.view?.singleClickActivates === true)
+        onDoubleTapped: (point, button) => {
+            if (button !== Qt.LeftButton || surface.view?.singleClickActivates === true)
                 return;
             surface.view.itemActivated(surface.index);
         }
@@ -104,6 +111,9 @@ StyledButton {
 
     DragHandler {
         target: null
+        // Touch drags must scroll the view; only the mouse/touchpad may
+        // start a file drag-and-drop from a row.
+        acceptedDevices: PointerDevice.Mouse
         enabled: !surface.renaming && surface.view?.dragEnabled === true
         onActiveChanged: {
             if (!active)

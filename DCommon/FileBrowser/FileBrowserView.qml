@@ -368,8 +368,13 @@ FocusScope {
                 anchors.fill: parent
                 anchors.rightMargin: drawer.width
 
+                HoverHandler {
+                    id: paneHover
+                }
+
                 MouseArea {
                     anchors.fill: parent
+                    enabled: paneHover.hovered
                     onPressed: mouse => {
                         const point = mapToItem(viewBody, mouse.x, mouse.y);
                         viewBody.beginBand(point.x, point.y, mouse.modifiers);
@@ -586,6 +591,9 @@ FocusScope {
 
         TapHandler {
             acceptedButtons: Qt.BackButton | Qt.ForwardButton
+            // Mouse-only: the full-pane overlay must not become the touch
+            // target, or every single-finger gesture is swallowed here.
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
             gesturePolicy: TapHandler.WithinBounds
             onTapped: (point, button) => {
                 root.focusRequested();
