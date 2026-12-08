@@ -29,10 +29,6 @@ Item {
     width: Math.max(view.contentWidth, view.width)
     height: Math.max(view.contentHeight, view.height)
 
-    HoverHandler {
-        id: mouseHover
-    }
-
     function itemAt(pointX, pointY) {
         const contentY = pointY + background.y;
         if (contentY < background.view.contentOrigin)
@@ -87,11 +83,11 @@ Item {
         y: background.y
         width: background.width
         height: background.height
-        z: 2
+        // Below the delegates: rows own their clicks, this area only sees
+        // empty space (the press still grabs the pointer for banding).
+        z: -1
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         preventStealing: true
-        // Band selection is a mouse gesture; touch drags must scroll.
-        enabled: mouseHover.hovered
 
         onPressed: mouse => {
             // Touch-synthesized mouse events belong to the row touch handlers.
