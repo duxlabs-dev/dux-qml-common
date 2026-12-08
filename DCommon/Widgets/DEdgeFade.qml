@@ -1,158 +1,88 @@
 import QtQuick
-import Quickshell
 import qs.DCommon.Common
-import "../Common/Surface.js" as Surface
 
 Item {
     id: root
 
     required property Flickable target
     property real length: Style.spacingXL
+    property real topInset: 0
+    property real bottomInset: 0
+    property real sideInset: 0
 
-    property var backdropHosts: []
-    readonly property var hostWindow: QsWindow.window
-    readonly property color color: {
-        const paints = [];
-        for (const host of backdropHosts)
-            addPaint(paints, paintOf(host), !paintsOwnColor(host));
-        if (hostWindow)
-            addPaint(paints, hostWindow.surfaceColor ?? hostWindow.backgroundColor ?? hostWindow.color, true);
-        const flat = Surface.composite(paints);
-        if (flat.a > 0)
-            return Qt.rgba(flat.r, flat.g, flat.b, flat.a);
-        return Surface.isFloatingWindow(target) ? Style.floatingWindowSurface : Style.hostSurface;
+    readonly property real pixelRatio: Window.window?.devicePixelRatio ?? Screen.devicePixelRatio
+    // Where the view starts within a device pixel: the texture is filled on the window's grid.
+    // An ancestor moving the view signals nothing, so this is read again on scroll, move and resize
+    readonly property point phase: {
+        void [target.contentY, target.x, target.y, target.width, target.height];
+        const at = target.mapToItem(null, 0, 0);
+        return Qt.point(within(at.x), within(at.y));
     }
-    readonly property color clear: Style.withAlpha(color, 0)
+    readonly property size texels: Qt.size(Math.max(1, Math.ceil(phase.x + target.width * pixelRatio - 0.01)), Math.max(1, Math.ceil(phase.y + target.height * pixelRatio - 0.01)))
+    // OpenGL textures are filled upside down, which flips how an edge through pixel centres rounds
+    readonly property real tie: GraphicsInfo.api === GraphicsInfo.OpenGL ? 0.01 / pixelRatio : 0
+    readonly property real sigma: length * pixelRatio * 0.2
     readonly property real topStrength: Math.min(1, Math.max(0, (target.contentY - target.originY) / length))
     readonly property real bottomStrength: Math.min(1, Math.max(0, (target.originY + target.contentHeight - target.height - target.contentY) / length))
+    readonly property vector2d strength: foot - head < 2 ? Qt.vector2d(0, 0) : Qt.vector2d(topStrength, bottomStrength)
+    readonly property real side: Math.floor(phase.x + sideInset * pixelRatio)
+    readonly property real head: Math.floor(phase.y + topInset * pixelRatio)
+    readonly property real foot: Math.ceil(phase.y + (target.height - bottomInset) * pixelRatio - 0.01)
+    readonly property real rows: Math.max(1, Math.min(Math.round(length * pixelRatio), Math.floor((foot - head) / 2)))
+    readonly property vector4d band: Qt.vector4d(side, head, foot - rows, rows)
 
-    function addPaint(paints, paint, declared) {
-        if (!paint || paint.a <= 0)
-            return;
-        const below = paints[paints.length - 1];
-        if (declared && below && Qt.colorEqual(paint, below))
-            return;
-        paints.push(paint);
+    function within(position) {
+        const pixels = Math.round(position * pixelRatio * 64) / 64;
+        return pixels - Math.floor(pixels);
     }
 
-    function paintsOwnColor(host) {
-        return host instanceof Rectangle && host.color.a > 0;
+    ShaderEffectSource {
+        id: content
+
+        sourceItem: root.target.contentItem
+        sourceRect: Qt.rect(root.target.contentX + picture.x, root.target.contentY + picture.y - root.tie, picture.width, picture.height)
+        textureSize: root.texels
+        // Without a working shader the content stays as it is
+        hideSource: GraphicsInfo.api !== GraphicsInfo.Software && picture.status !== ShaderEffect.Error
+        visible: false
     }
 
-    function paintOf(host) {
-        if (!host?.visible)
-            return null;
-        if (paintsOwnColor(host))
-            return Style.withAlpha(host.color, host.color.a * host.opacity);
-        return host.surfaceColor ?? host.backgroundColor ?? null;
+    // Both bands blurred down their columns; the picture blurs them along their rows
+    ShaderEffect {
+        id: bands
+
+        readonly property ShaderEffectSource source: content
+        readonly property ShaderEffectSource soft: content
+        readonly property real columns: 1
+        readonly property real sigma: root.sigma
+        readonly property size texels: root.texels
+        readonly property vector2d strength: root.strength
+        readonly property vector4d band: root.band
+
+        width: picture.width - 2 * root.side / root.pixelRatio
+        height: 2 * root.rows / root.pixelRatio
+        visible: false
+        layer.enabled: true
+        layer.smooth: true
+        layer.textureSize: Qt.size(root.texels.width - 2 * root.side, 2 * root.rows)
+        fragmentShader: picture.fragmentShader
     }
 
-    function declaresSurface(item) {
-        return item.surfaceColor !== undefined || item.backgroundColor !== undefined;
-    }
+    ShaderEffect {
+        id: picture
 
-    function covers(item) {
-        const area = item.mapFromItem(root, 0, 0, root.width, root.height);
-        return area.x >= -1 && area.y >= -1 && area.x + area.width <= item.width + 1 && area.y + area.height <= item.height + 1;
-    }
+        readonly property ShaderEffectSource source: content
+        readonly property ShaderEffect soft: bands
+        readonly property real columns: 0
+        readonly property real sigma: root.sigma
+        readonly property size texels: root.texels
+        readonly property vector2d strength: root.strength
+        readonly property vector4d band: root.band
 
-    function rectanglesBehind(node) {
-        const siblings = node.parent.children;
-        const behind = [];
-        let nodePassed = false;
-        for (let i = 0; i < siblings.length; i++) {
-            const sibling = siblings[i];
-            if (sibling === node) {
-                nodePassed = true;
-                continue;
-            }
-            if (!(sibling instanceof Rectangle) || sibling.gradient)
-                continue;
-            if (sibling.z > node.z || (sibling.z === node.z && nodePassed))
-                continue;
-            if (!covers(sibling))
-                continue;
-            behind.push({
-                item: sibling,
-                order: i
-            });
-        }
-        behind.sort((a, b) => b.item.z - a.item.z || b.order - a.order);
-        return behind.map(entry => entry.item);
-    }
-
-    function resolveBackdropHosts() {
-        const hosts = [];
-        for (let node = target; node.parent; node = node.parent) {
-            const parent = node.parent;
-            hosts.push(...rectanglesBehind(node));
-            if (parent instanceof Rectangle ? !parent.gradient : declaresSurface(parent))
-                hosts.push(parent);
-        }
-        return hosts;
-    }
-
-    function refresh() {
-        backdropHosts = resolveBackdropHosts();
-    }
-
-    Component.onCompleted: {
-        refresh();
-        settle.restart();
-    }
-    onWidthChanged: settle.restart()
-    onHeightChanged: settle.restart()
-    onVisibleChanged: settle.restart()
-
-    Timer {
-        id: settle
-        interval: 0
-        onTriggered: root.refresh()
-    }
-
-    Connections {
-        target: root.target
-
-        function onParentChanged() {
-            settle.restart();
-        }
-    }
-
-    Rectangle {
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: root.length
-        opacity: root.topStrength
-        visible: opacity > 0
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: root.color
-            }
-            GradientStop {
-                position: 1
-                color: root.clear
-            }
-        }
-    }
-
-    Rectangle {
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: root.length
-        opacity: root.bottomStrength
-        visible: opacity > 0
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: root.clear
-            }
-            GradientStop {
-                position: 1
-                color: root.color
-            }
-        }
+        x: -root.phase.x / root.pixelRatio
+        y: -root.phase.y / root.pixelRatio
+        width: root.texels.width / root.pixelRatio
+        height: root.texels.height / root.pixelRatio
+        fragmentShader: Qt.resolvedUrl("../Shaders/qsb/edge_blur.frag.qsb")
     }
 }

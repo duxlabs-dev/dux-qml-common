@@ -236,15 +236,13 @@ GridView {
     Loader {
         parent: gridView
         anchors.fill: parent
-        anchors.topMargin: gridView.fadeTopInset
-        anchors.bottomMargin: gridView.fadeBottomInset
-        anchors.leftMargin: gridView.fadeSideInset
-        anchors.rightMargin: gridView.fadeSideInset
-        z: 1
         active: Style.scrollShadowsEnabled && gridView.fadeEdges && gridView.contentHeight > gridView.height + 1
         sourceComponent: DEdgeFade {
             target: gridView
             length: gridView.fadeLength
+            topInset: gridView.fadeTopInset
+            bottomInset: gridView.fadeBottomInset
+            sideInset: gridView.fadeSideInset
         }
     }
 
