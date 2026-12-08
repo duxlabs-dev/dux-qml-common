@@ -17,14 +17,12 @@ Flickable {
     property bool horizontal: false
     property bool fadeEdges: true
     property real fadeLength: Style.spacingXL
-    property real fadeTopInset: 0
-    property real fadeBottomInset: 0
-    property real fadeSideInset: 0
-    readonly property real revealInsetTop: fadeEdges && Style.scrollShadowsEnabled ? fadeTopInset + fadeLength : 0
-    readonly property real revealInsetBottom: fadeEdges && Style.scrollShadowsEnabled ? fadeBottomInset + fadeLength : 0
+    readonly property real fadeInset: fadeEdges && Style.scrollShadowsEnabled ? fadeLength : 0
+    // Space at the view's top that the fade or something drawn over it covers
+    property real revealInsetTop: fadeInset
 
     function revealRange(top, bottom) {
-        contentY = Reveal.contentYFor(flickable, top, bottom, revealInsetTop, revealInsetBottom);
+        contentY = Reveal.contentYFor(flickable, top, bottom, revealInsetTop);
     }
     property real mouseWheelSpeed: Scroll.mouseWheelSpeed
     property bool wheelEnabled: true
@@ -254,24 +252,13 @@ Flickable {
         }
     }
 
+    DTopFade {
+        view: flickable
+    }
+
     DTouchPressDelay {
         id: touchPressDelay
         parent: flickable
-    }
-
-    Loader {
-        parent: flickable
-        anchors.fill: parent
-        anchors.topMargin: flickable.fadeTopInset
-        anchors.bottomMargin: flickable.fadeBottomInset
-        anchors.leftMargin: flickable.fadeSideInset
-        anchors.rightMargin: flickable.fadeSideInset
-        z: 1
-        active: Style.scrollShadowsEnabled && flickable.fadeEdges && !flickable.horizontal && flickable.contentHeight > flickable.height + 1
-        sourceComponent: DEdgeFade {
-            target: flickable
-            length: flickable.fadeLength
-        }
     }
 
     ScrollBar.vertical: DScrollbar {

@@ -14,14 +14,12 @@ ListView {
     property bool showScrollBar: true
     property bool fadeEdges: true
     property real fadeLength: Style.spacingXL
-    property real fadeTopInset: 0
-    property real fadeBottomInset: 0
-    property real fadeSideInset: 0
-    readonly property real revealInsetTop: fadeEdges && Style.scrollShadowsEnabled ? fadeTopInset + fadeLength : 0
-    readonly property real revealInsetBottom: fadeEdges && Style.scrollShadowsEnabled ? fadeBottomInset + fadeLength : 0
+    readonly property real fadeInset: fadeEdges && Style.scrollShadowsEnabled ? fadeLength : 0
+    // Space at the view's top that the fade or something drawn over it covers
+    property real revealInsetTop: fadeInset
 
     function revealRange(top, bottom) {
-        contentY = Reveal.contentYFor(listView, top, bottom, revealInsetTop, revealInsetBottom);
+        contentY = Reveal.contentYFor(listView, top, bottom, revealInsetTop);
     }
 
     function resetScroll() {
@@ -34,7 +32,7 @@ ListView {
         const item = itemAtIndex(index);
         if (!item)
             return;
-        contentY = Reveal.contentYFor(listView, item.y, item.y + item.height, revealInsetTop, revealInsetBottom);
+        contentY = Reveal.contentYFor(listView, item.y, item.y + item.height, revealInsetTop);
     }
     property real mouseWheelSpeed: Scroll.mouseWheelSpeed
     property Flickable sidewaysTarget: null
@@ -404,24 +402,13 @@ ListView {
         }
     }
 
+    DTopFade {
+        view: listView
+    }
+
     DTouchPressDelay {
         id: touchPressDelay
         parent: listView
-    }
-
-    Loader {
-        parent: listView
-        anchors.fill: parent
-        anchors.topMargin: listView.fadeTopInset
-        anchors.bottomMargin: listView.fadeBottomInset
-        anchors.leftMargin: listView.fadeSideInset
-        anchors.rightMargin: listView.fadeSideInset
-        z: 1
-        active: Style.scrollShadowsEnabled && listView.fadeEdges && listView.contentHeight > listView.height + 1
-        sourceComponent: DEdgeFade {
-            target: listView
-            length: listView.fadeLength
-        }
     }
 
     ScrollBar.vertical: DScrollbar {

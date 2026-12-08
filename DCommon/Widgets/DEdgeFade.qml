@@ -1,157 +1,102 @@
 import QtQuick
-import Quickshell
 import qs.DCommon.Common
-import "../Common/Surface.js" as Surface
 
+// A strip of what a view has scrolled past, blurred and dissolved toward the strip's top.
+// Sits right above a clipping view, declared before whatever floats over that space. DTopFade puts one inside any view
 Item {
     id: root
 
     required property Flickable target
-    property real length: Style.spacingXL
+    // Inside the view the strip covers rows still in view, so it comes in over the first stretch scrolled
+    property bool inside: false
+    readonly property bool painting: loader.item?.painting ?? false
 
-    property var backdropHosts: []
-    readonly property var hostWindow: QsWindow.window
-    readonly property color color: {
-        const paints = [];
-        for (const host of backdropHosts)
-            addPaint(paints, paintOf(host), !paintsOwnColor(host));
-        if (hostWindow)
-            addPaint(paints, hostWindow.surfaceColor ?? hostWindow.backgroundColor ?? hostWindow.color, true);
-        const flat = Surface.composite(paints);
-        if (flat.a > 0)
-            return Qt.rgba(flat.r, flat.g, flat.b, flat.a);
-        return Surface.isFloatingWindow(target) ? Style.floatingWindowSurface : Style.hostSurface;
-    }
-    readonly property color clear: Style.withAlpha(color, 0)
-    readonly property real topStrength: Math.min(1, Math.max(0, (target.contentY - target.originY) / length))
-    readonly property real bottomStrength: Math.min(1, Math.max(0, (target.originY + target.contentHeight - target.height - target.contentY) / length))
+    Loader {
+        id: loader
 
-    function addPaint(paints, paint, declared) {
-        if (!paint || paint.a <= 0)
-            return;
-        const below = paints[paints.length - 1];
-        if (declared && below && Qt.colorEqual(paint, below))
-            return;
-        paints.push(paint);
-    }
+        anchors.fill: parent
+        // A scrolled page kept out of sight must not hold its textures
+        active: Style.scrollShadowsEnabled && root.visible && root.height > 0 && root.target.contentY > root.target.originY
+        sourceComponent: Item {
+            id: strip
 
-    function paintsOwnColor(host) {
-        return host instanceof Rectangle && host.color.a > 0;
-    }
-
-    function paintOf(host) {
-        if (!host?.visible)
-            return null;
-        if (paintsOwnColor(host))
-            return Style.withAlpha(host.color, host.color.a * host.opacity);
-        return host.surfaceColor ?? host.backgroundColor ?? null;
-    }
-
-    function declaresSurface(item) {
-        return item.surfaceColor !== undefined || item.backgroundColor !== undefined;
-    }
-
-    function covers(item) {
-        const area = item.mapFromItem(root, 0, 0, root.width, root.height);
-        return area.x >= -1 && area.y >= -1 && area.x + area.width <= item.width + 1 && area.y + area.height <= item.height + 1;
-    }
-
-    function rectanglesBehind(node) {
-        const siblings = node.parent.children;
-        const behind = [];
-        let nodePassed = false;
-        for (let i = 0; i < siblings.length; i++) {
-            const sibling = siblings[i];
-            if (sibling === node) {
-                nodePassed = true;
-                continue;
+            readonly property real pixelRatio: Window.window?.devicePixelRatio ?? Screen.devicePixelRatio
+            // The strip in device pixels, ending on the pixel row where the view's clip starts.
+            // An ancestor moving it signals nothing, so this is read again on scroll, move and resize
+            readonly property rect grid: {
+                void [root.target.contentY, root.target.contentX, root.target.x, root.target.y, root.x, root.y, width, height];
+                const at = mapToItem(null, 0, 0);
+                const left = Math.floor(snap(at.x * pixelRatio));
+                const right = Math.ceil(snap((at.x + width) * pixelRatio) - 0.01);
+                const seam = Math.round(snap((at.y + height) * pixelRatio));
+                const rows = Math.max(1, Math.round(height * pixelRatio));
+                return Qt.rect(left / pixelRatio - at.x, (seam - rows) / pixelRatio - at.y, Math.max(1, right - left), rows);
             }
-            if (!(sibling instanceof Rectangle) || sibling.gradient)
-                continue;
-            if (sibling.z > node.z || (sibling.z === node.z && nodePassed))
-                continue;
-            if (!covers(sibling))
-                continue;
-            behind.push({
-                item: sibling,
-                order: i
-            });
-        }
-        behind.sort((a, b) => b.item.z - a.item.z || b.order - a.order);
-        return behind.map(entry => entry.item);
-    }
+            readonly property size texels: Qt.size(grid.width, grid.height)
+            // OpenGL textures are filled upside down, which flips how an edge through pixel centres rounds
+            readonly property real tie: GraphicsInfo.api === GraphicsInfo.OpenGL ? 0.01 / pixelRatio : 0
+            readonly property real strength: root.inside ? Math.min(1, (root.target.contentY - root.target.originY) / root.height) : 1
+            readonly property real sigma: texels.height * 0.16 * strength
+            readonly property bool painting: GraphicsInfo.api !== GraphicsInfo.Software && picture.status !== ShaderEffect.Error
 
-    function resolveBackdropHosts() {
-        const hosts = [];
-        for (let node = target; node.parent; node = node.parent) {
-            const parent = node.parent;
-            hosts.push(...rectanglesBehind(node));
-            if (parent instanceof Rectangle ? !parent.gradient : declaresSurface(parent))
-                hosts.push(parent);
-        }
-        return hosts;
-    }
-
-    function refresh() {
-        backdropHosts = resolveBackdropHosts();
-    }
-
-    Component.onCompleted: {
-        refresh();
-        settle.restart();
-    }
-    onWidthChanged: settle.restart()
-    onHeightChanged: settle.restart()
-    onVisibleChanged: settle.restart()
-
-    Timer {
-        id: settle
-        interval: 0
-        onTriggered: root.refresh()
-    }
-
-    Connections {
-        target: root.target
-
-        function onParentChanged() {
-            settle.restart();
-        }
-    }
-
-    Rectangle {
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: root.length
-        opacity: root.topStrength
-        visible: opacity > 0
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: root.color
+            function snap(pixels) {
+                return Math.round(pixels * 64) / 64;
             }
-            GradientStop {
-                position: 1
-                color: root.clear
-            }
-        }
-    }
 
-    Rectangle {
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: root.length
-        opacity: root.bottomStrength
-        visible: opacity > 0
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: root.clear
+            // An item view builds no delegates outside itself unless told to
+            Binding {
+                target: root.target
+                property: "displayMarginBeginning"
+                value: root.height
+                when: root.target.displayMarginBeginning !== undefined
             }
-            GradientStop {
-                position: 1
-                color: root.color
+
+            ShaderEffectSource {
+                id: content
+
+                readonly property point origin: {
+                    void [strip.grid, root.target.contentX, root.target.contentY];
+                    return root.target.contentItem.mapFromItem(strip, strip.grid.x, strip.grid.y);
+                }
+
+                sourceItem: root.target.contentItem
+                sourceRect: Qt.rect(origin.x, origin.y - strip.tie, picture.width, picture.height)
+                textureSize: strip.texels
+                visible: false
+            }
+
+            ShaderEffect {
+                id: columnPass
+
+                readonly property ShaderEffectSource source: content
+                readonly property real columns: 1
+                readonly property real sigma: strip.sigma
+                readonly property real strength: strip.strength
+                readonly property size texels: strip.texels
+
+                width: picture.width
+                height: picture.height
+                visible: false
+                layer.enabled: true
+                layer.smooth: true
+                layer.textureSize: strip.texels
+                fragmentShader: picture.fragmentShader
+            }
+
+            ShaderEffect {
+                id: picture
+
+                readonly property ShaderEffect source: columnPass
+                readonly property real columns: 0
+                readonly property real sigma: strip.sigma
+                readonly property real strength: strip.strength
+                readonly property size texels: strip.texels
+
+                x: strip.grid.x
+                y: strip.grid.y
+                width: strip.grid.width / strip.pixelRatio
+                height: strip.grid.height / strip.pixelRatio
+                fragmentShader: Qt.resolvedUrl("../Shaders/qsb/edge_blur.frag.qsb")
             }
         }
     }

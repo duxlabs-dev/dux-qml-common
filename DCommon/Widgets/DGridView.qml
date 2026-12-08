@@ -17,14 +17,12 @@ GridView {
     property bool showScrollBar: true
     property bool fadeEdges: true
     property real fadeLength: Style.spacingXL
-    property real fadeTopInset: 0
-    property real fadeBottomInset: 0
-    property real fadeSideInset: 0
-    readonly property real revealInsetTop: fadeEdges && Style.scrollShadowsEnabled ? fadeTopInset + fadeLength : 0
-    readonly property real revealInsetBottom: fadeEdges && Style.scrollShadowsEnabled ? fadeBottomInset + fadeLength : 0
+    readonly property real fadeInset: fadeEdges && Style.scrollShadowsEnabled ? fadeLength : 0
+    // Space at the view's top that the fade or something drawn over it covers
+    property real revealInsetTop: fadeInset
 
     function revealRange(top, bottom) {
-        contentY = Reveal.contentYFor(gridView, top, bottom, revealInsetTop, revealInsetBottom);
+        contentY = Reveal.contentYFor(gridView, top, bottom, revealInsetTop);
     }
 
     function revealIndex(index) {
@@ -32,7 +30,7 @@ GridView {
         const item = itemAtIndex(index);
         if (!item)
             return;
-        contentY = Reveal.contentYFor(gridView, item.y, item.y + item.height, revealInsetTop, revealInsetBottom);
+        contentY = Reveal.contentYFor(gridView, item.y, item.y + item.height, revealInsetTop);
     }
     property real mouseWheelSpeed: Scroll.mouseWheelSpeed
 
@@ -228,24 +226,13 @@ GridView {
         }
     }
 
+    DTopFade {
+        view: gridView
+    }
+
     DTouchPressDelay {
         id: touchPressDelay
         parent: gridView
-    }
-
-    Loader {
-        parent: gridView
-        anchors.fill: parent
-        anchors.topMargin: gridView.fadeTopInset
-        anchors.bottomMargin: gridView.fadeBottomInset
-        anchors.leftMargin: gridView.fadeSideInset
-        anchors.rightMargin: gridView.fadeSideInset
-        z: 1
-        active: Style.scrollShadowsEnabled && gridView.fadeEdges && gridView.contentHeight > gridView.height + 1
-        sourceComponent: DEdgeFade {
-            target: gridView
-            length: gridView.fadeLength
-        }
     }
 
     ScrollBar.vertical: DScrollbar {

@@ -36,10 +36,8 @@ DFlickable {
     interactive: !embedded
     wheelEnabled: !embedded
     showScrollBar: !embedded
-    fadeEdges: !embedded
     contentHeight: column.height + Style.spacingXL
     contentWidth: width
-    fadeSideInset: (width - column.width) / 2
 
     Binding {
         target: root.embedHost
