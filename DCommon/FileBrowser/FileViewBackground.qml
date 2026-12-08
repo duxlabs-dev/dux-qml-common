@@ -94,15 +94,21 @@ Item {
         enabled: mouseHover.hovered
 
         onPressed: mouse => {
-            const contentY = mouse.y + background.y;
-            const index = background.view.indexAt(mouse.x, contentY);
-            const item = background.view.itemAtIndex(index);
-            const point = item ? mapToItem(item, mouse.x, mouse.y) : null;
-            if (contentY < background.view.contentOrigin || (item && item.containsContent(point.x, point.y))) {
+            // Touch-synthesized mouse events belong to the row touch handlers.
+            if (mouse.source !== Qt.MouseEventNotSynthesized) {
                 mouse.accepted = false;
                 return;
             }
-            pressedIndex = item?.contains(point) ? index : -1;
+            const contentY = mouse.y + background.y;
+            const index = background.view.indexAt(mouse.x, contentY);
+            const item = background.view.itemAtIndex(index);
+            // Row clicks go to that row's input handlers; the background only
+            // bands/clears empty space.
+            if (contentY < background.view.contentOrigin || item) {
+                mouse.accepted = false;
+                return;
+            }
+            pressedIndex = -1;
             secondClick = false;
             if (mouse.button === Qt.RightButton)
                 return;

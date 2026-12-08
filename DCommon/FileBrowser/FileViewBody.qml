@@ -363,21 +363,27 @@ FocusScope {
             return;
         selection.keyboardCursor = false;
         if (!multiSelect) {
+            touchSelection = false;
             selection.select(entry.path);
             return;
         }
         if (singleClickActivates && modifiers === Qt.NoModifier) {
+            touchSelection = false;
             activate(index);
             return;
         }
         if ((modifiers & Qt.ShiftModifier) !== 0) {
+            touchSelection = false;
             selection.extendTo(directory.entries, index);
             return;
         }
         if ((modifiers & Qt.ControlModifier) !== 0) {
+            // Touch taps in touch-selection mode arrive with Ctrl and keep the
+            // mode; a real mouse/keyboard Ctrl+click also toggles.
             selection.toggle(entry.path);
             return;
         }
+        touchSelection = false;
         selection.select(entry.path);
     }
 
