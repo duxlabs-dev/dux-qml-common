@@ -83,9 +83,10 @@ Item {
         y: background.y
         width: background.width
         height: background.height
-        // Below the delegates: rows own their clicks, this area only sees
-        // empty space (the press still grabs the pointer for banding).
-        z: -1
+        // Above the delegates so a drag that starts on a row's padding bands
+        // instead of clicking; presses on row content are rejected and reach
+        // the row's own handlers.
+        z: 2
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         preventStealing: true
 
@@ -98,13 +99,12 @@ Item {
             const contentY = mouse.y + background.y;
             const index = background.view.indexAt(mouse.x, contentY);
             const item = background.view.itemAtIndex(index);
-            // Row clicks go to that row's input handlers; the background only
-            // bands/clears empty space.
-            if (contentY < background.view.contentOrigin || item) {
+            const point = item ? mapToItem(item, mouse.x, mouse.y) : null;
+            if (contentY < background.view.contentOrigin || (item && item.containsContent(point.x, point.y))) {
                 mouse.accepted = false;
                 return;
             }
-            pressedIndex = -1;
+            pressedIndex = item?.contains(point) ? index : -1;
             secondClick = false;
             if (mouse.button === Qt.RightButton)
                 return;
