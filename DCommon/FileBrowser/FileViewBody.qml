@@ -373,18 +373,22 @@ FocusScope {
         selection.keyboardCursor = false;
         switch (ClickIntent.resolve(entry, multiSelect, singleClickActivates, modifiers)) {
         case ClickIntent.Intent.activate:
+            touchSelection = false;
             activate(index);
             return;
         case ClickIntent.Intent.extend:
+            touchSelection = false;
             selection.extendTo(directory.entries, index);
             return;
         case ClickIntent.Intent.toggle:
+            // Touch taps in touch-selection mode arrive with Ctrl and keep the
+            // mode; a real mouse/keyboard Ctrl+click also toggles.
             selection.toggle(entry.path);
             return;
         default:
+            touchSelection = false;
             selection.select(entry.path);
         }
-    }
 
     function moveTo(target, modifiers) {
         view?.revealIndex(target);
