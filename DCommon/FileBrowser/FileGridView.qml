@@ -8,6 +8,7 @@ DGridView {
     id: grid
 
     property SelectionModel selection: null
+    property bool touchSelection: false
     property real iconSize: FileBrowserMetrics.gridIconSizes[FileBrowserMetrics.defaultGridZoom]
     property string renamingPath: ""
     property var cutSet: ({})
@@ -26,6 +27,7 @@ DGridView {
     signal itemActivated(int index)
     signal itemMiddleClicked(int index)
     signal itemContextMenu(int index, real pointX, real pointY, int modifiers)
+    signal itemLongPressed(int index, real pointX, real pointY, int modifiers)
     signal itemDragStarted(int index)
     signal itemDropped(int index, var drop)
     signal itemSpringLoaded(int index)

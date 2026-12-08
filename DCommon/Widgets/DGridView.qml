@@ -40,7 +40,8 @@ GridView {
     maximumFlickVelocity: Scroll.maximumFlickVelocity
     boundsBehavior: Flickable.StopAtBounds
     boundsMovement: Flickable.FollowBoundsBehavior
-    pressDelay: touchPressDelay.pressDelay
+    // See DListView: a delayed press targets the wrong delegate on touch.
+    pressDelay: 0
     flickableDirection: Flickable.VerticalFlick
 
     onMovementStarted: {
@@ -226,11 +227,6 @@ GridView {
                 momentumVelocity = 0;
             }
         }
-    }
-
-    DTouchPressDelay {
-        id: touchPressDelay
-        parent: gridView
     }
 
     Loader {

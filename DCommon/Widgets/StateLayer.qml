@@ -72,6 +72,10 @@ MouseArea {
         _ripple.trigger(x, y, true);
     }
 
+    function endPress() {
+        _ripple?.release();
+    }
+
     onDisabledChanged: {
         if (disabled)
             _ripple?.stop();

@@ -129,7 +129,11 @@ ListView {
     maximumFlickVelocity: Scroll.maximumFlickVelocity
     boundsBehavior: Flickable.StopAtBounds
     boundsMovement: Flickable.FollowBoundsBehavior
-    pressDelay: touchPressDelay.pressDelay
+    // QQuickItemView's delayed press re-delivers a touch tap to a delegate
+    // above the finger (the delay is toggled mid-press by DTouchPressDelay).
+    // Delegates cancel their tap when the Flickable steals the drag, so a
+    // zero delay still scrolls on touch and taps the touched row.
+    pressDelay: 0
     flickableDirection: Flickable.VerticalFlick
 
     // A released delegate keeps painting at its old spot until deleteLater runs; Qt marks it with index -1.
@@ -402,11 +406,6 @@ ListView {
                 momentumVelocity = 0;
             }
         }
-    }
-
-    DTouchPressDelay {
-        id: touchPressDelay
-        parent: listView
     }
 
     Loader {

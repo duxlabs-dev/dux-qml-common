@@ -74,6 +74,8 @@ StyledButton {
     }
 
     StateLayer {
+        id: rowState
+
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         enabled: !surface.renaming
         hovered: surface.hovered
@@ -81,18 +83,57 @@ StyledButton {
         cornerRadius: surface.radius
 
         onClicked: mouse => {
+            // Touch taps arrive here as synthesized mouse events; real mouse
+            // and touchpad clicks carry their own modifiers.
+            const synthetic = mouse.source !== Qt.MouseEventNotSynthesized;
             if (mouse.button === Qt.RightButton) {
                 const point = mapToItem(surface.view, mouse.x, mouse.y);
-                surface.view.itemContextMenu(surface.index, point.x, point.y, mouse.modifiers);
+                surface.view.itemContextMenu(surface.index, point.x, point.y, synthetic ? Qt.NoModifier : mouse.modifiers);
                 return;
             }
-            surface.view.itemClicked(surface.index, mouse.modifiers);
+            const mods = synthetic ? (surface.view?.touchSelection ? Qt.ControlModifier : Qt.NoModifier) : mouse.modifiers;
+            surface.view.itemClicked(surface.index, mods);
         }
 
         onDoubleClicked: mouse => {
             if (mouse.button !== Qt.LeftButton || surface.view?.singleClickActivates === true)
                 return;
             surface.view.itemActivated(surface.index);
+        }
+    }
+
+    TapHandler {
+        acceptedDevices: PointerDevice.TouchScreen
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        enabled: !surface.renaming
+        longPressThreshold: 500
+
+        onPressedChanged: {
+            if (pressed)
+                rowState.pressRipple(point.position.x, point.position.y);
+            else
+                rowState.endPress();
+        }
+
+        onTapped: (point, button) => {
+            if (button === Qt.RightButton) {
+                const viewPoint = surface.mapToItem(surface.view, point.position.x, point.position.y);
+                surface.view.itemContextMenu(surface.index, viewPoint.x, viewPoint.y, Qt.NoModifier);
+                return;
+            }
+            const mods = surface.view?.touchSelection ? Qt.ControlModifier : Qt.NoModifier;
+            surface.view.itemClicked(surface.index, mods);
+        }
+
+        onDoubleTapped: (point, button) => {
+            if (button !== Qt.LeftButton || surface.view?.singleClickActivates === true)
+                return;
+            surface.view.itemActivated(surface.index);
+        }
+
+        onLongPressed: point => {
+            const viewPoint = surface.mapToItem(surface.view, point.position.x, point.position.y);
+            surface.view.itemLongPressed(surface.index, viewPoint.x, viewPoint.y, Qt.NoModifier);
         }
     }
 
@@ -104,6 +145,9 @@ StyledButton {
 
     DragHandler {
         target: null
+        // Touch drags must scroll the view; only the mouse/touchpad may
+        // start a file drag-and-drop from a row.
+        acceptedDevices: PointerDevice.Mouse
         enabled: !surface.renaming && surface.view?.dragEnabled === true
         onActiveChanged: {
             if (!active)
