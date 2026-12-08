@@ -664,9 +664,7 @@ FocusScope {
                     }
 
                     const blockedModifiers = Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier;
-                    const isControlCharacter = character => character === "\t"
-                        || character === "\n"
-                        || character === "\r";
+                    const isControlCharacter = character => /[\x00-\x1f\x7f]/.test(character);
                     if (!root.enableFuzzySearch
                             && !(event.modifiers & blockedModifiers)
                             && event.text
