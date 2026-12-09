@@ -252,6 +252,12 @@ Item {
 
             TapHandler {
                 onTapped: {
+                    let focused = Window.activeFocusItem;
+                    const editing = focused instanceof TextInput || focused instanceof TextEdit;
+                    while (editing && focused && focused !== content)
+                        focused = focused.parent;
+                    if (editing && focused === content)
+                        return;
                     drawer.focusRequested();
                     drawer.body.focusBody();
                 }
