@@ -27,6 +27,9 @@ Item {
         id: content
         x: -root.x
         y: -root.y
+        // A Flickable's content item, which holds the view's wheel handler, hit-tests against its parent
+        width: root.view.width
+        height: root.view.height
     }
 
     Loader {
@@ -39,6 +42,17 @@ Item {
             height: root.view.fadeLength
             target: root.view
             inside: true
+
+            // The clip keeps the view's own wheel handler out from under the strip
+            WheelHandler {
+                enabled: root.cutting && root.view.wheelEnabled
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                onWheel: event => root.view.forwardWheel(event)
+                onActiveChanged: {
+                    if (!active)
+                        root.view.forwardWheelEnd();
+                }
+            }
         }
     }
 }
