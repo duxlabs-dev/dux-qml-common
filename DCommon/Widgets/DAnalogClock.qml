@@ -15,6 +15,16 @@ Item {
     property color numberColor: color
     property color backgroundColor: "transparent"
     property real facePadding: Style.spacingM
+    property bool layoutReady: false
+
+    onClockSizeChanged: {
+        if (clockSize <= 0 || layoutReady)
+            return;
+        Qt.callLater(() => {
+            if (clockSize > 0)
+                layoutReady = true;
+        });
+    }
 
     readonly property real hourAngle: (hours % 12 + minutes / 60) * 30
     readonly property real minuteAngle: (minutes + seconds / 60) * 6
@@ -132,6 +142,7 @@ Item {
         color: root.color
 
         Behavior on x {
+            enabled: root.layoutReady && root.visible
             NumberAnimation {
                 duration: Style.expressiveDurations.expressiveFastSpatial
                 easing.type: Easing.BezierSpline
@@ -139,6 +150,7 @@ Item {
             }
         }
         Behavior on y {
+            enabled: root.layoutReady && root.visible
             NumberAnimation {
                 duration: Style.expressiveDurations.expressiveFastSpatial
                 easing.type: Easing.BezierSpline
@@ -173,6 +185,7 @@ Item {
         color: root.color
 
         Behavior on x {
+            enabled: root.layoutReady && root.visible
             NumberAnimation {
                 duration: Style.expressiveDurations.expressiveFastSpatial
                 easing.type: Easing.BezierSpline
@@ -180,6 +193,7 @@ Item {
             }
         }
         Behavior on y {
+            enabled: root.layoutReady && root.visible
             NumberAnimation {
                 duration: Style.expressiveDurations.expressiveFastSpatial
                 easing.type: Easing.BezierSpline
