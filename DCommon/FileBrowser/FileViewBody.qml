@@ -833,6 +833,7 @@ FocusScope {
             id: gridView
 
             selection: body.selection
+            touchSelection: body.touchSelection
             iconSize: body.iconSize
             renamingPath: body.renamingPath
             cutSet: body.cutSet
