@@ -83,19 +83,21 @@ StyledButton {
         cornerRadius: surface.radius
 
         onClicked: mouse => {
-            // Touch taps arrive here as synthesized mouse events; real mouse
-            // and touchpad clicks carry their own modifiers.
-            const synthetic = mouse.source !== Qt.MouseEventNotSynthesized;
+            // Touch is handled by the TapHandler below, off the delayed
+            // synthesized mouse stream that can hit the wrong row.
+            if (mouse.source !== Qt.MouseEventNotSynthesized)
+                return;
             if (mouse.button === Qt.RightButton) {
                 const point = mapToItem(surface.view, mouse.x, mouse.y);
-                surface.view.itemContextMenu(surface.index, point.x, point.y, synthetic ? Qt.NoModifier : mouse.modifiers);
+                surface.view.itemContextMenu(surface.index, point.x, point.y, mouse.modifiers);
                 return;
             }
-            const mods = synthetic ? (surface.view?.touchSelection ? Qt.ControlModifier : Qt.NoModifier) : mouse.modifiers;
-            surface.view.itemClicked(surface.index, mods);
+            surface.view.itemClicked(surface.index, mouse.modifiers);
         }
 
         onDoubleClicked: mouse => {
+            if (mouse.source !== Qt.MouseEventNotSynthesized)
+                return;
             if (mouse.button !== Qt.LeftButton || surface.view?.singleClickActivates === true)
                 return;
             surface.view.itemActivated(surface.index);
@@ -103,19 +105,29 @@ StyledButton {
     }
 
     TapHandler {
+        property bool longPressConsumed: false
+
         acceptedDevices: PointerDevice.TouchScreen
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         enabled: !surface.renaming
         longPressThreshold: 500
 
         onPressedChanged: {
-            if (pressed)
+            if (pressed) {
+                // A new press starts a new gesture; only the release of the
+                // press that opened the menu must be swallowed.
+                longPressConsumed = false;
                 rowState.pressRipple(point.position.x, point.position.y);
-            else
+            } else {
                 rowState.endPress();
+            }
         }
 
         onTapped: (point, button) => {
+            if (longPressConsumed) {
+                longPressConsumed = false;
+                return;
+            }
             if (button === Qt.RightButton) {
                 const viewPoint = surface.mapToItem(surface.view, point.position.x, point.position.y);
                 surface.view.itemContextMenu(surface.index, viewPoint.x, viewPoint.y, Qt.NoModifier);
@@ -126,12 +138,15 @@ StyledButton {
         }
 
         onDoubleTapped: (point, button) => {
+            if (longPressConsumed)
+                return;
             if (button !== Qt.LeftButton || surface.view?.singleClickActivates === true)
                 return;
             surface.view.itemActivated(surface.index);
         }
 
-        onLongPressed: point => {
+        onLongPressed: {
+            longPressConsumed = true;
             const viewPoint = surface.mapToItem(surface.view, point.position.x, point.position.y);
             surface.view.itemLongPressed(surface.index, viewPoint.x, viewPoint.y, Qt.NoModifier);
         }
