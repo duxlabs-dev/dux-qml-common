@@ -53,6 +53,12 @@
   "Cancel": {
     "Cancel": "ביטול"
   },
+  "Cards": {
+    "Cards": "כרטיסים"
+  },
+  "Chip": {
+    "Chip": "לחצן"
+  },
   "Choose icon": {
     "Choose icon": "בחר/י סמל"
   },
@@ -74,6 +80,9 @@
   "Confirm": {
     "Confirm": "אשר/י"
   },
+  "Copy": {
+    "Copy": "העתקה"
+  },
   "Copy path": {
     "Copy path": "העתק/י נתיב"
   },
@@ -83,8 +92,14 @@
   "Created": {
     "Created": "נוצר"
   },
+  "Custom": {
+    "Custom": "מותאם אישית"
+  },
   "Decrease": {
     "Decrease": "הפחת/י"
+  },
+  "Default": {
+    "Default": "ברירת מחדל"
   },
   "Deleted": {
     "Deleted": "נמחק"
@@ -109,6 +124,9 @@
   },
   "Enter filename...": {
     "Enter filename...": "הזן/י שם קובץ..."
+  },
+  "Enter time": {
+    "Enter time": ""
   },
   "File": {
     "File": "קובץ"
@@ -149,6 +167,9 @@
   "Hibernate": {
     "Hibernate": "שינה עמוקה"
   },
+  "Hide details": {
+    "Hide details": ""
+  },
   "Hide keyboard": {
     "Hide keyboard": "הסתרת המקלדת"
   },
@@ -170,11 +191,17 @@
   "Home": {
     "Home": "בית"
   },
+  "Host": {
+    "Host": "מארח"
+  },
   "Hour": {
     "Hour": "שעה"
   },
   "Increase": {
     "Increase": "הגדל/י"
+  },
+  "Inverse Surface": {
+    "Inverse Surface": "משטח הפוך"
   },
   "Jump to a folder you visited": {
     "Jump to a folder you visited": "מעבר לתיקייה שביקרת בה"
@@ -193,6 +220,9 @@
   },
   "MB": {
     "MB": "MB"
+  },
+  "Match": {
+    "Match": ""
   },
   "Maximize": {
     "Maximize": "ממוקסם"
@@ -218,11 +248,17 @@
   "Navigation": {
     "Navigation": "ניווט"
   },
+  "Nested chip": {
+    "Nested chip": "לחצן מקונן"
+  },
   "New folder": {
     "New folder": "תיקייה חדשה"
   },
   "No locations found": {
     "No locations found": "לא נמצאו מיקומים"
+  },
+  "No matches": {
+    "No matches": "אין התאמות"
   },
   "Nothing is at this location": {
     "Nothing is at this location": "המיקום המבוקש לא נמצא"
@@ -235,6 +271,9 @@
   },
   "Open": {
     "Open": "פתח/י"
+  },
+  "Open in large view": {
+    "Open in large view": ""
   },
   "Original location": {
     "Original location": "המיקום המקורי"
@@ -257,6 +296,9 @@
   "Power Options": {
     "Power Options": "אפשרויות כיבוי והפעלה"
   },
+  "Primary Container": {
+    "Primary Container": "מיכל ראשי"
+  },
   "Quick Access": {
     "Quick Access": "גישה מהירה"
   },
@@ -268,6 +310,9 @@
   },
   "Rename": {
     "Rename": "שנה/י שם"
+  },
+  "Reset to default": {
+    "Reset to default": "איפוס לברירת מחדל"
   },
   "Restore": {
     "Restore": "שחזור"
@@ -290,14 +335,23 @@
   "Searching...": {
     "Searching...": "מחפש..."
   },
+  "Secondary Container": {
+    "Secondary Container": "מיכל משני"
+  },
   "Select File": {
     "Select File": "בחר/י קובץ"
+  },
+  "Select all": {
+    "Select all": ""
   },
   "Select time": {
     "Select time": "בחירת שעה"
   },
   "Shift": {
     "Shift": "Shift"
+  },
+  "Show details": {
+    "Show details": ""
   },
   "Show hidden files": {
     "Show hidden files": "הצגת קבצים מוסתרים"
@@ -317,17 +371,38 @@
   "Status": {
     "Status": "מצב"
   },
+  "Surface": {
+    "Surface": "משטח"
+  },
+  "Surface Container": {
+    "Surface Container": "מיכל המשטח"
+  },
+  "Surface High": {
+    "Surface High": "משטח גבוה"
+  },
+  "Surface Highest": {
+    "Surface Highest": "משטח הכי גבוה"
+  },
   "Suspend": {
     "Suspend": "השהיה"
   },
   "Switch User": {
     "Switch User": "החלף/י משתמש"
   },
+  "Switch to clock": {
+    "Switch to clock": ""
+  },
+  "Switch to text input": {
+    "Switch to text input": ""
+  },
   "System": {
     "System": "מערכת"
   },
   "TB": {
     "TB": "TB"
+  },
+  "Tertiary Container": {
+    "Tertiary Container": "מיכל בעדיפות שלישית"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "לא ניתן לפתוח את התיקייה הזו"
@@ -358,6 +433,9 @@
   },
   "Today, %1": {
     "Today, %1": "היום, %1"
+  },
+  "Tooltip": {
+    "Tooltip": "תיאור צץ"
   },
   "Type": {
     "Type": "סוג"

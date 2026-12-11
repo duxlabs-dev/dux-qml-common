@@ -53,6 +53,12 @@
   "Cancel": {
     "Cancel": "Отмена"
   },
+  "Cards": {
+    "Cards": "Карточки"
+  },
+  "Chip": {
+    "Chip": "Плашка"
+  },
   "Choose icon": {
     "Choose icon": "Выбрать значок"
   },
@@ -74,6 +80,9 @@
   "Confirm": {
     "Confirm": "Подтвердить"
   },
+  "Copy": {
+    "Copy": "Копировать"
+  },
   "Copy path": {
     "Copy path": "Копировать путь"
   },
@@ -83,8 +92,14 @@
   "Created": {
     "Created": "Создан"
   },
+  "Custom": {
+    "Custom": "Свой"
+  },
   "Decrease": {
     "Decrease": "Уменьшить"
+  },
+  "Default": {
+    "Default": "По умолчанию"
   },
   "Deleted": {
     "Deleted": ""
@@ -109,6 +124,9 @@
   },
   "Enter filename...": {
     "Enter filename...": "Введите имя файла…"
+  },
+  "Enter time": {
+    "Enter time": ""
   },
   "File": {
     "File": "Файл"
@@ -149,6 +167,9 @@
   "Hibernate": {
     "Hibernate": "Гибернация"
   },
+  "Hide details": {
+    "Hide details": ""
+  },
   "Hide keyboard": {
     "Hide keyboard": "Скрыть клавиатуру"
   },
@@ -170,11 +191,17 @@
   "Home": {
     "Home": "Домашняя папка"
   },
+  "Host": {
+    "Host": "Хост"
+  },
   "Hour": {
     "Hour": "Часы"
   },
   "Increase": {
     "Increase": "Увеличить"
+  },
+  "Inverse Surface": {
+    "Inverse Surface": ""
   },
   "Jump to a folder you visited": {
     "Jump to a folder you visited": ""
@@ -193,6 +220,9 @@
   },
   "MB": {
     "MB": "МБ"
+  },
+  "Match": {
+    "Match": ""
   },
   "Maximize": {
     "Maximize": "Развернуть"
@@ -218,11 +248,17 @@
   "Navigation": {
     "Navigation": "Навигация"
   },
+  "Nested chip": {
+    "Nested chip": "Вложенная плашка"
+  },
   "New folder": {
     "New folder": "Новая папка"
   },
   "No locations found": {
     "No locations found": "Местоположения не найдены"
+  },
+  "No matches": {
+    "No matches": "Нет совпадений"
   },
   "Nothing is at this location": {
     "Nothing is at this location": ""
@@ -235,6 +271,9 @@
   },
   "Open": {
     "Open": "Открыть"
+  },
+  "Open in large view": {
+    "Open in large view": ""
   },
   "Original location": {
     "Original location": ""
@@ -257,6 +296,9 @@
   "Power Options": {
     "Power Options": "Действия с питанием"
   },
+  "Primary Container": {
+    "Primary Container": "Основной контейнер"
+  },
   "Quick Access": {
     "Quick Access": "Быстрый доступ"
   },
@@ -268,6 +310,9 @@
   },
   "Rename": {
     "Rename": "Переименовать"
+  },
+  "Reset to default": {
+    "Reset to default": "Восстановить значения по умолчанию"
   },
   "Restore": {
     "Restore": "Восстановить"
@@ -290,14 +335,23 @@
   "Searching...": {
     "Searching...": "Поиск…"
   },
+  "Secondary Container": {
+    "Secondary Container": "Контейнер вторичного цвета"
+  },
   "Select File": {
     "Select File": "Выберите файл"
+  },
+  "Select all": {
+    "Select all": ""
   },
   "Select time": {
     "Select time": "Выбор времени"
   },
   "Shift": {
     "Shift": "Shift"
+  },
+  "Show details": {
+    "Show details": ""
   },
   "Show hidden files": {
     "Show hidden files": "Показывать скрытые файлы"
@@ -317,17 +371,38 @@
   "Status": {
     "Status": "Статус"
   },
+  "Surface": {
+    "Surface": "Поверхность"
+  },
+  "Surface Container": {
+    "Surface Container": "Контейнер поверхности"
+  },
+  "Surface High": {
+    "Surface High": "Поверхность (высокий уровень)"
+  },
+  "Surface Highest": {
+    "Surface Highest": "Поверхность (максимальный уровень)"
+  },
   "Suspend": {
     "Suspend": "Спящий режим"
   },
   "Switch User": {
     "Switch User": "Переключить пользователя"
   },
+  "Switch to clock": {
+    "Switch to clock": ""
+  },
+  "Switch to text input": {
+    "Switch to text input": ""
+  },
   "System": {
     "System": "Система"
   },
   "TB": {
     "TB": "ТБ"
+  },
+  "Tertiary Container": {
+    "Tertiary Container": "Контейнер третичного цвета"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Не удалось открыть папку"
@@ -358,6 +433,9 @@
   },
   "Today, %1": {
     "Today, %1": ""
+  },
+  "Tooltip": {
+    "Tooltip": ""
   },
   "Type": {
     "Type": "Тип"

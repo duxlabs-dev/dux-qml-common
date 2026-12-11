@@ -53,6 +53,12 @@
   "Cancel": {
     "Cancel": "Cancelar"
   },
+  "Cards": {
+    "Cards": "Cartões"
+  },
+  "Chip": {
+    "Chip": "Chip"
+  },
   "Choose icon": {
     "Choose icon": "Escolher ícone"
   },
@@ -74,6 +80,9 @@
   "Confirm": {
     "Confirm": "Confirmar"
   },
+  "Copy": {
+    "Copy": "Copiar"
+  },
   "Copy path": {
     "Copy path": "Copiar caminho"
   },
@@ -83,8 +92,14 @@
   "Created": {
     "Created": "Criado"
   },
+  "Custom": {
+    "Custom": "Customizado"
+  },
   "Decrease": {
     "Decrease": "Diminuir"
+  },
+  "Default": {
+    "Default": "Padrão"
   },
   "Deleted": {
     "Deleted": "Excluído"
@@ -109,6 +124,9 @@
   },
   "Enter filename...": {
     "Enter filename...": "Digite o nome do arquivo..."
+  },
+  "Enter time": {
+    "Enter time": ""
   },
   "File": {
     "File": "Arquivo"
@@ -149,6 +167,9 @@
   "Hibernate": {
     "Hibernate": "Hibernar"
   },
+  "Hide details": {
+    "Hide details": ""
+  },
   "Hide keyboard": {
     "Hide keyboard": "Ocultar teclado"
   },
@@ -170,11 +191,17 @@
   "Home": {
     "Home": "Início"
   },
+  "Host": {
+    "Host": "Host"
+  },
   "Hour": {
     "Hour": "Hora"
   },
   "Increase": {
     "Increase": "Aumentar"
+  },
+  "Inverse Surface": {
+    "Inverse Surface": "Superfície Inversa"
   },
   "Jump to a folder you visited": {
     "Jump to a folder you visited": "Ir para uma pasta que você visitou"
@@ -193,6 +220,9 @@
   },
   "MB": {
     "MB": "MB"
+  },
+  "Match": {
+    "Match": ""
   },
   "Maximize": {
     "Maximize": "Maximizar"
@@ -218,11 +248,17 @@
   "Navigation": {
     "Navigation": "Navegação"
   },
+  "Nested chip": {
+    "Nested chip": "Chip aninhado"
+  },
   "New folder": {
     "New folder": "Nova pasta"
   },
   "No locations found": {
     "No locations found": "Nenhum local encontrado"
+  },
+  "No matches": {
+    "No matches": "Nenhuma correspondência"
   },
   "Nothing is at this location": {
     "Nothing is at this location": "Não há nada neste local"
@@ -234,7 +270,10 @@
     "OK": "OK"
   },
   "Open": {
-    "Open": "Aberto"
+    "Open": "Abrir"
+  },
+  "Open in large view": {
+    "Open in large view": ""
   },
   "Original location": {
     "Original location": "Local original"
@@ -257,6 +296,9 @@
   "Power Options": {
     "Power Options": "Opções de Energia"
   },
+  "Primary Container": {
+    "Primary Container": "Contêiner Primário"
+  },
   "Quick Access": {
     "Quick Access": "Acesso Rápido"
   },
@@ -268,6 +310,9 @@
   },
   "Rename": {
     "Rename": "Renomear"
+  },
+  "Reset to default": {
+    "Reset to default": "Redefinir para o padrão"
   },
   "Restore": {
     "Restore": "Restaurar"
@@ -290,14 +335,23 @@
   "Searching...": {
     "Searching...": "Pesquisando..."
   },
+  "Secondary Container": {
+    "Secondary Container": "Contêiner Secundário"
+  },
   "Select File": {
     "Select File": "Selecionar Arquivo"
+  },
+  "Select all": {
+    "Select all": ""
   },
   "Select time": {
     "Select time": "Selecionar hora"
   },
   "Shift": {
     "Shift": "Shift"
+  },
+  "Show details": {
+    "Show details": ""
   },
   "Show hidden files": {
     "Show hidden files": "Mostrar arquivos ocultos"
@@ -317,17 +371,38 @@
   "Status": {
     "Status": "Status"
   },
+  "Surface": {
+    "Surface": "Superfície"
+  },
+  "Surface Container": {
+    "Surface Container": "Contêiner de Superfície"
+  },
+  "Surface High": {
+    "Surface High": "Superfície Alta"
+  },
+  "Surface Highest": {
+    "Surface Highest": "Superfície Mais Alta"
+  },
   "Suspend": {
     "Suspend": "Suspender"
   },
   "Switch User": {
     "Switch User": "Trocar Usuário"
   },
+  "Switch to clock": {
+    "Switch to clock": ""
+  },
+  "Switch to text input": {
+    "Switch to text input": ""
+  },
   "System": {
     "System": "Sistema"
   },
   "TB": {
     "TB": "TB"
+  },
+  "Tertiary Container": {
+    "Tertiary Container": "Contêiner Terciário"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Não foi possível abrir esta pasta"
@@ -358,6 +433,9 @@
   },
   "Today, %1": {
     "Today, %1": "Hoje, %1"
+  },
+  "Tooltip": {
+    "Tooltip": "Dica"
   },
   "Type": {
     "Type": "Tipo"

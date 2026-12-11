@@ -53,6 +53,12 @@
   "Cancel": {
     "Cancel": "Nuligi"
   },
+  "Cards": {
+    "Cards": "Kartoj"
+  },
+  "Chip": {
+    "Chip": "Peco"
+  },
   "Choose icon": {
     "Choose icon": "Elekti piktogramon"
   },
@@ -74,6 +80,9 @@
   "Confirm": {
     "Confirm": "Konfirmi"
   },
+  "Copy": {
+    "Copy": "Kopii"
+  },
   "Copy path": {
     "Copy path": "Kopii vojon"
   },
@@ -83,8 +92,14 @@
   "Created": {
     "Created": "Kreita"
   },
+  "Custom": {
+    "Custom": "Propra"
+  },
   "Decrease": {
     "Decrease": "Malpliigi"
+  },
+  "Default": {
+    "Default": "Defaŭlta"
   },
   "Deleted": {
     "Deleted": ""
@@ -109,6 +124,9 @@
   },
   "Enter filename...": {
     "Enter filename...": "Enigu dosiernomon..."
+  },
+  "Enter time": {
+    "Enter time": ""
   },
   "File": {
     "File": "Dosiero"
@@ -149,6 +167,9 @@
   "Hibernate": {
     "Hibernate": "Pasivigi"
   },
+  "Hide details": {
+    "Hide details": ""
+  },
   "Hide keyboard": {
     "Hide keyboard": "Kaŝi klavaron"
   },
@@ -170,11 +191,17 @@
   "Home": {
     "Home": "Hejmo"
   },
+  "Host": {
+    "Host": "Gastiganto"
+  },
   "Hour": {
     "Hour": "Horo"
   },
   "Increase": {
     "Increase": "Pliigi"
+  },
+  "Inverse Surface": {
+    "Inverse Surface": ""
   },
   "Jump to a folder you visited": {
     "Jump to a folder you visited": ""
@@ -193,6 +220,9 @@
   },
   "MB": {
     "MB": "MB"
+  },
+  "Match": {
+    "Match": ""
   },
   "Maximize": {
     "Maximize": "Maksimumigi"
@@ -218,11 +248,17 @@
   "Navigation": {
     "Navigation": "Navigado"
   },
+  "Nested chip": {
+    "Nested chip": "Enmetita peco"
+  },
   "New folder": {
     "New folder": "Nova dosierujo"
   },
   "No locations found": {
     "No locations found": "Neniuj lokoj trovitaj"
+  },
+  "No matches": {
+    "No matches": "Neniuj kongruoj"
   },
   "Nothing is at this location": {
     "Nothing is at this location": ""
@@ -235,6 +271,9 @@
   },
   "Open": {
     "Open": "Malfermi"
+  },
+  "Open in large view": {
+    "Open in large view": ""
   },
   "Original location": {
     "Original location": ""
@@ -257,6 +296,9 @@
   "Power Options": {
     "Power Options": "Elektraj opcioj"
   },
+  "Primary Container": {
+    "Primary Container": "Ĉefa ujo"
+  },
   "Quick Access": {
     "Quick Access": "Rapida aliro"
   },
@@ -268,6 +310,9 @@
   },
   "Rename": {
     "Rename": "Renomi"
+  },
+  "Reset to default": {
+    "Reset to default": "Restarigi al defaŭlta"
   },
   "Restore": {
     "Restore": "Restaŭri"
@@ -290,14 +335,23 @@
   "Searching...": {
     "Searching...": "Serĉante..."
   },
+  "Secondary Container": {
+    "Secondary Container": "Malĉefa Ujo"
+  },
   "Select File": {
     "Select File": "Elekti dosieron"
+  },
+  "Select all": {
+    "Select all": ""
   },
   "Select time": {
     "Select time": "Elekti horon"
   },
   "Shift": {
     "Shift": "Majuskligo"
+  },
+  "Show details": {
+    "Show details": ""
   },
   "Show hidden files": {
     "Show hidden files": "Montri kaŝitajn dosierojn"
@@ -317,17 +371,38 @@
   "Status": {
     "Status": "Stato"
   },
+  "Surface": {
+    "Surface": "Surfaco"
+  },
+  "Surface Container": {
+    "Surface Container": "Surfaca Ujo"
+  },
+  "Surface High": {
+    "Surface High": "Surfaco Alta"
+  },
+  "Surface Highest": {
+    "Surface Highest": "Surfaco Plej Alta"
+  },
   "Suspend": {
     "Suspend": "Dormeti"
   },
   "Switch User": {
     "Switch User": "Ŝanĝi uzanton"
   },
+  "Switch to clock": {
+    "Switch to clock": ""
+  },
+  "Switch to text input": {
+    "Switch to text input": ""
+  },
   "System": {
     "System": "Sistemo"
   },
   "TB": {
     "TB": "TB"
+  },
+  "Tertiary Container": {
+    "Tertiary Container": "Terciara Ujo"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Ĉi tiu dosierujo ne povis esti malfermita"
@@ -358,6 +433,9 @@
   },
   "Today, %1": {
     "Today, %1": ""
+  },
+  "Tooltip": {
+    "Tooltip": ""
   },
   "Type": {
     "Type": "Tipo"
