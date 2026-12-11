@@ -283,7 +283,7 @@ Rectangle {
     component Key: Loader {
         id: keySlot
         required property var modelData
-        readonly property string keyText: root.symbols ? modelData.symbol : root.shift ? modelData.text.toUpperCase() : modelData.text
+        readonly property string keyText: root.symbols ? modelData.symbol : root.shift && modelData.text.length === 1 ? modelData.text.toUpperCase() : modelData.text
         width: modelData.width * (keyboard_container.width + (root.expressive ? root.rowSpacing : 0)) / root.columns - root.rowSpacing
         height: (keyboard_container.height + (root.expressive ? root.columnSpacing : 0)) / root.rows - root.columnSpacing
         sourceComponent: root.expressive ? expressiveKey : classicKey
