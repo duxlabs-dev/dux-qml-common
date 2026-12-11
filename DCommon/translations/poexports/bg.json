@@ -53,6 +53,12 @@
   "Cancel": {
     "Cancel": "Отказ"
   },
+  "Cards": {
+    "Cards": ""
+  },
+  "Chip": {
+    "Chip": ""
+  },
   "Choose icon": {
     "Choose icon": ""
   },
@@ -74,6 +80,9 @@
   "Confirm": {
     "Confirm": "Потвърждение"
   },
+  "Copy": {
+    "Copy": "Копиране"
+  },
   "Copy path": {
     "Copy path": "Копиране на пътя"
   },
@@ -83,8 +92,14 @@
   "Created": {
     "Created": ""
   },
+  "Custom": {
+    "Custom": "Персонализирано"
+  },
   "Decrease": {
     "Decrease": ""
+  },
+  "Default": {
+    "Default": "По подразбиране"
   },
   "Deleted": {
     "Deleted": ""
@@ -109,6 +124,9 @@
   },
   "Enter filename...": {
     "Enter filename...": ""
+  },
+  "Enter time": {
+    "Enter time": ""
   },
   "File": {
     "File": "Файл"
@@ -149,6 +167,9 @@
   "Hibernate": {
     "Hibernate": "Хибернация"
   },
+  "Hide details": {
+    "Hide details": ""
+  },
   "Hide keyboard": {
     "Hide keyboard": ""
   },
@@ -170,11 +191,17 @@
   "Home": {
     "Home": ""
   },
+  "Host": {
+    "Host": "Хост"
+  },
   "Hour": {
     "Hour": ""
   },
   "Increase": {
     "Increase": ""
+  },
+  "Inverse Surface": {
+    "Inverse Surface": ""
   },
   "Jump to a folder you visited": {
     "Jump to a folder you visited": ""
@@ -193,6 +220,9 @@
   },
   "MB": {
     "MB": ""
+  },
+  "Match": {
+    "Match": ""
   },
   "Maximize": {
     "Maximize": "Максимизиране"
@@ -218,11 +248,17 @@
   "Navigation": {
     "Navigation": ""
   },
+  "Nested chip": {
+    "Nested chip": ""
+  },
   "New folder": {
     "New folder": ""
   },
   "No locations found": {
     "No locations found": ""
+  },
+  "No matches": {
+    "No matches": "Няма съвпадения"
   },
   "Nothing is at this location": {
     "Nothing is at this location": ""
@@ -235,6 +271,9 @@
   },
   "Open": {
     "Open": "Отваряне"
+  },
+  "Open in large view": {
+    "Open in large view": ""
   },
   "Original location": {
     "Original location": ""
@@ -257,6 +296,9 @@
   "Power Options": {
     "Power Options": ""
   },
+  "Primary Container": {
+    "Primary Container": "Основен контейнер"
+  },
   "Quick Access": {
     "Quick Access": ""
   },
@@ -268,6 +310,9 @@
   },
   "Rename": {
     "Rename": "Преименуване"
+  },
+  "Reset to default": {
+    "Reset to default": "Възстановяване по подразбиране"
   },
   "Restore": {
     "Restore": "Възстановяване"
@@ -290,14 +335,23 @@
   "Searching...": {
     "Searching...": ""
   },
+  "Secondary Container": {
+    "Secondary Container": "Вторичен контейнер"
+  },
   "Select File": {
     "Select File": "Избор на файл"
+  },
+  "Select all": {
+    "Select all": ""
   },
   "Select time": {
     "Select time": ""
   },
   "Shift": {
     "Shift": ""
+  },
+  "Show details": {
+    "Show details": ""
   },
   "Show hidden files": {
     "Show hidden files": ""
@@ -317,17 +371,38 @@
   "Status": {
     "Status": "Състояние"
   },
+  "Surface": {
+    "Surface": "Повърхност"
+  },
+  "Surface Container": {
+    "Surface Container": "Контейнер на повърхността"
+  },
+  "Surface High": {
+    "Surface High": "Surface High"
+  },
+  "Surface Highest": {
+    "Surface Highest": "Surface Highest"
+  },
   "Suspend": {
     "Suspend": "Приспиване"
   },
   "Switch User": {
     "Switch User": "Смяна на потребител"
   },
+  "Switch to clock": {
+    "Switch to clock": ""
+  },
+  "Switch to text input": {
+    "Switch to text input": ""
+  },
   "System": {
     "System": "Система"
   },
   "TB": {
     "TB": ""
+  },
+  "Tertiary Container": {
+    "Tertiary Container": "Третичен контейнер"
   },
   "This folder could not be opened": {
     "This folder could not be opened": ""
@@ -358,6 +433,9 @@
   },
   "Today, %1": {
     "Today, %1": ""
+  },
+  "Tooltip": {
+    "Tooltip": ""
   },
   "Type": {
     "Type": "Тип"

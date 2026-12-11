@@ -53,6 +53,12 @@
   "Cancel": {
     "Cancel": "Скасувати"
   },
+  "Cards": {
+    "Cards": "Картки"
+  },
+  "Chip": {
+    "Chip": "Мітка"
+  },
   "Choose icon": {
     "Choose icon": "Вибрати іконку"
   },
@@ -74,6 +80,9 @@
   "Confirm": {
     "Confirm": "Підтвердити"
   },
+  "Copy": {
+    "Copy": "Копіювати"
+  },
   "Copy path": {
     "Copy path": "Копіювати шлях"
   },
@@ -83,8 +92,14 @@
   "Created": {
     "Created": "Створено"
   },
+  "Custom": {
+    "Custom": "Власний"
+  },
   "Decrease": {
     "Decrease": "Зменшити"
+  },
+  "Default": {
+    "Default": "Типово"
   },
   "Deleted": {
     "Deleted": "Видалено"
@@ -109,6 +124,9 @@
   },
   "Enter filename...": {
     "Enter filename...": "Введіть ім'я файлу..."
+  },
+  "Enter time": {
+    "Enter time": ""
   },
   "File": {
     "File": "Файл"
@@ -149,6 +167,9 @@
   "Hibernate": {
     "Hibernate": "Гібернація"
   },
+  "Hide details": {
+    "Hide details": ""
+  },
   "Hide keyboard": {
     "Hide keyboard": "Приховати клавіатуру"
   },
@@ -170,11 +191,17 @@
   "Home": {
     "Home": "Головна"
   },
+  "Host": {
+    "Host": "Хост"
+  },
   "Hour": {
     "Hour": "Година"
   },
   "Increase": {
     "Increase": "Збільшити"
+  },
+  "Inverse Surface": {
+    "Inverse Surface": "Інверсна поверхня"
   },
   "Jump to a folder you visited": {
     "Jump to a folder you visited": "Перейти до теки, яку ви відвідували"
@@ -193,6 +220,9 @@
   },
   "MB": {
     "MB": "МБ"
+  },
+  "Match": {
+    "Match": ""
   },
   "Maximize": {
     "Maximize": "Максимізувати"
@@ -218,11 +248,17 @@
   "Navigation": {
     "Navigation": "Навігація"
   },
+  "Nested chip": {
+    "Nested chip": "Вкладена мітка"
+  },
   "New folder": {
     "New folder": "Нова тека"
   },
   "No locations found": {
     "No locations found": "Локацій не знайдено"
+  },
+  "No matches": {
+    "No matches": "Немає збігів"
   },
   "Nothing is at this location": {
     "Nothing is at this location": "За цією адресою нічого немає"
@@ -235,6 +271,9 @@
   },
   "Open": {
     "Open": "Відкрити"
+  },
+  "Open in large view": {
+    "Open in large view": ""
   },
   "Original location": {
     "Original location": "Початкове розташування"
@@ -257,6 +296,9 @@
   "Power Options": {
     "Power Options": "Параметри живлення"
   },
+  "Primary Container": {
+    "Primary Container": "Основний контейнер"
+  },
   "Quick Access": {
     "Quick Access": "Швидкий доступ"
   },
@@ -268,6 +310,9 @@
   },
   "Rename": {
     "Rename": "Перейменувати"
+  },
+  "Reset to default": {
+    "Reset to default": "Скинути до типових"
   },
   "Restore": {
     "Restore": "Відновити"
@@ -290,14 +335,23 @@
   "Searching...": {
     "Searching...": "Пошук..."
   },
+  "Secondary Container": {
+    "Secondary Container": "Другорядний контейнер"
+  },
   "Select File": {
     "Select File": "Вибрати файл"
+  },
+  "Select all": {
+    "Select all": ""
   },
   "Select time": {
     "Select time": "Вибрати час"
   },
   "Shift": {
     "Shift": "Shift"
+  },
+  "Show details": {
+    "Show details": ""
   },
   "Show hidden files": {
     "Show hidden files": "Показувати приховані файли"
@@ -317,17 +371,38 @@
   "Status": {
     "Status": "Статус"
   },
+  "Surface": {
+    "Surface": "Поверхня"
+  },
+  "Surface Container": {
+    "Surface Container": "Контейнер поверхні"
+  },
+  "Surface High": {
+    "Surface High": "Поверхня (вища)"
+  },
+  "Surface Highest": {
+    "Surface Highest": "Поверхня (найвища)"
+  },
   "Suspend": {
     "Suspend": "Призупинити"
   },
   "Switch User": {
     "Switch User": "Змінити користувача"
   },
+  "Switch to clock": {
+    "Switch to clock": ""
+  },
+  "Switch to text input": {
+    "Switch to text input": ""
+  },
   "System": {
     "System": "Система"
   },
   "TB": {
     "TB": "ТБ"
+  },
+  "Tertiary Container": {
+    "Tertiary Container": "Третинний контейнер"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Цю теку не вдалося відкрити"
@@ -358,6 +433,9 @@
   },
   "Today, %1": {
     "Today, %1": "Сьогодні, %1"
+  },
+  "Tooltip": {
+    "Tooltip": "Підказка"
   },
   "Type": {
     "Type": "Тип"

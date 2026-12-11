@@ -1,0 +1,470 @@
+{
+  "%1 items": {
+    "%1 items": "%1 item"
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 dari %2"
+  },
+  "%1 selected": {
+    "%1 selected": "%1 dipilih"
+  },
+  "%1 × %2": {
+    "%1 × %2": "%1 × %2"
+  },
+  "%1, %2": {
+    "%1, %2": "%1, %2"
+  },
+  "1 item": {
+    "1 item": "1 item"
+  },
+  "1 selected": {
+    "1 selected": "1 dipilih"
+  },
+  "A file with this name already exists. Do you want to overwrite it?": {
+    "A file with this name already exists. Do you want to overwrite it?": "File dengan nama ini sudah ada. Maukah Anda menimpanya?"
+  },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": "Nama tidak boleh kosong atau mengandung tanda slash"
+  },
+  "AM": {
+    "AM": "AM"
+  },
+  "Actions": {
+    "Actions": "Aksi"
+  },
+  "Ascending": {
+    "Ascending": "Menaik"
+  },
+  "B": {
+    "B": "B"
+  },
+  "Back": {
+    "Back": "Kembali"
+  },
+  "Backspace": {
+    "Backspace": "Backspace"
+  },
+  "Binary file": {
+    "Binary file": "File binary"
+  },
+  "Broken link": {
+    "Broken link": "Link rusak"
+  },
+  "Cancel": {
+    "Cancel": "Batal"
+  },
+  "Cards": {
+    "Cards": "Card"
+  },
+  "Chip": {
+    "Chip": "Chip"
+  },
+  "Choose icon": {
+    "Choose icon": "Pilih Ikon"
+  },
+  "Clear": {
+    "Clear": "Bersihkan"
+  },
+  "Clear the selection": {
+    "Clear the selection": "Hapus pilihan"
+  },
+  "Close": {
+    "Close": "Tutup"
+  },
+  "Color": {
+    "Color": "Warna"
+  },
+  "Communication": {
+    "Communication": "Komunikasi"
+  },
+  "Confirm": {
+    "Confirm": "Konfirmasi"
+  },
+  "Copy": {
+    "Copy": "Salin"
+  },
+  "Copy path": {
+    "Copy path": "Salin path"
+  },
+  "Create": {
+    "Create": "Buat"
+  },
+  "Created": {
+    "Created": "Dibuat"
+  },
+  "Custom": {
+    "Custom": "Kustom"
+  },
+  "Decrease": {
+    "Decrease": "Kurang"
+  },
+  "Default": {
+    "Default": "Standar"
+  },
+  "Deleted": {
+    "Deleted": "Dihapus"
+  },
+  "Descending": {
+    "Descending": "Menurun"
+  },
+  "Development": {
+    "Development": "Pengembangan"
+  },
+  "Dimensions": {
+    "Dimensions": "Dimensi"
+  },
+  "Drag to reorder": {
+    "Drag to reorder": "Geser untuk mengubah urutan"
+  },
+  "Edit": {
+    "Edit": "Ubah"
+  },
+  "Enter": {
+    "Enter": "Enter"
+  },
+  "Enter filename...": {
+    "Enter filename...": "Masukkan nama file..."
+  },
+  "Enter time": {
+    "Enter time": ""
+  },
+  "File": {
+    "File": "File"
+  },
+  "File Already Exists": {
+    "File Already Exists": "File Sudah Ada"
+  },
+  "File System": {
+    "File System": "File Sistem"
+  },
+  "Files - %1": {
+    "Files - %1": "File - %1"
+  },
+  "Files are unavailable because the file service is not running": {
+    "Files are unavailable because the file service is not running": "File tidak tersedia karena file service tidak berjalan"
+  },
+  "First %1 of %2": {
+    "First %1 of %2": "%1 dari %2 bagian pertama"
+  },
+  "Folder": {
+    "Folder": "Folder"
+  },
+  "Folder name": {
+    "Folder name": "Nama folder"
+  },
+  "Forward": {
+    "Forward": "Lanjut"
+  },
+  "Fun": {
+    "Fun": "Seru"
+  },
+  "GB": {
+    "GB": "GB"
+  },
+  "Grid view": {
+    "Grid view": "Tampilan kisi"
+  },
+  "Hibernate": {
+    "Hibernate": "Hibernasi"
+  },
+  "Hide details": {
+    "Hide details": ""
+  },
+  "Hide keyboard": {
+    "Hide keyboard": "Sembunyikan keyboard"
+  },
+  "Hide password": {
+    "Hide password": "Sembunyikan kata sandi"
+  },
+  "Hide preview": {
+    "Hide preview": "Sembunyikan pratinjau"
+  },
+  "Hold longer to confirm": {
+    "Hold longer to confirm": "Pencet lebih lama untuk mengkonfirmasi"
+  },
+  "Hold to confirm (%1 ms)": {
+    "Hold to confirm (%1 ms)": "Pencet & tahan untuk konfirmasi (%1 ms)"
+  },
+  "Hold to confirm (%1s)": {
+    "Hold to confirm (%1s)": "Pencet & tahan untuk konfirmasi (%1dtk)"
+  },
+  "Home": {
+    "Home": "Beranda"
+  },
+  "Host": {
+    "Host": "Host"
+  },
+  "Hour": {
+    "Hour": "Jam"
+  },
+  "Increase": {
+    "Increase": "Tambah"
+  },
+  "Inverse Surface": {
+    "Inverse Surface": "Balikkan Warna Permukaan"
+  },
+  "Jump to a folder you visited": {
+    "Jump to a folder you visited": "Lompat ke folder yang pernah dikunjungi"
+  },
+  "Last used": {
+    "Last used": "Terakhir dibuka"
+  },
+  "List view": {
+    "List view": "Tampilan daftar"
+  },
+  "Location": {
+    "Location": "Lokasi"
+  },
+  "Log Out": {
+    "Log Out": "Keluar"
+  },
+  "MB": {
+    "MB": "MB"
+  },
+  "Match": {
+    "Match": ""
+  },
+  "Maximize": {
+    "Maximize": "Maximize"
+  },
+  "Media": {
+    "Media": "Media"
+  },
+  "Minimize": {
+    "Minimize": "Minimize"
+  },
+  "Minute": {
+    "Minute": "Menit"
+  },
+  "Modified": {
+    "Modified": "Diubah"
+  },
+  "Move to Trash": {
+    "Move to Trash": "Pindahkan ke Sampah"
+  },
+  "Name": {
+    "Name": "Nama"
+  },
+  "Navigation": {
+    "Navigation": "Navigasi"
+  },
+  "Nested chip": {
+    "Nested chip": "Chip dalam chip"
+  },
+  "New folder": {
+    "New folder": "Folder baru"
+  },
+  "No locations found": {
+    "No locations found": "Lokasi tidak ditemukan"
+  },
+  "No matches": {
+    "No matches": "Tidak ada hasil yang cocok"
+  },
+  "Nothing is at this location": {
+    "Nothing is at this location": "Tidak ada apa-apa di lokasi ini"
+  },
+  "Numbers": {
+    "Numbers": "Nomor"
+  },
+  "OK": {
+    "OK": "Oke"
+  },
+  "Open": {
+    "Open": "Buka"
+  },
+  "Open in large view": {
+    "Open in large view": ""
+  },
+  "Original location": {
+    "Original location": "Lokasi semula"
+  },
+  "Overwrite": {
+    "Overwrite": "Timpa"
+  },
+  "Owner": {
+    "Owner": "Pemilik"
+  },
+  "PM": {
+    "PM": "PM"
+  },
+  "Permissions": {
+    "Permissions": "Perizinan"
+  },
+  "Power Off": {
+    "Power Off": "Matikan"
+  },
+  "Power Options": {
+    "Power Options": "Pengaturan Daya"
+  },
+  "Primary Container": {
+    "Primary Container": "Kontainer Primer"
+  },
+  "Quick Access": {
+    "Quick Access": "Akses Cepat"
+  },
+  "Reboot": {
+    "Reboot": "Nyalakan Ulang"
+  },
+  "Refresh": {
+    "Refresh": "Segarkan"
+  },
+  "Rename": {
+    "Rename": "Ganti Nama"
+  },
+  "Reset to default": {
+    "Reset to default": "Reset seperti bawaan"
+  },
+  "Restore": {
+    "Restore": "Pulihkan"
+  },
+  "Review changes": {
+    "Review changes": "Lihat perubahan"
+  },
+  "Saturation %1%, brightness %2%": {
+    "Saturation %1%, brightness %2%": "Saturasi %1%, kecerahan %2%"
+  },
+  "Save": {
+    "Save": "Simpan"
+  },
+  "Search for a location...": {
+    "Search for a location...": "Cari lokasi..."
+  },
+  "Search...": {
+    "Search...": "Cari..."
+  },
+  "Searching...": {
+    "Searching...": "Mencari..."
+  },
+  "Secondary Container": {
+    "Secondary Container": "Kontainer Sekunder"
+  },
+  "Select File": {
+    "Select File": "Pilih File"
+  },
+  "Select all": {
+    "Select all": ""
+  },
+  "Select time": {
+    "Select time": "Pilih waktu"
+  },
+  "Shift": {
+    "Shift": "Shift"
+  },
+  "Show details": {
+    "Show details": ""
+  },
+  "Show hidden files": {
+    "Show hidden files": "Tampilkan file tersembunyi"
+  },
+  "Show password": {
+    "Show password": "Tampilkan kata sandi"
+  },
+  "Size": {
+    "Size": "Ukuran"
+  },
+  "Sort By": {
+    "Sort By": "Urut Berdasarkan"
+  },
+  "Space": {
+    "Space": "Spasi"
+  },
+  "Status": {
+    "Status": "Status"
+  },
+  "Surface": {
+    "Surface": "Permukaan"
+  },
+  "Surface Container": {
+    "Surface Container": "Kontainer Permukaan"
+  },
+  "Surface High": {
+    "Surface High": "Permukaan Tinggi"
+  },
+  "Surface Highest": {
+    "Surface Highest": "Permukaan Paling TInggi"
+  },
+  "Suspend": {
+    "Suspend": "Suspend"
+  },
+  "Switch User": {
+    "Switch User": "Pindah User"
+  },
+  "Switch to clock": {
+    "Switch to clock": ""
+  },
+  "Switch to text input": {
+    "Switch to text input": ""
+  },
+  "System": {
+    "System": "Sistem"
+  },
+  "TB": {
+    "TB": "TB"
+  },
+  "Tertiary Container": {
+    "Tertiary Container": "Kontainer Tersier"
+  },
+  "This folder could not be opened": {
+    "This folder could not be opened": "Folder ini tidak bisa dibuka"
+  },
+  "This folder is empty": {
+    "This folder is empty": "Folder ini kosong"
+  },
+  "This folder no longer exists": {
+    "This folder no longer exists": "Folder ini tidak ada lagi"
+  },
+  "This item already exists": {
+    "This item already exists": "Item ini sudah ada"
+  },
+  "This item cannot be moved here directly": {
+    "This item cannot be moved here directly": "Item ini tidak bisa langsung dipindah ke sini"
+  },
+  "This item could not be handled": {
+    "This item could not be handled": "Item ini tidak bisa ditangani"
+  },
+  "This item is in use": {
+    "This item is in use": "Item ini lagi digunakan"
+  },
+  "This item no longer exists": {
+    "This item no longer exists": "Item ini tidak ada lagi"
+  },
+  "This kind of location is not supported": {
+    "This kind of location is not supported": "Lokasi seperti ini tidak didukung"
+  },
+  "Today, %1": {
+    "Today, %1": "Hari ini, %1"
+  },
+  "Tooltip": {
+    "Tooltip": "Tooltip"
+  },
+  "Type": {
+    "Type": "Jenis"
+  },
+  "Type a path, ~ or an address such as sftp://host": {
+    "Type a path, ~ or an address such as sftp://host": "Ketik path, ~ atau alamat seperti sftp://host"
+  },
+  "Unknown": {
+    "Unknown": "Tidak diketahui"
+  },
+  "Use this folder": {
+    "Use this folder": "Pakai folder ini"
+  },
+  "Use ~ for your own home folder or type the full path": {
+    "Use ~ for your own home folder or type the full path": "Pakai ~ untuk home folder-mu atau ketik full path"
+  },
+  "Workspace": {
+    "Workspace": "Workspace"
+  },
+  "Yesterday, %1": {
+    "Yesterday, %1": "Kemarin, %1"
+  },
+  "You do not have permission to do this": {
+    "You do not have permission to do this": "Anda tidak punya izin untuk melakukan ini"
+  },
+  "You do not have permission to view this folder": {
+    "You do not have permission to view this folder": "Anda tidak punya izin untuk melihat folder ini"
+  },
+  "kB": {
+    "kB": "kB"
+  }
+}
