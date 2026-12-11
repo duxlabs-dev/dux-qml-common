@@ -42,9 +42,10 @@ MouseArea {
     property Rectangle _stateRect: null
     property DRipple _ripple: null
     property bool _completed: false
+    property int enabledCursorShape: Qt.PointingHandCursor
 
     anchors.fill: parent
-    cursorShape: disabled ? Qt.ArrowCursor : Qt.PointingHandCursor
+    cursorShape: disabled ? Qt.ArrowCursor : enabledCursorShape
     hoverEnabled: true
     acceptedButtons: control ? Qt.NoButton : Qt.LeftButton
 
