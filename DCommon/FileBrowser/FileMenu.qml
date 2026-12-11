@@ -17,6 +17,8 @@ Popup {
     property Item pointedRow: null
     property bool coversParent: false
     property string backText: I18n.tr("Back", "menu row that returns to the parent menu")
+    // in segmented style, every section becomes its own card with. `FileMenuDivider`s are spacing instead of a visible line
+    property bool segmented: false
 
     // for submenus: top level menu opens with large radius, submenu opens with smaller radius
     // when the submenu becomes active (by hovering / keyboard), it gets the large radius, parent gets the small one
@@ -35,6 +37,15 @@ Popup {
             duration: Style.expressiveDurations.expressiveFastSpatial
             easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
         }
+    }
+
+    component Surface: ElevationShadow {
+        level: Style.elevationLevel2
+        fallbackOffset: Style.spacingXS
+        targetColor: Style.cardSurface
+        borderColor: Style.outlineMedium
+        borderWidth: Style.layerOutlineWidth
+        shadowEnabled: Style.elevationEnabled && Style.popoutElevationEnabled
     }
 
     function activate() {
@@ -232,15 +243,43 @@ Popup {
     }
 
     background: Item {
-        ElevationShadow {
+        id: backdrop
+
+        Surface {
             anchors.fill: parent
-            level: Style.elevationLevel2
-            fallbackOffset: Style.spacingXS
+            visible: !root.segmented
             targetRadius: root.containerRadius
-            targetColor: Style.cardSurface
-            borderColor: Style.outlineMedium
-            borderWidth: Style.layerOutlineWidth
-            shadowEnabled: Style.elevationEnabled && Style.popoutElevationEnabled
+        }
+
+        // background cards for each section in segmented style
+        Repeater {
+            model: root.segmented ? column.sections.length : 0
+
+            Surface {
+                id: card
+
+                required property int index
+                readonly property var section: column.sections[index] ?? {
+                    "top": 0,
+                    "bottom": 0
+                }
+                readonly property real start: flick.y + section.top - flick.contentY - column.inset
+                readonly property real end: flick.y + section.bottom - flick.contentY + column.inset
+                // when one edge is outside the container (scrollable menus), that edge gets the menu's radius
+                readonly property bool cutTop: start < 0
+                readonly property bool cutBottom: end > backdrop.height
+                readonly property real topRadius: index === 0 || cutTop ? root.containerRadius : Style.cornerRadiusS
+                readonly property real bottomRadius: index === column.sections.length - 1 || cutBottom ? root.containerRadius : Style.cornerRadiusS
+
+                y: Math.max(0, card.start)
+                width: backdrop.width
+                height: Math.min(backdrop.height, card.end) - card.y
+                visible: card.height > 0
+                topLeftRadius: card.topRadius
+                topRightRadius: card.topRadius
+                bottomLeftRadius: card.bottomRadius
+                bottomRightRadius: card.bottomRadius
+            }
         }
     }
 
@@ -332,7 +371,12 @@ Popup {
             id: column
 
             width: parent.width
-            edgeRadius: Math.max(0, root.containerRadius - root.padding)
+            segmented: root.segmented
+            inset: root.padding
+            // A row's radius is its surface's radius minus the inset, so the gap stays even around the curve
+            outerRadius: Math.max(0, root.containerRadius - inset)
+            sectionRadius: segmented ? Math.max(0, Style.cornerRadiusS - inset) : innerRadius
+            innerRadius: segmented ? sectionRadius : Math.min(Style.cornerRadiusS, outerRadius)
 
             FileMenuItem {
                 visible: root.coversParent

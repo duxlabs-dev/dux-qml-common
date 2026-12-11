@@ -3,17 +3,40 @@ import QtQuick
 Column {
     id: root
 
-    property real edgeRadius: 0
-    property Item firstRow: null
-    property Item lastRow: null
+    enum Edge {
+        Inner,
+        Section,
+        Outer
+    }
+
+    property real outerRadius: 0
+    property real sectionRadius: innerRadius
+    property real innerRadius: 0
+    // in segmented style, every section becomes its own card with. `FileMenuDivider`s are spacing instead of a visible line
+    property bool segmented: false
+    // padding of a card and its rows
+    property real inset: 0
+    // Section spans in this column's coordinates, before insets: [{ top, bottom }]
+    property var sections: []
+
+    function radiusFor(edge) {
+        switch (edge) {
+        case FileMenuRows.Outer:
+            return outerRadius;
+        case FileMenuRows.Section:
+            return sectionRadius;
+        default:
+            return innerRadius;
+        }
+    }
 
     function visibleRows() {
         const found = [];
-        collectRows(root, found);
+        collect(root, found, false);
         return found;
     }
 
-    function collectRows(item, out) {
+    function collect(item, out, withSeparators) {
         for (const child of item.children) {
             if (!child.visible)
                 continue;
@@ -21,7 +44,12 @@ Column {
                 out.push(child);
                 continue;
             }
-            collectRows(child, out);
+            if (child instanceof FileMenuDivider) {
+                if (withSeparators)
+                    out.push(child);
+                continue;
+            }
+            collect(child, out, withSeparators);
         }
     }
 
@@ -35,15 +63,84 @@ Column {
     function updateEdges() {
         if (!visible)
             return;
-        const rows = visibleRows();
-        firstRow = rows[0] ?? null;
-        lastRow = rows[rows.length - 1] ?? null;
+        const entries = [];
+        collect(root, entries, true);
+
+        // leading, trailing and repeated separators are dropped
+        const groups = [];
+        const separators = [];
+        let rows = [];
+        // holds a separator until it is confirmed. It gets confirmed by a row that follows
+        // separators that follow while one is still pending are collapsed
+        let pendingSeparator = null;
+        for (const entry of entries) {
+            if (entry instanceof FileMenuItem) {
+                if (pendingSeparator) {
+                    separators.push(pendingSeparator);
+                    groups.push(rows);
+                    rows = [];
+                    pendingSeparator = null;
+                }
+                rows.push(entry);
+                continue;
+            }
+            entry.collapsed = rows.length === 0 || pendingSeparator !== null;
+            if (!entry.collapsed)
+                pendingSeparator = entry;
+        }
+        if (pendingSeparator)
+            pendingSeparator.collapsed = true;
+        if (rows.length > 0)
+            groups.push(rows);
+
+        groups.forEach((group, index) => {
+            const first = index === 0;
+            const last = index === groups.length - 1;
+            group.forEach((row, at) => {
+                row.topEdge = at > 0 ? FileMenuRows.Inner : first ? FileMenuRows.Outer : FileMenuRows.Section;
+                row.bottomEdge = at < group.length - 1 ? FileMenuRows.Inner : last ? FileMenuRows.Outer : FileMenuRows.Section;
+            });
+        });
+
+        if (!segmented) {
+            if (sections.length > 0)
+                sections = [];
+            return;
+        }
+        // Collapsing separators moves rows, so lay out before measuring
+        forceLayout();
+        const spans = [];
+        let top = 0;
+        for (const separator of separators) {
+            const edge = separator.mapToItem(root, 0, 0).y;
+            spans.push({
+                "top": top,
+                "bottom": edge
+            });
+            top = edge + separator.height;
+        }
+        if (groups.length > 0)
+            spans.push({
+                "top": top,
+                "bottom": height
+            });
+        if (!sameSpans(spans))
+            sections = spans;
+    }
+
+    function sameSpans(spans) {
+        if (spans.length !== sections.length)
+            return false;
+        return spans.every((span, index) => span.top === sections[index].top && span.bottom === sections[index].bottom);
     }
 
     spacing: 0
 
     onChildrenChanged: scheduleEdges()
-    // The queued pass would land after the first frame, so showing updates at once.
+    onSegmentedChanged: scheduleEdges()
+    // Rows can move without any of them changing visibility, e.g. when one gets taller
+    onHeightChanged: scheduleEdges()
+    // The queued pass would land after the first frame, so showing updates at once
     onVisibleChanged: {
         if (visible)
             updateEdges();
