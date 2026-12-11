@@ -132,7 +132,8 @@ Popup {
         if (!row || row === submenuRow)
             return;
         if (row.submenu) {
-            row.click();
+            // not click() because that simulates a click and causes a ripple effect through that
+            row.clicked();
             return;
         }
         if (!submenu)
