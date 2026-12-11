@@ -12,9 +12,23 @@ StyledButton {
     property bool submenu: false
     property bool danger: false
     property bool highlighted: false
+    property real topRadius: isFirst ? edgeRadius : innerRadius
+    property real bottomRadius: isLast ? edgeRadius : innerRadius
     property string shortcutText: ""
 
     readonly property bool hasLeadingIcon: appIcon !== "" || iconName !== ""
+
+    readonly property var rowContainer: {
+        for (let item = parent; item; item = item.parent) {
+            if (typeof item.scheduleEdges === "function")
+                return item;
+        }
+        return null;
+    }
+    readonly property bool isFirst: rowContainer?.firstRow === root
+    readonly property bool isLast: rowContainer?.lastRow === root
+    readonly property real edgeRadius: rowContainer?.edgeRadius ?? Style.cornerRadiusS
+    readonly property real innerRadius: Math.min(Style.cornerRadiusS, edgeRadius)
 
     readonly property color contentColor: {
         if (!enabled)
@@ -29,8 +43,15 @@ StyledButton {
 
     width: parent?.width ?? 0
     implicitHeight: Style.menuRowHeight
-    radius: Style.cornerRadiusS
+    radius: innerRadius
+    topLeftRadius: topRadius
+    topRightRadius: topRadius
+    bottomLeftRadius: bottomRadius
+    bottomRightRadius: bottomRadius
     color: "transparent"
+
+    onRowContainerChanged: rowContainer?.scheduleEdges()
+    onVisibleChanged: rowContainer?.scheduleEdges()
 
     StateLayer {
         control: root
@@ -43,6 +64,10 @@ StyledButton {
         visible: root.visualFocus
         anchors.margins: Style.focusRingWidth / 2
         radius: Math.max(0, root.radius - Style.focusRingWidth / 2)
+        topLeftRadius: Math.max(0, root.topRadius - Style.focusRingWidth / 2)
+        topRightRadius: Math.max(0, root.topRadius - Style.focusRingWidth / 2)
+        bottomLeftRadius: Math.max(0, root.bottomRadius - Style.focusRingWidth / 2)
+        bottomRightRadius: Math.max(0, root.bottomRadius - Style.focusRingWidth / 2)
     }
 
     Row {

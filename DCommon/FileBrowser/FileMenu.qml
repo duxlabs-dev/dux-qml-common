@@ -19,6 +19,7 @@ Popup {
     property string backText: I18n.tr("Back", "menu row that returns to the parent menu")
 
     readonly property bool motionEnabled: FileBrowserMetrics.animationsEnabled
+    readonly property real containerRadius: Style.cornerRadiusL
 
     function openAt(pointX, pointY) {
         x = pointX;
@@ -118,21 +119,24 @@ Popup {
     }
 
     function navigableItems() {
+        return visibleRows().filter(item => item.enabled);
+    }
+
+    function visibleRows() {
         const found = [];
-        collectItems(column, found);
+        collectRows(column, found);
         return found;
     }
 
-    function collectItems(item, out) {
+    function collectRows(item, out) {
         for (const child of item.children) {
             if (!child.visible)
                 continue;
             if (child instanceof FileMenuItem) {
-                if (child.enabled)
-                    out.push(child);
+                out.push(child);
                 continue;
             }
-            collectItems(child, out);
+            collectRows(child, out);
         }
     }
 
@@ -208,7 +212,7 @@ Popup {
             anchors.fill: parent
             level: Style.elevationLevel2
             fallbackOffset: Style.spacingXS
-            targetRadius: Style.cornerRadiusL
+            targetRadius: root.containerRadius
             targetColor: Style.cardSurface
             borderColor: Style.outlineMedium
             borderWidth: Style.layerOutlineWidth
@@ -297,8 +301,30 @@ Popup {
         Column {
             id: column
 
+            property Item firstRow: null
+            property Item lastRow: null
+            readonly property real edgeRadius: Math.max(0, root.containerRadius - root.padding)
+
+            function scheduleEdges() {
+                Qt.callLater(updateEdges);
+            }
+
+            function updateEdges() {
+                if (!root.visible)
+                    return;
+                const rows = root.visibleRows();
+                firstRow = rows[0] ?? null;
+                lastRow = rows[rows.length - 1] ?? null;
+            }
+
             width: parent.width
             spacing: 0
+
+            onChildrenChanged: scheduleEdges()
+            onVisibleChanged: {
+                if (visible)
+                    updateEdges();
+            }
 
             FileMenuItem {
                 visible: root.coversParent
