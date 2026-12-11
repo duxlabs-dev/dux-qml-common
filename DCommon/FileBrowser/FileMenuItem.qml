@@ -18,9 +18,9 @@ StyledButton {
 
     readonly property bool hasLeadingIcon: appIcon !== "" || iconName !== ""
 
-    readonly property var rowContainer: {
+    readonly property FileMenuRows rowContainer: {
         for (let item = parent; item; item = item.parent) {
-            if (typeof item.scheduleEdges === "function")
+            if (item instanceof FileMenuRows)
                 return item;
         }
         return null;

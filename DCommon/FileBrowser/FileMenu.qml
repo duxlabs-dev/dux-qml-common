@@ -147,21 +147,7 @@ Popup {
     }
 
     function visibleRows() {
-        const found = [];
-        collectRows(column, found);
-        return found;
-    }
-
-    function collectRows(item, out) {
-        for (const child of item.children) {
-            if (!child.visible)
-                continue;
-            if (child instanceof FileMenuItem) {
-                out.push(child);
-                continue;
-            }
-            collectRows(child, out);
-        }
+        return column.visibleRows();
     }
 
     function highlight(item) {
@@ -342,33 +328,11 @@ Popup {
             onTriggered: root.followPointer()
         }
 
-        Column {
+        FileMenuRows {
             id: column
 
-            property Item firstRow: null
-            property Item lastRow: null
-            readonly property real edgeRadius: Math.max(0, root.containerRadius - root.padding)
-
-            function scheduleEdges() {
-                Qt.callLater(updateEdges);
-            }
-
-            function updateEdges() {
-                if (!root.visible)
-                    return;
-                const rows = root.visibleRows();
-                firstRow = rows[0] ?? null;
-                lastRow = rows[rows.length - 1] ?? null;
-            }
-
             width: parent.width
-            spacing: 0
-
-            onChildrenChanged: scheduleEdges()
-            onVisibleChanged: {
-                if (visible)
-                    updateEdges();
-            }
+            edgeRadius: Math.max(0, root.containerRadius - root.padding)
 
             FileMenuItem {
                 visible: root.coversParent
