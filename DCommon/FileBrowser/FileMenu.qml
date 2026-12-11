@@ -18,8 +18,28 @@ Popup {
     property bool coversParent: false
     property string backText: I18n.tr("Back", "menu row that returns to the parent menu")
 
+    // for submenus: top level menu opens with large radius, submenu opens with smaller radius
+    // when the submenu becomes active (by hovering / keyboard), it gets the large radius, parent gets the small one
+    // the active one always has the large radius
+    property Popup activeMenu: null
+    readonly property Popup chainRoot: parentMenu ? parentMenu.chainRoot : root
+    readonly property bool active: chainRoot.activeMenu === root
     readonly property bool motionEnabled: FileBrowserMetrics.animationsEnabled
-    readonly property real containerRadius: Style.cornerRadiusL
+    // opening and closing immediately sets the radius so there is no morph
+    property bool snapShape: false
+    property real containerRadius: active ? Style.cornerRadiusL : Style.cornerRadiusS
+
+    Behavior on containerRadius {
+        enabled: root.motionEnabled && !root.snapShape
+        DAnim {
+            duration: Style.expressiveDurations.expressiveFastSpatial
+            easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
+        }
+    }
+
+    function activate() {
+        chainRoot.activeMenu = root;
+    }
 
     function openAt(pointX, pointY) {
         x = pointX;
@@ -35,8 +55,10 @@ Popup {
         submenuRow = source;
         highlight(source);
         child.openBeside(root, source);
-        if (fromKeys)
-            child.highlightEdge(false);
+        if (!fromKeys)
+            return;
+        child.activate();
+        child.highlightEdge(false);
     }
 
     function closeSubmenu() {
@@ -193,18 +215,32 @@ Popup {
         highlight(null);
         pointedRow = null;
         flick.contentY = 0;
+        if (parentMenu)
+            return;
+        snapShape = true;
+        activate();
+        snapShape = false;
     }
     onAboutToHide: {
         closeSubmenu();
-        if (parentMenu?.submenu !== root)
+        if (!parentMenu)
             return;
+        if (parentMenu.submenu !== root) {
+            // The parent stays open and takes the large shape back.
+            if (active)
+                parentMenu.activate();
+            return;
+        }
         parentMenu.submenu = null;
         parentMenu.submenuRow = null;
         parentMenu.close();
     }
     onClosed: {
+        snapShape = true;
         parentMenu = null;
         coversParent = false;
+        activeMenu = null;
+        snapShape = false;
     }
 
     background: Item {
@@ -271,7 +307,12 @@ Popup {
         }
 
         HoverHandler {
+            id: pointer
+
             property point restingSpot
+
+            // Reach over the padding so the whole menu counts as hovered.
+            margin: root.padding
 
             // A resting pointer keeps reporting point changes.
             onPointChanged: {
@@ -281,6 +322,7 @@ Popup {
                 if (deltaX === 0 && deltaY === 0)
                     return;
                 restingSpot = spot;
+                root.activate();
                 if (root.highlightedItem && root.highlightedItem !== root.submenuRow)
                     root.highlight(null);
                 root.pointAt(root.rowAt(spot.x, spot.y), root.aimsAtSubmenu(deltaX, deltaY));
