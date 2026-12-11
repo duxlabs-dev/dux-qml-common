@@ -98,7 +98,8 @@ Popup {
     function activeRow() {
         if (highlightedItem && highlightedItem !== submenuRow)
             return highlightedItem;
-        return navigableItems().find(item => item.hovered) ?? highlightedItem;
+        // the menu's pointer tracking runs first. Not using `pointedRow` causes inconsistencies
+        return pointedRow ?? navigableItems().find(item => item.hovered) ?? highlightedItem;
     }
 
     function rowAt(sceneX, sceneY) {
