@@ -15,7 +15,6 @@ StyledButton {
     property color focusRingColor: backgroundColor.a === 0 || Contrast.ratio(Style.focusRingColor, backgroundColor) >= 3 ? Style.focusRingColor : iconColor
     property bool circular: true
     property int buttonSize: Style.buttonHeightXS
-    property int cursorShape: Qt.PointingHandCursor
     property var tooltipText: null
     property string tooltipSide: "bottom"
     property int shapeDuration: Style.expressiveDurations.expressiveEffects

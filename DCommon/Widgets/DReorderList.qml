@@ -6,9 +6,11 @@ import qs.DCommon.Common
 Item {
     id: root
 
-    property alias model: repeater.model
+    property var model: []
     property alias delegate: repeater.delegate
     readonly property int count: repeater.count
+    property var _repeaterModel: []
+    property var _callerOrder: []
     property real spacing: Style.groupedListGap
     property var flickable: null
     property int columns: 1
@@ -51,6 +53,41 @@ Item {
         return Array.from({
             length: count
         }, (_, i) => i);
+    }
+
+    function syncModel() {
+        if (Array.isArray(model) && Array.isArray(_repeaterModel) && model.length === _repeaterModel.length && model.length > 0) {
+            const nextOrder = [];
+            const used = {};
+            let isPermutation = true;
+            for (let i = 0; i < model.length; i++) {
+                let found = -1;
+                for (let j = 0; j < _repeaterModel.length; j++) {
+                    if (!used[j] && _repeaterModel[j] === model[i]) {
+                        found = j;
+                        break;
+                    }
+                }
+                if (found < 0) {
+                    isPermutation = false;
+                    break;
+                }
+                used[found] = true;
+                nextOrder.push(found);
+            }
+            if (isPermutation) {
+                _callerOrder = nextOrder;
+                order = nextOrder.slice();
+                animateLayout = false;
+                layout();
+                return;
+            }
+        }
+        _repeaterModel = model;
+        _callerOrder = Array.from({
+            length: repeater.count
+        }, (_, i) => i);
+        reset();
     }
 
     function reset() {
@@ -218,14 +255,17 @@ Item {
         if (draggingIndex < 0)
             return;
         const next = order.slice();
-        focusIndex = next.indexOf(draggingIndex);
+        const base = _callerOrder.length === next.length ? _callerOrder : identityOrder();
+        const didReorder = next.some((repIdx, slot) => repIdx !== base[slot]);
+        focusIndex = draggingIndex;
         draggingIndex = -1;
         crossSectionActive = false;
         gapIndex = -1;
         layout();
-        if (next.some((index, slot) => index !== slot))
-            reordered(next);
-        order = identityOrder();
+        if (didReorder) {
+            _callerOrder = next.slice();
+            reordered(next.map(repIdx => base.indexOf(repIdx)));
+        }
         focusTimer.restart();
     }
 
@@ -234,23 +274,26 @@ Item {
         draggingIndex = -1;
         crossSectionActive = false;
         gapIndex = -1;
-        order = identityOrder();
+        order = _callerOrder.length === count ? _callerOrder.slice() : identityOrder();
         root.layout();
         if (active)
             dragCanceled();
     }
 
     function move(index, delta) {
-        const target = index + delta;
-        if (!enabled || draggingIndex >= 0 || index < 0 || index >= count || target < 0 || target >= count)
+        const base = _callerOrder.length === count ? _callerOrder : identityOrder();
+        const from = base.indexOf(index);
+        const target = from + delta;
+        if (!enabled || draggingIndex >= 0 || from < 0 || target < 0 || target >= count)
             return;
-        const next = identityOrder();
-        next.splice(index, 1);
+        const next = base.slice();
+        next.splice(from, 1);
         next.splice(target, 0, index);
-        focusIndex = target;
+        focusIndex = index;
         focusReason = Qt.TabFocusReason;
-        reordered(next);
-        order = identityOrder();
+        _callerOrder = next.slice();
+        order = next.slice();
+        reordered(next.map(repIdx => base.indexOf(repIdx)));
         focusTimer.restart();
     }
 
@@ -259,11 +302,18 @@ Item {
     onDragFinished: activeGroup?.finish()
     onDragCanceled: activeGroup?.cancel()
 
-    Component.onCompleted: activeGroup?.registerList(root)
+    Component.onCompleted: {
+        syncModel();
+        activeGroup?.registerList(root);
+    }
     Component.onDestruction: group?.unregisterList(root)
 
-    onModelChanged: reset()
-    onCountChanged: reset()
+    onModelChanged: syncModel()
+    onCountChanged: {
+        if (count !== _callerOrder.length)
+            _callerOrder = identityOrder();
+        reset();
+    }
     onOrderChanged: root.layout()
     onWidthChanged: root.layout()
     onColumnsChanged: {
@@ -305,6 +355,7 @@ Item {
 
     Repeater {
         id: repeater
+        model: root._repeaterModel
         onItemAdded: {
             root.delegateRevision++;
             root.layout();
@@ -322,6 +373,18 @@ Item {
             }
             onItemHeightChanged: root.layout()
         }
+    }
+
+    MouseArea {
+        id: dragOverlay
+        parent: root.draggingIndex >= 0 ? (root.Window.contentItem ?? root) : root
+        anchors.fill: parent
+        z: 999999
+        visible: root.draggingIndex >= 0
+        enabled: visible
+        acceptedButtons: Qt.NoButton
+        hoverEnabled: true
+        cursorShape: Qt.ClosedHandCursor
     }
 
     Timer {
