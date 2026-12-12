@@ -95,11 +95,14 @@ Item {
                 return;
             }
         }
+        const pendingFocusSlot = focusIndex >= 0 ? order.indexOf(focusIndex) : -1;
         _syncingModel = true;
         _repeaterModel = model;
         _callerOrder = identityOrder();
         _syncingModel = false;
         reset();
+        if (pendingFocusSlot >= 0 && pendingFocusSlot < count)
+            focusIndex = pendingFocusSlot;
     }
 
     function reset() {
