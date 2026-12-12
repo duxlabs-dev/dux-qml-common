@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.DCommon.Common
+import qs.Services
 import qs.DCommon.Widgets
 import "FilePreview.js" as FilePreview
 import "TypeAhead.js" as TypeAhead
@@ -441,6 +442,11 @@ FocusScope {
 
     function requestCounts(first, last) {
         if (!countFolders || viewMode !== "list" || !listColumns.includes("size"))
+            return;
+        // Counting a folder costs one directory round trip per folder; on
+        // network mounts that serializes into seconds per screen, so the
+        // size column stays empty there (matches networkThumbnails).
+        if (NetworkService.isNetworkPath(directory.path))
             return;
         const wanted = [];
         for (let i = Math.max(0, first); i <= Math.min(last, directory.count - 1); i++) {
