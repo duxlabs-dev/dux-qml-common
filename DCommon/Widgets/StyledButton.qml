@@ -12,6 +12,7 @@ T.CheckBox {
     property alias topRightRadius: surface.topRightRadius
     property alias bottomLeftRadius: surface.bottomLeftRadius
     property alias bottomRightRadius: surface.bottomRightRadius
+    property int cursorShape: Qt.PointingHandCursor
 
     focusPolicy: Qt.StrongFocus
     hoverEnabled: true
@@ -25,7 +26,7 @@ T.CheckBox {
     }
 
     HoverHandler {
-        cursorShape: root.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+        cursorShape: root.enabled ? root.cursorShape : Qt.ArrowCursor
     }
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
