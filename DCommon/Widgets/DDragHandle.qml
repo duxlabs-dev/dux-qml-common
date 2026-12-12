@@ -10,6 +10,7 @@ DActionButton {
     property bool dragging: false
     property bool canMoveUp: true
     property bool canMoveDown: true
+    property bool dragCanceledPending: false
 
     signal started(point position)
     signal moved(point position)
@@ -19,9 +20,9 @@ DActionButton {
 
     iconName: "drag_indicator"
     buttonSize: Style.iconButtonSize
-    cursorShape: (dragging || dragArea.pressed) ? Qt.ClosedHandCursor : Qt.OpenHandCursor
-    tooltipText: (dragging || dragArea.pressed) ? null : I18n.tr("Drag to reorder")
-    down: dragging || dragArea.pressed
+    cursorShape: (dragging || (dragArea.pressed && !dragCanceledPending)) ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+    tooltipText: (dragging || (dragArea.pressed && !dragCanceledPending)) ? null : I18n.tr("Drag to reorder")
+    down: dragging || (dragArea.pressed && !dragCanceledPending)
     Accessible.name: label
     Accessible.description: I18n.tr("Drag to reorder")
     Accessible.onIncreaseAction: {
@@ -50,6 +51,8 @@ DActionButton {
         case Qt.Key_Escape:
             if (!root.dragging)
                 return;
+            dragArea.dragStarted = false;
+            root.dragCanceledPending = true;
             root.dragCanceled();
             event.accepted = true;
             return;
@@ -59,10 +62,10 @@ DActionButton {
     MouseArea {
         id: cursorOverlay
 
-        parent: (dragArea.pressed && !root.dragging) ? (root.Window.contentItem ?? root) : root
+        parent: ((dragArea.pressed && !root.dragCanceledPending) || root.dragging) ? (root.Window.contentItem ?? root) : root
         anchors.fill: parent
         z: 999999
-        visible: dragArea.pressed && !root.dragging
+        visible: (dragArea.pressed && !root.dragCanceledPending) || root.dragging
         enabled: visible
         acceptedButtons: Qt.NoButton
         hoverEnabled: true
@@ -79,19 +82,19 @@ DActionButton {
         acceptedButtons: Qt.LeftButton
         hoverEnabled: false
         preventStealing: true
-        cursorShape: (pressed || root.dragging) ? Qt.ClosedHandCursor : Qt.OpenHandCursor
 
         onPressed: mouse => {
+            root.dragCanceledPending = false;
             root.forceActiveFocus(Qt.MouseFocusReason);
             dragOrigin = root.coordinateItem.mapFromItem(dragArea, mouse.x, mouse.y);
             dragStarted = false;
         }
         onPositionChanged: mouse => {
-            if (!pressed)
+            if (!pressed || root.dragCanceledPending)
                 return;
             const pos = root.coordinateItem.mapFromItem(dragArea, mouse.x, mouse.y);
             if (!dragStarted) {
-                if (Math.abs(pos.y - dragOrigin.y) < Qt.styleHints.startDragDistance)
+                if (Math.hypot(pos.x - dragOrigin.x, pos.y - dragOrigin.y) < Qt.styleHints.startDragDistance)
                     return;
                 dragStarted = true;
                 root.started(dragOrigin);
@@ -103,11 +106,13 @@ DActionButton {
             if (dragStarted && root.dragging)
                 root.finished();
             dragStarted = false;
+            root.dragCanceledPending = false;
         }
         onCanceled: {
             if (dragStarted)
                 root.dragCanceled();
             dragStarted = false;
+            root.dragCanceledPending = false;
         }
     }
 }

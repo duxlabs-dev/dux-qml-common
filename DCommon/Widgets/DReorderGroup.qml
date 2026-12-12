@@ -76,7 +76,7 @@ QtObject {
         }
         const from = source;
         const to = target;
-        const fromIndex = sourceIndex;
+        const fromIndex = from.modelIndexOf(sourceIndex);
         const toIndex = targetIndex;
         cancel();
         if (to)

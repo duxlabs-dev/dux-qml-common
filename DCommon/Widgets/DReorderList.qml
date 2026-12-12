@@ -11,6 +11,8 @@ Item {
     readonly property int count: repeater.count
     property var _repeaterModel: []
     property var _callerOrder: []
+    property bool _syncingModel: false
+    property int _modelSyncId: 0
     property real spacing: Style.groupedListGap
     property var flickable: null
     property int columns: 1
@@ -55,7 +57,17 @@ Item {
         }, (_, i) => i);
     }
 
+    function modelIndexOf(repeaterIndex) {
+        if (_callerOrder.length !== count)
+            return repeaterIndex;
+        const pos = _callerOrder.indexOf(repeaterIndex);
+        return pos >= 0 ? pos : repeaterIndex;
+    }
+
     function syncModel() {
+        ++_modelSyncId;
+        if (draggingIndex >= 0)
+            cancel();
         if (Array.isArray(model) && Array.isArray(_repeaterModel) && model.length === _repeaterModel.length && model.length > 0) {
             const nextOrder = [];
             const used = {};
@@ -83,14 +95,16 @@ Item {
                 return;
             }
         }
+        _syncingModel = true;
         _repeaterModel = model;
-        _callerOrder = Array.from({
-            length: repeater.count
-        }, (_, i) => i);
+        _callerOrder = identityOrder();
+        _syncingModel = false;
         reset();
     }
 
     function reset() {
+        focusTimer.stop();
+        focusIndex = -1;
         animateLayout = false;
         cancel();
         layout();
@@ -263,8 +277,10 @@ Item {
         gapIndex = -1;
         layout();
         if (didReorder) {
-            _callerOrder = next.slice();
+            const syncId = _modelSyncId;
             reordered(next.map(repIdx => base.indexOf(repIdx)));
+            if (_modelSyncId === syncId)
+                order = base.slice();
         }
         focusTimer.restart();
     }
@@ -291,9 +307,11 @@ Item {
         next.splice(target, 0, index);
         focusIndex = index;
         focusReason = Qt.TabFocusReason;
-        _callerOrder = next.slice();
+        const syncId = _modelSyncId;
         order = next.slice();
         reordered(next.map(repIdx => base.indexOf(repIdx)));
+        if (_modelSyncId === syncId)
+            order = base.slice();
         focusTimer.restart();
     }
 
@@ -310,6 +328,8 @@ Item {
 
     onModelChanged: syncModel()
     onCountChanged: {
+        if (_syncingModel)
+            return;
         if (count !== _callerOrder.length)
             _callerOrder = identityOrder();
         reset();
@@ -339,7 +359,7 @@ Item {
     onGapHeightChanged: root.layout()
     onCrossSectionActiveChanged: {
         if (crossSectionActive)
-            order = identityOrder();
+            order = _callerOrder.length === count ? _callerOrder.slice() : identityOrder();
     }
     onVisibleChanged: {
         if (!visible)
@@ -373,18 +393,6 @@ Item {
             }
             onItemHeightChanged: root.layout()
         }
-    }
-
-    MouseArea {
-        id: dragOverlay
-        parent: root.draggingIndex >= 0 ? (root.Window.contentItem ?? root) : root
-        anchors.fill: parent
-        z: 999999
-        visible: root.draggingIndex >= 0
-        enabled: visible
-        acceptedButtons: Qt.NoButton
-        hoverEnabled: true
-        cursorShape: Qt.ClosedHandCursor
     }
 
     Timer {
