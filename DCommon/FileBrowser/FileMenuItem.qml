@@ -13,8 +13,21 @@ StyledButton {
     property bool danger: false
     property bool highlighted: false
     property string shortcutText: ""
+    // whether each edge ends the menu, ends a section or meets another row
+    property int topEdge: FileMenuRows.Inner
+    property int bottomEdge: FileMenuRows.Inner
+    property real topRadius: rowContainer?.radiusFor(topEdge) ?? Style.cornerRadiusS
+    property real bottomRadius: rowContainer?.radiusFor(bottomEdge) ?? Style.cornerRadiusS
 
     readonly property bool hasLeadingIcon: appIcon !== "" || iconName !== ""
+
+    readonly property FileMenuRows rowContainer: {
+        for (let item = parent; item; item = item.parent) {
+            if (item instanceof FileMenuRows)
+                return item;
+        }
+        return null;
+    }
 
     readonly property color contentColor: {
         if (!enabled)
@@ -29,8 +42,14 @@ StyledButton {
 
     width: parent?.width ?? 0
     implicitHeight: Style.menuRowHeight
-    radius: Style.cornerRadiusS
+    topLeftRadius: topRadius
+    topRightRadius: topRadius
+    bottomLeftRadius: bottomRadius
+    bottomRightRadius: bottomRadius
     color: "transparent"
+
+    onRowContainerChanged: rowContainer?.scheduleEdges()
+    onVisibleChanged: rowContainer?.scheduleEdges()
 
     StateLayer {
         control: root
@@ -42,7 +61,10 @@ StyledButton {
     FocusRing {
         visible: root.visualFocus
         anchors.margins: Style.focusRingWidth / 2
-        radius: Math.max(0, root.radius - Style.focusRingWidth / 2)
+        topLeftRadius: Math.max(0, root.topRadius - Style.focusRingWidth / 2)
+        topRightRadius: Math.max(0, root.topRadius - Style.focusRingWidth / 2)
+        bottomLeftRadius: Math.max(0, root.bottomRadius - Style.focusRingWidth / 2)
+        bottomRightRadius: Math.max(0, root.bottomRadius - Style.focusRingWidth / 2)
     }
 
     Row {
