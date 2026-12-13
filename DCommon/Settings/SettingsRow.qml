@@ -26,6 +26,8 @@ T.Control {
     property string iconName: ""
     property bool iconBox: false
     property bool clickable: false
+    // True while a nested control of a clickable row is hovered or focused: the row stays at rest.
+    property bool nestedControlActive: false
     property bool showChevron: false
     property string trailingBadge: ""
     property bool trailingOnTitleLine: false
@@ -203,6 +205,8 @@ T.Control {
                         return 0;
                     if (clickControl.down)
                         return Style.stateLayerPressed;
+                    if (root.nestedControlActive)
+                        return root.visualFocus ? Style.stateLayerFocus : 0;
                     if (root.focusWithin)
                         return Style.stateLayerFocus;
                     return root.headerHovered && !root.resetChipHovered ? Style.stateLayerHover : 0;
@@ -274,7 +278,7 @@ T.Control {
     HoverHandler {
         id: rowHover
         enabled: root.clickable
-        cursorShape: root.headerHovered ? Qt.PointingHandCursor : Qt.ArrowCursor
+        cursorShape: root.headerHovered && !root.nestedControlActive ? Qt.PointingHandCursor : Qt.ArrowCursor
     }
 
     Column {
