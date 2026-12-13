@@ -53,7 +53,7 @@ Flickable {
     maximumFlickVelocity: Scroll.maximumFlickVelocity
     boundsBehavior: Flickable.StopAtBounds
     boundsMovement: Flickable.FollowBoundsBehavior
-    pressDelay: touchPressDelay.pressDelay
+    pressDelay: 0
     flickableDirection: horizontal ? Flickable.HorizontalFlick : Flickable.VerticalFlick
 
     WheelHandler {
@@ -254,11 +254,6 @@ Flickable {
 
     DTopFade {
         view: flickable
-    }
-
-    DTouchPressDelay {
-        id: touchPressDelay
-        parent: flickable
     }
 
     ScrollBar.vertical: DScrollbar {

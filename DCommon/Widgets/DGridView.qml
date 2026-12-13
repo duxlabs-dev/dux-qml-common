@@ -38,7 +38,7 @@ GridView {
     maximumFlickVelocity: Scroll.maximumFlickVelocity
     boundsBehavior: Flickable.StopAtBounds
     boundsMovement: Flickable.FollowBoundsBehavior
-    pressDelay: touchPressDelay.pressDelay
+    pressDelay: 0
     flickableDirection: Flickable.VerticalFlick
 
     onMovementStarted: {
@@ -228,11 +228,6 @@ GridView {
 
     DTopFade {
         view: gridView
-    }
-
-    DTouchPressDelay {
-        id: touchPressDelay
-        parent: gridView
     }
 
     ScrollBar.vertical: DScrollbar {

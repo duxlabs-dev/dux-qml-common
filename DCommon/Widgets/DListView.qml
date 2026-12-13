@@ -127,7 +127,7 @@ ListView {
     maximumFlickVelocity: Scroll.maximumFlickVelocity
     boundsBehavior: Flickable.StopAtBounds
     boundsMovement: Flickable.FollowBoundsBehavior
-    pressDelay: touchPressDelay.pressDelay
+    pressDelay: 0
     flickableDirection: Flickable.VerticalFlick
 
     // A released delegate keeps painting at its old spot until deleteLater runs; Qt marks it with index -1.
@@ -404,11 +404,6 @@ ListView {
 
     DTopFade {
         view: listView
-    }
-
-    DTouchPressDelay {
-        id: touchPressDelay
-        parent: listView
     }
 
     ScrollBar.vertical: DScrollbar {
