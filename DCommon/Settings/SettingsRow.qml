@@ -332,6 +332,8 @@ T.Control {
                             name: root.iconName
                             size: root.iconBox ? Style.iconSizeMedium : Style.iconSize
                             color: root.iconColor
+                            // A pixel-snapped glyph lands elsewhere in a page drawn as one image, then jumps when the page is live again
+                            smoothTransform: true
                         }
                     }
                 }
@@ -404,6 +406,7 @@ T.Control {
                                 name: "restart_alt"
                                 size: Style.iconSizeSmall
                                 color: root.supportingContentColor
+                                smoothTransform: true
                             }
 
                             StateLayer {
@@ -469,6 +472,7 @@ T.Control {
                         name: "chevron_right"
                         size: Style.iconSize
                         color: root.supportingContentColor
+                        smoothTransform: true
                         rotation: I18n.isRtl ? 180 : 0
                     }
                 }
