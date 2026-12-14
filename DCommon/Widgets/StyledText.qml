@@ -47,6 +47,7 @@ Text {
     renderTypeQuality: resolvedRenderQuality
 
     Behavior on opacity {
+        enabled: !Style.reduceMotion
         NumberAnimation {
             duration: Style.expressiveDurations.expressiveSlowEffects
             easing.type: Easing.BezierSpline
