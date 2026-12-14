@@ -1,15 +1,15 @@
 import QtQuick
 import QtQuick.Controls
-import qs.DCommon.Common
 import qs.DCommon.Widgets
 import "../Common/WheelInput.js" as WheelInput
+import "ScrollConstants.js" as Scroll
 
 // A horizontal list for rows inside a vertical scroller (carousels, shelves). Sideways wheel and Shift+wheel scroll
 // the row; vertical wheel goes on to the nearest scrolling ancestor (a DFlickable, DListView or DGridView).
 ListView {
     id: root
 
-    property real mouseWheelSpeed: Style.spacingXL * 3
+    property real mouseWheelSpeed: Scroll.mouseWheelSpeed
     // the wheel moved the row
     signal userScrolled
 
