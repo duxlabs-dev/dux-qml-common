@@ -111,11 +111,12 @@ ListView {
         DListHighlight {
             readonly property Item row: listView.currentItem
             visible: row !== null
-            animate: listView.animateSelection && listView._selectionMotionReady
-            x: row?.x ?? 0
-            y: row?.y ?? 0
-            width: row?.width ?? 0
-            height: row?.height ?? 0
+            // a pressed row draws in on its own motion; the highlight follows it exactly instead of easing after it
+            animate: listView.animateSelection && listView._selectionMotionReady && !(row?.down ?? false) && !(row?.leftInset ?? 0) && !(row?.topInset ?? 0)
+            x: (row?.x ?? 0) + (row?.leftInset ?? 0)
+            y: (row?.y ?? 0) + (row?.topInset ?? 0)
+            width: (row?.width ?? 0) - (row?.leftInset ?? 0) - (row?.rightInset ?? 0)
+            height: (row?.height ?? 0) - (row?.topInset ?? 0) - (row?.bottomInset ?? 0)
             topLeftRadius: row?.topLeftRadius ?? radius
             topRightRadius: row?.topRightRadius ?? radius
             bottomLeftRadius: row?.bottomLeftRadius ?? radius

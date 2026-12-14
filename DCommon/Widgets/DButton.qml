@@ -174,5 +174,6 @@ StyledButton {
         active: root.pressFeedback
         depth: 0
         rippleColor: root.textColor
+        enableRipple: root.enableRipple
     }
 }

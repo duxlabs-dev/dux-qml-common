@@ -15,6 +15,7 @@ Item {
     // any button type, or a row built on one; read for down, radius and clicked
     required property var control
     property color rippleColor: Style.onSurface
+    property bool enableRipple: Style.enableRippleEffects
     property bool cancelled: false
     property bool active: true
     // how far the surface draws in per side while held; small controls draw in at most an eighth of their short side
@@ -135,6 +136,7 @@ Item {
         active: false
         sourceComponent: DRipple {
             rippleColor: root.rippleColor
+            enableRipple: root.enableRipple
             cornerRadius: root.control?.radius ?? 0
             topLeftRadius: root.control?.topLeftRadius ?? cornerRadius
             topRightRadius: root.control?.topRightRadius ?? cornerRadius
