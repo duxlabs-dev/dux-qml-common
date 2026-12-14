@@ -4,6 +4,9 @@ import qs.DCommon.Common
 StyledButton {
     id: root
 
+    // shrinks while pressed; off for a button that sets enableScaleAnimation
+    property bool pressFeedback: true
+
     property bool busy: false
     property string reserveText: ""
     property string shape: "round"
@@ -163,5 +166,11 @@ StyledButton {
             color: root.contentColor
             anchors.verticalCenter: parent.verticalCenter
         }
+    }
+
+    DPressFeedback {
+        control: root
+        active: root.pressFeedback && !root.enableScaleAnimation
+        rippleColor: root.textColor
     }
 }

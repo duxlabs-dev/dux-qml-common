@@ -5,6 +5,11 @@ import "../Common/Contrast.js" as Contrast
 StyledButton {
     id: root
 
+    // shrinks while pressed and ripples on Enter
+    property bool pressFeedback: true
+    // set while a drag owns the press
+    property bool pressCancelled: false
+
     property string iconName: ""
     property int iconSize: Style.iconSizeMedium
     property color iconColor: Style.onSurfaceVariant
@@ -79,5 +84,12 @@ StyledButton {
         onExited: root.exited()
         tooltipText: root.tooltipText
         tooltipSide: root.tooltipSide
+    }
+
+    DPressFeedback {
+        control: root
+        active: root.pressFeedback
+        cancelled: root.pressCancelled
+        rippleColor: root.stateColor
     }
 }

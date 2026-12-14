@@ -6,6 +6,9 @@ import qs.DCommon.Common
 StyledButton {
     id: root
 
+    // shrinks while pressed and ripples on Enter
+    property bool pressFeedback: true
+
     property string iconName: ""
     property string colorRole: "primaryContainer"
     property bool busy: false
@@ -109,5 +112,11 @@ StyledButton {
             color: root.contentColor
             anchors.verticalCenter: parent.verticalCenter
         }
+    }
+
+    DPressFeedback {
+        control: root
+        active: root.pressFeedback
+        rippleColor: root.contentColor
     }
 }

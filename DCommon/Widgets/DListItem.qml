@@ -4,6 +4,11 @@ import qs.DCommon.Common
 StyledButton {
     id: root
 
+    // shrinks while pressed and ripples on Enter
+    property bool pressFeedback: true
+    // set while a drag owns the press
+    property bool pressCancelled: false
+
     property bool isSelected: false
     property color surfaceColor: Style.foregroundColor(Style.cardSurface, Style.isFloatingWindow(root))
     property bool firstInGroup: true
@@ -81,5 +86,12 @@ StyledButton {
     TapHandler {
         acceptedButtons: Qt.RightButton
         onTapped: eventPoint => root.contextMenuRequested(eventPoint.position.x, eventPoint.position.y)
+    }
+
+    DPressFeedback {
+        control: root
+        active: root.pressFeedback
+        cancelled: root.pressCancelled
+        rippleColor: root.contentColor
     }
 }
