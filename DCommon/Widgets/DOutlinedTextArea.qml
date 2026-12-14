@@ -51,7 +51,7 @@ Item {
     readonly property color labelColor: !enabled ? Style.onSurface_38 : error ? (hotHover ? Style.onErrorContainer : Style.error) : edit.activeFocus ? Style.primary : hotHover ? Style.onSurface : Style.onSurfaceVariant
     // the outline leaves a gap behind the label
     readonly property real gapStart: labelText.x - Style.spacingXS
-    readonly property real gapEnd: labelText.x + labelText.width + Style.spacingXS
+    readonly property real gapEnd: label !== "" ? labelText.x + labelText.width + Style.spacingXS : gapStart
 
     implicitHeight: box.y + box.height + (support.visible ? Style.spacingXS + support.height : 0)
     transform: DShake {
