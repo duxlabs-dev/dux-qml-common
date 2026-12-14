@@ -16,6 +16,8 @@ ScrollBar {
     readonly property bool scrollTargetMoving: !!scrollTarget && (scrollTarget.moving || scrollTarget.flicking || scrollTarget.isMomentumActive === true)
     readonly property bool shouldShow: pressed || hovered || active || scrollTargetMoving || _scrollBarActive
     readonly property bool scrollable: !!scrollTarget && scrollTarget.contentHeight > scrollTarget.height
+    // the view's direction, not the bar's own: the bar's follows the parent that placement picks
+    readonly property bool viewMirrored: !!targetFlickable && targetFlickable.LayoutMirroring.enabled
     readonly property var placement: targetFlickable && policy !== ScrollBar.AlwaysOff ? placementFor(targetFlickable) : null
     readonly property real thumbX: placement && _extentPrimed ? thumbXFor(targetFlickable, placement.room) : 0
 
@@ -40,7 +42,7 @@ ScrollBar {
             x += item.x;
             y += item.y;
             opacity *= item.opacity;
-            const extent = mirrored ? x : parent.width - x - view.width;
+            const extent = viewMirrored ? x : parent.width - x - view.width;
             if (room === 0 && extent >= Style.scrollbarThickness)
                 room = extent;
             if ((!result || room > 0) && !managesChildren(parent)) {
@@ -84,11 +86,11 @@ ScrollBar {
         lead = Math.max(0, Math.min(lead, view.width));
         trail = trail > 0 ? Math.min(trail, view.width) : view.width;
         const thickness = Style.scrollbarThickness;
-        const gutter = mirrored ? lead + room : view.width + room - trail;
+        const gutter = viewMirrored ? lead + room : view.width + room - trail;
         if (gutter < thickness)
-            return mirrored ? Style.spacingXXS - room : view.width + room - thickness - Style.spacingXXS;
+            return viewMirrored ? Style.spacingXXS - room : view.width + room - thickness - Style.spacingXXS;
         const gap = Math.min(Style.scrollbarGap, (gutter - thickness) / 2);
-        return mirrored ? lead - gap - thickness : trail + gap;
+        return viewMirrored ? lead - gap - thickness : trail + gap;
     }
 
     // childrenRect notifies from inside its first read; primed here so thumbX never sees it
