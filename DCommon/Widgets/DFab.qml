@@ -6,7 +6,7 @@ import qs.DCommon.Common
 StyledButton {
     id: root
 
-    // shrinks while pressed and ripples on Enter
+    // ripples on Enter
     property bool pressFeedback: true
 
     property string iconName: ""
@@ -117,6 +117,7 @@ StyledButton {
     DPressFeedback {
         control: root
         active: root.pressFeedback
+        depth: 0
         rippleColor: root.contentColor
     }
 }

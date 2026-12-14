@@ -4,7 +4,7 @@ import qs.DCommon.Common
 StyledButton {
     id: root
 
-    // shrinks while pressed and ripples on Enter
+    // draws the row in while pressed and ripples on Enter
     property bool pressFeedback: true
     // set while a drag owns the press
     property bool pressCancelled: false
@@ -58,10 +58,10 @@ StyledButton {
         sourceComponent: Rectangle {
             parent: root.listView.contentItem
             z: -1
-            x: root.x
-            y: root.y
-            width: root.width
-            height: root.height
+            x: root.x + root.leftInset
+            y: root.y + root.topInset
+            width: root.width - root.leftInset - root.rightInset
+            height: root.height - root.topInset - root.bottomInset
             visible: root.visible && !root._pooled
             opacity: root.opacity
             color: root.surfaceColor
@@ -76,6 +76,10 @@ StyledButton {
 
     StateLayer {
         id: stateLayer
+        anchors.leftMargin: root.leftInset
+        anchors.rightMargin: root.rightInset
+        anchors.topMargin: root.topInset
+        anchors.bottomMargin: root.bottomInset
         control: root
         disabled: !root.enabled
         hovered: root.isHovered

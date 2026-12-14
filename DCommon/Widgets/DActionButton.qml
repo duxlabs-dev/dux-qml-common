@@ -5,7 +5,7 @@ import "../Common/Contrast.js" as Contrast
 StyledButton {
     id: root
 
-    // shrinks while pressed and ripples on Enter
+    // ripples on Enter; a pointer press morphs the corners
     property bool pressFeedback: true
     // set while a drag owns the press
     property bool pressCancelled: false
@@ -90,6 +90,7 @@ StyledButton {
         control: root
         active: root.pressFeedback
         cancelled: root.pressCancelled
+        depth: 0
         rippleColor: root.stateColor
     }
 }

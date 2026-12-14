@@ -4,7 +4,7 @@ import qs.DCommon.Common
 StyledButton {
     id: root
 
-    // shrinks while pressed; off for a button that sets enableScaleAnimation
+    // ripples on Enter; a pointer press morphs the corners
     property bool pressFeedback: true
 
     property bool busy: false
@@ -48,6 +48,7 @@ StyledButton {
             return Style.spacingL;
         return Style.spacingXL;
     }
+    // opt-in press scale; it blurs text and icons at fractional display scales
     property bool enableScaleAnimation: false
     property bool enableRipple: Style.enableRippleEffects
     property real minimumWidth: Style.buttonMinWidth
@@ -170,7 +171,8 @@ StyledButton {
 
     DPressFeedback {
         control: root
-        active: root.pressFeedback && !root.enableScaleAnimation
+        active: root.pressFeedback
+        depth: 0
         rippleColor: root.textColor
     }
 }
