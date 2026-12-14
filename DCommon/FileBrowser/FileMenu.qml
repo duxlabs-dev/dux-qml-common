@@ -17,8 +17,40 @@ Popup {
     property Item pointedRow: null
     property bool coversParent: false
     property string backText: I18n.tr("Back", "menu row that returns to the parent menu")
+    // in segmented style, every section becomes its own card with. `FileMenuDivider`s are spacing instead of a visible line
+    property bool segmented: false
 
+    // for submenus: top level menu opens with large radius, submenu opens with smaller radius
+    // when the submenu becomes active (by hovering / keyboard), it gets the large radius, parent gets the small one
+    // the active one always has the large radius
+    property Popup activeMenu: null
+    readonly property Popup chainRoot: parentMenu ? parentMenu.chainRoot : root
+    readonly property bool active: chainRoot.activeMenu === root
     readonly property bool motionEnabled: FileBrowserMetrics.animationsEnabled
+    // opening and closing immediately sets the radius so there is no morph
+    property bool snapShape: false
+    property real containerRadius: active ? Style.cornerRadiusL : Style.cornerRadiusS
+
+    Behavior on containerRadius {
+        enabled: root.motionEnabled && !root.snapShape
+        DAnim {
+            duration: Style.expressiveDurations.expressiveFastSpatial
+            easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
+        }
+    }
+
+    component Surface: ElevationShadow {
+        level: Style.elevationLevel2
+        fallbackOffset: Style.spacingXS
+        targetColor: Style.cardSurface
+        borderColor: Style.outlineMedium
+        borderWidth: Style.layerOutlineWidth
+        shadowEnabled: Style.elevationEnabled && Style.popoutElevationEnabled
+    }
+
+    function activate() {
+        chainRoot.activeMenu = root;
+    }
 
     function openAt(pointX, pointY) {
         x = pointX;
@@ -34,8 +66,10 @@ Popup {
         submenuRow = source;
         highlight(source);
         child.openBeside(root, source);
-        if (fromKeys)
-            child.highlightEdge(false);
+        if (!fromKeys)
+            return;
+        child.activate();
+        child.highlightEdge(false);
     }
 
     function closeSubmenu() {
@@ -75,7 +109,8 @@ Popup {
     function activeRow() {
         if (highlightedItem && highlightedItem !== submenuRow)
             return highlightedItem;
-        return navigableItems().find(item => item.hovered) ?? highlightedItem;
+        // the menu's pointer tracking runs first. Not using `pointedRow` causes inconsistencies
+        return pointedRow ?? navigableItems().find(item => item.hovered) ?? highlightedItem;
     }
 
     function rowAt(sceneX, sceneY) {
@@ -108,7 +143,8 @@ Popup {
         if (!row || row === submenuRow)
             return;
         if (row.submenu) {
-            row.click();
+            // not click() because that simulates a click and causes a ripple effect through that
+            row.clicked();
             return;
         }
         if (!submenu)
@@ -118,22 +154,11 @@ Popup {
     }
 
     function navigableItems() {
-        const found = [];
-        collectItems(column, found);
-        return found;
+        return visibleRows().filter(item => item.enabled);
     }
 
-    function collectItems(item, out) {
-        for (const child of item.children) {
-            if (!child.visible)
-                continue;
-            if (child instanceof FileMenuItem) {
-                if (child.enabled)
-                    out.push(child);
-                continue;
-            }
-            collectItems(child, out);
-        }
+    function visibleRows() {
+        return column.visibleRows();
     }
 
     function highlight(item) {
@@ -189,30 +214,72 @@ Popup {
         highlight(null);
         pointedRow = null;
         flick.contentY = 0;
+        if (parentMenu)
+            return;
+        snapShape = true;
+        activate();
+        snapShape = false;
     }
     onAboutToHide: {
         closeSubmenu();
-        if (parentMenu?.submenu !== root)
+        if (!parentMenu)
             return;
+        if (parentMenu.submenu !== root) {
+            // The parent stays open and takes the large shape back.
+            if (active)
+                parentMenu.activate();
+            return;
+        }
         parentMenu.submenu = null;
         parentMenu.submenuRow = null;
         parentMenu.close();
     }
     onClosed: {
+        snapShape = true;
         parentMenu = null;
         coversParent = false;
+        activeMenu = null;
+        snapShape = false;
     }
 
     background: Item {
-        ElevationShadow {
+        id: backdrop
+
+        Surface {
             anchors.fill: parent
-            level: Style.elevationLevel2
-            fallbackOffset: Style.spacingXS
-            targetRadius: Style.cornerRadiusL
-            targetColor: Style.cardSurface
-            borderColor: Style.outlineMedium
-            borderWidth: Style.layerOutlineWidth
-            shadowEnabled: Style.elevationEnabled && Style.popoutElevationEnabled
+            visible: !root.segmented
+            targetRadius: root.containerRadius
+        }
+
+        // background cards for each section in segmented style
+        Repeater {
+            model: root.segmented ? column.sections.length : 0
+
+            Surface {
+                id: card
+
+                required property int index
+                readonly property var section: column.sections[index] ?? {
+                    "top": 0,
+                    "bottom": 0
+                }
+                readonly property real start: flick.y + section.top - flick.contentY - column.inset
+                readonly property real end: flick.y + section.bottom - flick.contentY + column.inset
+                // when one edge is outside the container (scrollable menus), that edge gets the menu's radius
+                readonly property bool cutTop: start < 0
+                readonly property bool cutBottom: end > backdrop.height
+                readonly property real topRadius: index === 0 || cutTop ? root.containerRadius : Style.cornerRadiusS
+                readonly property real bottomRadius: index === column.sections.length - 1 || cutBottom ? root.containerRadius : Style.cornerRadiusS
+
+                y: Math.max(0, card.start)
+                width: backdrop.width
+                height: Math.min(backdrop.height, card.end) - card.y
+                visible: card.height > 0
+                topLeftRadius: card.topRadius
+                topRightRadius: card.topRadius
+                bottomLeftRadius: card.bottomRadius
+                bottomRightRadius: card.bottomRadius
+            }
         }
     }
 
@@ -267,7 +334,12 @@ Popup {
         }
 
         HoverHandler {
+            id: pointer
+
             property point restingSpot
+
+            // Reach over the padding so the whole menu counts as hovered.
+            margin: root.padding
 
             // A resting pointer keeps reporting point changes.
             onPointChanged: {
@@ -277,6 +349,7 @@ Popup {
                 if (deltaX === 0 && deltaY === 0)
                     return;
                 restingSpot = spot;
+                root.activate();
                 if (root.highlightedItem && root.highlightedItem !== root.submenuRow)
                     root.highlight(null);
                 root.pointAt(root.rowAt(spot.x, spot.y), root.aimsAtSubmenu(deltaX, deltaY));
@@ -294,11 +367,16 @@ Popup {
             onTriggered: root.followPointer()
         }
 
-        Column {
+        FileMenuRows {
             id: column
 
             width: parent.width
-            spacing: 0
+            segmented: root.segmented
+            inset: root.padding
+            // A row's radius is its surface's radius minus the inset, so the gap stays even around the curve
+            outerRadius: Math.max(0, root.containerRadius - inset)
+            sectionRadius: segmented ? Math.max(0, Style.cornerRadiusS - inset) : innerRadius
+            innerRadius: segmented ? sectionRadius : Math.min(Style.cornerRadiusS, outerRadius)
 
             FileMenuItem {
                 visible: root.coversParent
