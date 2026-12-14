@@ -37,7 +37,7 @@ StyledButton {
 
     implicitWidth: buttonSize
     implicitHeight: buttonSize
-    radius: Style.buttonRadius(width - 2 * stateLayerInset, height - 2 * stateLayerInset, buttonSize, pressed, circular) + stateLayerInset
+    radius: Style.buttonRadius(width - 2 * stateLayerInset, height - 2 * stateLayerInset, buttonSize, pressed && !pressCancelled, circular) + stateLayerInset
     color: enabled || backgroundColor.a === 0 ? backgroundColor : Style.onSurface_10
     Accessible.role: Accessible.Button
     Accessible.name: tooltipText || iconName
