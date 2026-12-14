@@ -22,6 +22,8 @@ FocusScope {
     property Item returnFocusItem: null
     default property alias content: body.data
     readonly property alias contentItem: body
+    // top edge of the sheet in its own coordinates; follows the slide and the handle drag
+    readonly property real surfaceTop: surface.y
     readonly property bool animating: slide.running
     readonly property bool active: opened || progress > 0
     readonly property Item focusTarget: initialFocusItem?.visible && initialFocusItem.enabled ? initialFocusItem : focusItems(body)[0] ?? root
