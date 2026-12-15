@@ -1,0 +1,470 @@
+{
+  "%1 items": {
+    "%1 items": "%1 itens"
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 de %2"
+  },
+  "%1 selected": {
+    "%1 selected": "%1 selecionados"
+  },
+  "%1 × %2": {
+    "%1 × %2": "%1 × %2"
+  },
+  "%1, %2": {
+    "%1, %2": "%1, %2"
+  },
+  "1 item": {
+    "1 item": "1 item"
+  },
+  "1 selected": {
+    "1 selected": "1 selecionado"
+  },
+  "A file with this name already exists. Do you want to overwrite it?": {
+    "A file with this name already exists. Do you want to overwrite it?": "Já existe um arquivo com este nome. Deseja sobrescrevê-lo?"
+  },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": "Um nome não pode estar vazio nem conter uma barra"
+  },
+  "AM": {
+    "AM": "AM"
+  },
+  "Actions": {
+    "Actions": "Ações"
+  },
+  "Ascending": {
+    "Ascending": "Crescente"
+  },
+  "B": {
+    "B": "B"
+  },
+  "Back": {
+    "Back": "Voltar"
+  },
+  "Backspace": {
+    "Backspace": "Backspace"
+  },
+  "Binary file": {
+    "Binary file": "Arquivo binário"
+  },
+  "Broken link": {
+    "Broken link": "Link quebrado"
+  },
+  "Cancel": {
+    "Cancel": "Cancelar"
+  },
+  "Cards": {
+    "Cards": "Cartões"
+  },
+  "Chip": {
+    "Chip": "Chip"
+  },
+  "Choose icon": {
+    "Choose icon": "Escolher ícone"
+  },
+  "Clear": {
+    "Clear": "Limpar"
+  },
+  "Clear the selection": {
+    "Clear the selection": "Limpar a seleção"
+  },
+  "Close": {
+    "Close": "Fechar"
+  },
+  "Color": {
+    "Color": "Cor"
+  },
+  "Communication": {
+    "Communication": "Comunicação"
+  },
+  "Confirm": {
+    "Confirm": "Confirmar"
+  },
+  "Copy": {
+    "Copy": "Copiar"
+  },
+  "Copy path": {
+    "Copy path": "Copiar caminho"
+  },
+  "Create": {
+    "Create": "Criar"
+  },
+  "Created": {
+    "Created": "Criado"
+  },
+  "Custom": {
+    "Custom": "Personalizado"
+  },
+  "Decrease": {
+    "Decrease": "Diminuir"
+  },
+  "Default": {
+    "Default": "Padrão"
+  },
+  "Deleted": {
+    "Deleted": "Excluído"
+  },
+  "Descending": {
+    "Descending": "Decrescente"
+  },
+  "Development": {
+    "Development": "Desenvolvimento"
+  },
+  "Dimensions": {
+    "Dimensions": "Dimensões"
+  },
+  "Drag to reorder": {
+    "Drag to reorder": "Arraste para reordenar"
+  },
+  "Edit": {
+    "Edit": "Editar"
+  },
+  "Enter": {
+    "Enter": "Enter"
+  },
+  "Enter filename...": {
+    "Enter filename...": "Digite o nome do arquivo..."
+  },
+  "Enter time": {
+    "Enter time": "Digitar hora"
+  },
+  "File": {
+    "File": "Arquivo"
+  },
+  "File Already Exists": {
+    "File Already Exists": "O arquivo já existe"
+  },
+  "File System": {
+    "File System": "Sistema de arquivos"
+  },
+  "Files - %1": {
+    "Files - %1": "Arquivos - %1"
+  },
+  "Files are unavailable because the file service is not running": {
+    "Files are unavailable because the file service is not running": "Os arquivos estão indisponíveis porque o serviço de arquivos não está em execução"
+  },
+  "First %1 of %2": {
+    "First %1 of %2": "Primeiros %1 de %2"
+  },
+  "Folder": {
+    "Folder": "Pasta"
+  },
+  "Folder name": {
+    "Folder name": "Nome da pasta"
+  },
+  "Forward": {
+    "Forward": "Avançar"
+  },
+  "Fun": {
+    "Fun": "Diversão"
+  },
+  "GB": {
+    "GB": "GB"
+  },
+  "Grid view": {
+    "Grid view": "Visualização em grade"
+  },
+  "Hibernate": {
+    "Hibernate": "Hibernar"
+  },
+  "Hide details": {
+    "Hide details": "Ocultar detalhes"
+  },
+  "Hide keyboard": {
+    "Hide keyboard": "Ocultar teclado"
+  },
+  "Hide password": {
+    "Hide password": "Ocultar senha"
+  },
+  "Hide preview": {
+    "Hide preview": "Ocultar pré-visualização"
+  },
+  "Hold longer to confirm": {
+    "Hold longer to confirm": "Segure por mais tempo para confirmar"
+  },
+  "Hold to confirm (%1 ms)": {
+    "Hold to confirm (%1 ms)": "Segure para confirmar (%1 ms)"
+  },
+  "Hold to confirm (%1s)": {
+    "Hold to confirm (%1s)": "Segure para confirmar (%1s)"
+  },
+  "Home": {
+    "Home": "Início"
+  },
+  "Host": {
+    "Host": "Host"
+  },
+  "Hour": {
+    "Hour": "Hora"
+  },
+  "Increase": {
+    "Increase": "Aumentar"
+  },
+  "Inverse Surface": {
+    "Inverse Surface": "Superfície inversa"
+  },
+  "Jump to a folder you visited": {
+    "Jump to a folder you visited": "Ir para uma pasta que você visitou"
+  },
+  "Last used": {
+    "Last used": "Último uso"
+  },
+  "List view": {
+    "List view": "Visualização em lista"
+  },
+  "Location": {
+    "Location": "Localização"
+  },
+  "Log Out": {
+    "Log Out": "Encerrar sessão"
+  },
+  "MB": {
+    "MB": "MB"
+  },
+  "Match": {
+    "Match": "Correspondência"
+  },
+  "Maximize": {
+    "Maximize": "Maximizar"
+  },
+  "Media": {
+    "Media": "Mídia"
+  },
+  "Minimize": {
+    "Minimize": "Minimizar"
+  },
+  "Minute": {
+    "Minute": "Minuto"
+  },
+  "Modified": {
+    "Modified": "Modificado"
+  },
+  "Move to Trash": {
+    "Move to Trash": "Mover para a lixeira"
+  },
+  "Name": {
+    "Name": "Nome"
+  },
+  "Navigation": {
+    "Navigation": "Navegação"
+  },
+  "Nested chip": {
+    "Nested chip": "Chip aninhado"
+  },
+  "New folder": {
+    "New folder": "Nova pasta"
+  },
+  "No locations found": {
+    "No locations found": "Nenhum local encontrado"
+  },
+  "No matches": {
+    "No matches": "Nenhuma correspondência"
+  },
+  "Nothing is at this location": {
+    "Nothing is at this location": "Não há nada neste local"
+  },
+  "Numbers": {
+    "Numbers": "Números"
+  },
+  "OK": {
+    "OK": "OK"
+  },
+  "Open": {
+    "Open": "Abrir"
+  },
+  "Open in large view": {
+    "Open in large view": "Abrir em visualização ampliada"
+  },
+  "Original location": {
+    "Original location": "Local original"
+  },
+  "Overwrite": {
+    "Overwrite": "Sobrescrever"
+  },
+  "Owner": {
+    "Owner": "Proprietário"
+  },
+  "PM": {
+    "PM": "PM"
+  },
+  "Permissions": {
+    "Permissions": "Permissões"
+  },
+  "Power Off": {
+    "Power Off": "Desligar"
+  },
+  "Power Options": {
+    "Power Options": "Opções de energia"
+  },
+  "Primary Container": {
+    "Primary Container": "Contêiner primário"
+  },
+  "Quick Access": {
+    "Quick Access": "Acesso rápido"
+  },
+  "Reboot": {
+    "Reboot": "Reiniciar"
+  },
+  "Refresh": {
+    "Refresh": "Atualizar"
+  },
+  "Rename": {
+    "Rename": "Renomear"
+  },
+  "Reset to default": {
+    "Reset to default": "Restaurar padrão"
+  },
+  "Restore": {
+    "Restore": "Restaurar"
+  },
+  "Review changes": {
+    "Review changes": "Revisar alterações"
+  },
+  "Saturation %1%, brightness %2%": {
+    "Saturation %1%, brightness %2%": "Saturação %1%, brilho %2%"
+  },
+  "Save": {
+    "Save": "Salvar"
+  },
+  "Search for a location...": {
+    "Search for a location...": "Pesquisar um local..."
+  },
+  "Search...": {
+    "Search...": "Pesquisar..."
+  },
+  "Searching...": {
+    "Searching...": "Pesquisando..."
+  },
+  "Secondary Container": {
+    "Secondary Container": "Contêiner secundário"
+  },
+  "Select File": {
+    "Select File": "Selecionar arquivo"
+  },
+  "Select all": {
+    "Select all": "Selecionar tudo"
+  },
+  "Select time": {
+    "Select time": "Selecionar hora"
+  },
+  "Shift": {
+    "Shift": "Shift"
+  },
+  "Show details": {
+    "Show details": "Mostrar detalhes"
+  },
+  "Show hidden files": {
+    "Show hidden files": "Mostrar arquivos ocultos"
+  },
+  "Show password": {
+    "Show password": "Mostrar senha"
+  },
+  "Size": {
+    "Size": "Tamanho"
+  },
+  "Sort By": {
+    "Sort By": "Ordenar por"
+  },
+  "Space": {
+    "Space": "Espaço"
+  },
+  "Status": {
+    "Status": "Status"
+  },
+  "Surface": {
+    "Surface": "Superfície"
+  },
+  "Surface Container": {
+    "Surface Container": "Contêiner de superfície"
+  },
+  "Surface High": {
+    "Surface High": "Superfície alta"
+  },
+  "Surface Highest": {
+    "Surface Highest": "Superfície mais alta"
+  },
+  "Suspend": {
+    "Suspend": "Suspender"
+  },
+  "Switch User": {
+    "Switch User": "Trocar usuário"
+  },
+  "Switch to clock": {
+    "Switch to clock": "Alternar para relógio"
+  },
+  "Switch to text input": {
+    "Switch to text input": "Alternar para entrada de texto"
+  },
+  "System": {
+    "System": "Sistema"
+  },
+  "TB": {
+    "TB": "TB"
+  },
+  "Tertiary Container": {
+    "Tertiary Container": "Contêiner terciário"
+  },
+  "This folder could not be opened": {
+    "This folder could not be opened": "Não foi possível abrir esta pasta"
+  },
+  "This folder is empty": {
+    "This folder is empty": "Esta pasta está vazia"
+  },
+  "This folder no longer exists": {
+    "This folder no longer exists": "Esta pasta não existe mais"
+  },
+  "This item already exists": {
+    "This item already exists": "Este item já existe"
+  },
+  "This item cannot be moved here directly": {
+    "This item cannot be moved here directly": "Este item não pode ser movido para cá diretamente"
+  },
+  "This item could not be handled": {
+    "This item could not be handled": "Não foi possível processar este item"
+  },
+  "This item is in use": {
+    "This item is in use": "Este item está em uso"
+  },
+  "This item no longer exists": {
+    "This item no longer exists": "Este item não existe mais"
+  },
+  "This kind of location is not supported": {
+    "This kind of location is not supported": "Este tipo de local não é suportado"
+  },
+  "Today, %1": {
+    "Today, %1": "Hoje, %1"
+  },
+  "Tooltip": {
+    "Tooltip": "Dica"
+  },
+  "Type": {
+    "Type": "Tipo"
+  },
+  "Type a path, ~ or an address such as sftp://host": {
+    "Type a path, ~ or an address such as sftp://host": "Digite um caminho, ~ ou um endereço como sftp://host"
+  },
+  "Unknown": {
+    "Unknown": "Desconhecido"
+  },
+  "Use this folder": {
+    "Use this folder": "Usar esta pasta"
+  },
+  "Use ~ for your own home folder or type the full path": {
+    "Use ~ for your own home folder or type the full path": "Use ~ para a sua pasta pessoal ou digite o caminho completo"
+  },
+  "Workspace": {
+    "Workspace": "Área de trabalho"
+  },
+  "Yesterday, %1": {
+    "Yesterday, %1": "Ontem, %1"
+  },
+  "You do not have permission to do this": {
+    "You do not have permission to do this": "Você não tem permissão para fazer isso"
+  },
+  "You do not have permission to view this folder": {
+    "You do not have permission to view this folder": "Você não tem permissão para ver esta pasta"
+  },
+  "kB": {
+    "kB": "kB"
+  }
+}
