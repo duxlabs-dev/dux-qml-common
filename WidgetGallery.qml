@@ -31,6 +31,14 @@ Column {
             placeholderText: I18n.tr("Full name")
         }
 
+        DOutlinedTextArea {
+            width: Math.min(Theme.fieldDefaultWidth, root.width)
+            label: I18n.tr("Notes")
+            supportingText: I18n.tr("Shift+Enter adds a line")
+            showPasteButton: true
+            pasteTooltip: I18n.tr("Paste")
+        }
+
         DSearchField {
             width: Math.min(Theme.fieldDefaultWidth, root.width)
             placeholderText: I18n.tr("Search")
