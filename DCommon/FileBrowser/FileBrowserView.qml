@@ -160,6 +160,9 @@ FocusScope {
     }
 
     function refresh() {
+        if (!directory.pollOnFocus)
+            return;
+        viewBody.keepScroll();
         directory.refresh();
     }
 

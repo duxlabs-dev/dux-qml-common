@@ -212,6 +212,10 @@ FocusScope {
         scrollSettle.restart();
     }
 
+    function keepScroll() {
+        _pendingScroll = scrollOffset();
+    }
+
     function resetScroll() {
         if (columnsMode)
             return;
