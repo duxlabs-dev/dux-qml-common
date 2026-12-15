@@ -41,6 +41,7 @@ StyledButton {
     }
 
     width: parent?.width ?? 0
+    implicitWidth: Math.ceil(Style.spacingM * 2 + (hasLeadingIcon ? Style.menuItemIconSize + Style.spacingM : 0) + label.implicitWidth + (submenu || checked ? Style.menuItemIconSize + Style.spacingM : 0) + (shortcutText !== "" ? hint.implicitWidth + Style.spacingM : 0))
     implicitHeight: Style.menuRowHeight
     topLeftRadius: topRadius
     topRightRadius: topRadius
@@ -50,6 +51,7 @@ StyledButton {
 
     onRowContainerChanged: rowContainer?.scheduleEdges()
     onVisibleChanged: rowContainer?.scheduleEdges()
+    onImplicitWidthChanged: rowContainer?.scheduleEdges()
 
     StateLayer {
         control: root
@@ -96,6 +98,8 @@ StyledButton {
         }
 
         StyledText {
+            id: label
+
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - (root.hasLeadingIcon ? Style.menuItemIconSize + parent.spacing : 0) - (root.submenu || root.checked ? Style.menuItemIconSize + Style.spacingM : 0) - (hint.visible ? hint.implicitWidth + Style.spacingM : 0)
             text: root.text

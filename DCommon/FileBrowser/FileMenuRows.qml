@@ -18,6 +18,7 @@ Column {
     property real inset: 0
     // Section spans in this column's coordinates, before insets: [{ top, bottom }]
     property var sections: []
+    property real rowsWidth: 0
 
     function radiusFor(edge) {
         switch (edge) {
@@ -65,6 +66,7 @@ Column {
             return;
         const entries = [];
         collect(root, entries, true);
+        rowsWidth = entries.reduce((widest, entry) => entry instanceof FileMenuItem ? Math.max(widest, entry.implicitWidth) : widest, 0);
 
         // leading, trailing and repeated separators are dropped
         const groups = [];

@@ -81,19 +81,25 @@ Popup {
     }
 
     function openBeside(menu, row) {
-        const host = parent;
-        const frame = menu.background;
-        const edge = frame.mapToItem(null, 0, 0);
-        const after = edge.x + frame.width - FileBrowserMetrics.submenuOverlap;
-        const before = edge.x + FileBrowserMetrics.submenuOverlap - width;
+        const top = row ? row.mapToItem(null, 0, 0).y - topPadding : menu.background.mapToItem(null, 0, 0).y;
+        parentMenu = menu;
+        y = parent.mapFromItem(null, 0, top).y;
+        placeBesideParent();
+        open();
+    }
+
+    function placeBesideParent() {
+        if (!parentMenu)
+            return;
+        const frame = parentMenu.background;
+        const edge = frame.mapToItem(null, 0, 0).x;
+        const after = edge + frame.width - FileBrowserMetrics.submenuOverlap;
+        const before = edge + FileBrowserMetrics.submenuOverlap - width;
         const fitsAfter = after + width <= frame.Window.width;
         const fitsBefore = before >= 0;
         const preferAfter = I18n.isRtl ? !fitsBefore : fitsAfter || !fitsBefore;
-        const top = row ? row.mapToItem(null, 0, 0).y - topPadding : edge.y;
-        const point = host.mapFromItem(null, preferAfter ? after : before, top);
-        parentMenu = menu;
         coversParent = !fitsAfter && !fitsBefore;
-        openAt(point.x, point.y);
+        x = parent.mapFromItem(null, preferAfter ? after : before, 0).x;
     }
 
     function leaveSubmenu() {
@@ -197,7 +203,7 @@ Popup {
         highlight(last ? items[items.length - 1] : items[0]);
     }
 
-    width: FileBrowserMetrics.menuWidth
+    width: Math.max(FileBrowserMetrics.menuWidth, Math.min(column.rowsWidth + leftPadding + rightPadding, flick.Window.width - FileBrowserMetrics.menuMargin * 2))
     padding: Style.spacingXS
     margins: 0
     modal: parentMenu === null
@@ -210,6 +216,7 @@ Popup {
             blocking: true
         }
     }
+    onWidthChanged: placeBesideParent()
     onAboutToShow: {
         highlight(null);
         pointedRow = null;
