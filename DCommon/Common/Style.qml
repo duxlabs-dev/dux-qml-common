@@ -266,6 +266,12 @@ Singleton {
     readonly property real menuItemIconSize: densityLevel < -1 ? iconSizeSmall : iconSizeMedium
     readonly property real menuRowHeight: menuItemHeight + densityLevel * spacingXS
     readonly property real menuPadding: spacingS + densityLevel * spacingXXS
+    readonly property real menuWidth: spacingXL * 9
+    readonly property real menuDividerHeight: Math.max(spacingS, spacingS * 2 + densityLevel * spacingXS)
+    readonly property real menuScreenMargin: spacingL
+    readonly property real submenuOverlap: spacingS
+    readonly property real submenuAimSlope: 0.3
+    readonly property int submenuDelay: 200
     readonly property real groupedListGap: theme?.groupedListGap ?? spacingXXS
     readonly property real groupedListInnerRadius: theme?.groupedListInnerRadius ?? innerRadius("xs")
     readonly property real groupedListOuterRadius: theme?.groupedListOuterRadius ?? cornerRadiusL

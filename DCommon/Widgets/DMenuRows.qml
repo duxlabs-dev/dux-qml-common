@@ -12,7 +12,7 @@ Column {
     property real outerRadius: 0
     property real sectionRadius: innerRadius
     property real innerRadius: 0
-    // in segmented style, every section becomes its own card with. `FileMenuDivider`s are spacing instead of a visible line
+    // in segmented style, every section becomes its own card with. `DMenuDivider`s are spacing instead of a visible line
     property bool segmented: false
     // padding of a card and its rows
     property real inset: 0
@@ -22,9 +22,9 @@ Column {
 
     function radiusFor(edge) {
         switch (edge) {
-        case FileMenuRows.Outer:
+        case DMenuRows.Outer:
             return outerRadius;
-        case FileMenuRows.Section:
+        case DMenuRows.Section:
             return sectionRadius;
         default:
             return innerRadius;
@@ -41,11 +41,13 @@ Column {
         for (const child of item.children) {
             if (!child.visible)
                 continue;
-            if (child instanceof FileMenuItem) {
+            if (child instanceof DMenuRows)
+                continue;
+            if (child instanceof DMenuItem) {
                 out.push(child);
                 continue;
             }
-            if (child instanceof FileMenuDivider) {
+            if (child instanceof DMenuDivider) {
                 if (withSeparators)
                     out.push(child);
                 continue;
@@ -66,7 +68,7 @@ Column {
             return;
         const entries = [];
         collect(root, entries, true);
-        rowsWidth = entries.reduce((widest, entry) => entry instanceof FileMenuItem ? Math.max(widest, entry.implicitWidth) : widest, 0);
+        rowsWidth = entries.reduce((widest, entry) => entry instanceof DMenuItem ? Math.max(widest, entry.implicitWidth) : widest, 0);
 
         // leading, trailing and repeated separators are dropped
         const groups = [];
@@ -76,7 +78,7 @@ Column {
         // separators that follow while one is still pending are collapsed
         let pendingSeparator = null;
         for (const entry of entries) {
-            if (entry instanceof FileMenuItem) {
+            if (entry instanceof DMenuItem) {
                 if (pendingSeparator) {
                     separators.push(pendingSeparator);
                     groups.push(rows);
@@ -99,8 +101,8 @@ Column {
             const first = index === 0;
             const last = index === groups.length - 1;
             group.forEach((row, at) => {
-                row.topEdge = at > 0 ? FileMenuRows.Inner : first ? FileMenuRows.Outer : FileMenuRows.Section;
-                row.bottomEdge = at < group.length - 1 ? FileMenuRows.Inner : last ? FileMenuRows.Outer : FileMenuRows.Section;
+                row.topEdge = at > 0 ? DMenuRows.Inner : first ? DMenuRows.Outer : DMenuRows.Section;
+                row.bottomEdge = at < group.length - 1 ? DMenuRows.Inner : last ? DMenuRows.Outer : DMenuRows.Section;
             });
         });
 

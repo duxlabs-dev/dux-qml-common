@@ -7,9 +7,9 @@ Item {
     // Set by the menu when this separates nothing, e.g. it ends the menu.
     property bool collapsed: false
 
-    readonly property FileMenuRows rowContainer: {
+    readonly property DMenuRows rowContainer: {
         for (let item = parent; item; item = item.parent) {
-            if (item instanceof FileMenuRows)
+            if (item instanceof DMenuRows)
                 return item;
         }
         return null;
@@ -21,7 +21,7 @@ Item {
         if (collapsed)
             return 0;
         // The cards end an inset past the rows on both sides
-        return segmented ? Style.groupedListGap + rowContainer.inset * 2 : FileBrowserMetrics.menuDividerHeight;
+        return segmented ? Style.groupedListGap + rowContainer.inset * 2 : Style.menuDividerHeight;
     }
 
     onRowContainerChanged: rowContainer?.scheduleEdges()

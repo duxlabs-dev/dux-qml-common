@@ -123,14 +123,9 @@ Singleton {
     readonly property real paneRadius: Style.windowRadius
     readonly property real paneMargin: Style.spacingM
     readonly property real paneMarginHorizontal: Style.spacingL
-    readonly property real menuWidth: Style.spacingXL * 9
-    readonly property real menuDividerHeight: Math.max(Style.spacingS, Style.spacingS * 2 + densityStepS)
     readonly property real detailLabelWidth: Style.spacingXL * 5
     readonly property real splitterWidth: Style.spacingM
     readonly property real splitterHandleHeight: Style.iconSizeLarge
-    readonly property real menuMargin: Style.spacingL
-    readonly property real submenuOverlap: Style.spacingS
-    readonly property real submenuAimSlope: 0.3
     readonly property real pickerWidth: Style.launcherWidthLarge
     readonly property real pickerHeight: Style.launcherHeightDefault + Style.spacingXL
     readonly property real pickerMinWidth: Style.launcherWidthMicro
@@ -142,7 +137,6 @@ Singleton {
     readonly property real pickerSearchShare: 0.36
     readonly property real pickerSearchCollapseBelow: Style.sidebarWidth * 1.8
     readonly property int settleInterval: 150
-    readonly property int submenuDelay: 200
     readonly property int countPrefetchScreens: 3
     readonly property int skeletonDelay: 150
     readonly property int typeAheadInterval: 1000

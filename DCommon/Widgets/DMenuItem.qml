@@ -13,17 +13,19 @@ StyledButton {
     property bool danger: false
     property bool highlighted: false
     property string shortcutText: ""
+    property string trailingIconName: ""
     // whether each edge ends the menu, ends a section or meets another row
-    property int topEdge: FileMenuRows.Inner
-    property int bottomEdge: FileMenuRows.Inner
+    property int topEdge: DMenuRows.Inner
+    property int bottomEdge: DMenuRows.Inner
     property real topRadius: rowContainer?.radiusFor(topEdge) ?? Style.cornerRadiusS
     property real bottomRadius: rowContainer?.radiusFor(bottomEdge) ?? Style.cornerRadiusS
 
     readonly property bool hasLeadingIcon: appIcon !== "" || iconName !== ""
+    readonly property bool hasTrailingIcon: trailingIconName !== "" || submenu || checked
 
-    readonly property FileMenuRows rowContainer: {
+    readonly property DMenuRows rowContainer: {
         for (let item = parent; item; item = item.parent) {
-            if (item instanceof FileMenuRows)
+            if (item instanceof DMenuRows)
                 return item;
         }
         return null;
@@ -41,7 +43,7 @@ StyledButton {
     }
 
     width: parent?.width ?? 0
-    implicitWidth: Math.ceil(Style.spacingM * 2 + (hasLeadingIcon ? Style.menuItemIconSize + Style.spacingM : 0) + label.implicitWidth + (submenu || checked ? Style.menuItemIconSize + Style.spacingM : 0) + (shortcutText !== "" ? hint.implicitWidth + Style.spacingM : 0))
+    implicitWidth: Math.ceil(Style.spacingM * 2 + (hasLeadingIcon ? Style.menuItemIconSize + Style.spacingM : 0) + label.implicitWidth + (hasTrailingIcon ? Style.menuItemIconSize + Style.spacingM : 0) + (shortcutText !== "" ? hint.implicitWidth + Style.spacingM : 0))
     implicitHeight: Style.menuRowHeight
     topLeftRadius: topRadius
     topRightRadius: topRadius
@@ -101,7 +103,7 @@ StyledButton {
             id: label
 
             anchors.verticalCenter: parent.verticalCenter
-            width: parent.width - (root.hasLeadingIcon ? Style.menuItemIconSize + parent.spacing : 0) - (root.submenu || root.checked ? Style.menuItemIconSize + Style.spacingM : 0) - (hint.visible ? hint.implicitWidth + Style.spacingM : 0)
+            width: parent.width - (root.hasLeadingIcon ? Style.menuItemIconSize + parent.spacing : 0) - (root.hasTrailingIcon ? Style.menuItemIconSize + Style.spacingM : 0) - (hint.visible ? hint.implicitWidth + Style.spacingM : 0)
             text: root.text
             color: root.contentColor
             font.pixelSize: Style.fontSizeMedium
@@ -115,7 +117,7 @@ StyledButton {
         id: hint
 
         anchors.right: parent.right
-        anchors.rightMargin: Style.spacingM + (root.submenu || root.checked ? Style.menuItemIconSize + Style.spacingM : 0)
+        anchors.rightMargin: Style.spacingM + (root.hasTrailingIcon ? Style.menuItemIconSize + Style.spacingM : 0)
         anchors.verticalCenter: parent.verticalCenter
         visible: root.shortcutText !== ""
         text: root.shortcutText
@@ -128,9 +130,9 @@ StyledButton {
         anchors.right: parent.right
         anchors.rightMargin: Style.spacingM
         anchors.verticalCenter: parent.verticalCenter
-        visible: root.submenu || root.checked
-        name: root.submenu ? "chevron_right" : "check"
+        visible: root.hasTrailingIcon
+        name: root.trailingIconName || (root.submenu ? "chevron_right" : "check")
         size: Style.menuItemIconSize
-        color: root.submenu ? Style.surfaceVariantText : Style.primary
+        color: root.submenu || root.trailingIconName !== "" ? root.iconColor : Style.primary
     }
 }

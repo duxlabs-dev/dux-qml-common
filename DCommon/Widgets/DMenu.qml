@@ -17,7 +17,7 @@ Popup {
     property Item pointedRow: null
     property bool coversParent: false
     property string backText: I18n.tr("Back", "menu row that returns to the parent menu")
-    // in segmented style, every section becomes its own card with. `FileMenuDivider`s are spacing instead of a visible line
+    // in segmented style, every section becomes its own card with. `DMenuDivider`s are spacing instead of a visible line
     property bool segmented: false
 
     // for submenus: top level menu opens with large radius, submenu opens with smaller radius
@@ -26,7 +26,7 @@ Popup {
     property Popup activeMenu: null
     readonly property Popup chainRoot: parentMenu ? parentMenu.chainRoot : root
     readonly property bool active: chainRoot.activeMenu === root
-    readonly property bool motionEnabled: FileBrowserMetrics.animationsEnabled
+    readonly property bool motionEnabled: !Style.reduceMotion
     // opening and closing immediately sets the radius so there is no morph
     property bool snapShape: false
     property real containerRadius: active ? Style.cornerRadiusL : Style.cornerRadiusS
@@ -93,8 +93,8 @@ Popup {
             return;
         const frame = parentMenu.background;
         const edge = frame.mapToItem(null, 0, 0).x;
-        const after = edge + frame.width - FileBrowserMetrics.submenuOverlap;
-        const before = edge + FileBrowserMetrics.submenuOverlap - width;
+        const after = edge + frame.width - Style.submenuOverlap;
+        const before = edge + Style.submenuOverlap - width;
         const fitsAfter = after + width <= frame.Window.width;
         const fitsBefore = before >= 0;
         const preferAfter = I18n.isRtl ? !fitsBefore : fitsAfter || !fitsBefore;
@@ -127,7 +127,7 @@ Popup {
         if (!submenu)
             return false;
         const side = submenu.background.mapToItem(null, 0, 0).x > background.mapToItem(null, 0, 0).x ? 1 : -1;
-        return deltaX * side > Math.abs(deltaY) * FileBrowserMetrics.submenuAimSlope;
+        return deltaX * side > Math.abs(deltaY) * Style.submenuAimSlope;
     }
 
     function pointAt(row, aiming) {
@@ -203,7 +203,7 @@ Popup {
         highlight(last ? items[items.length - 1] : items[0]);
     }
 
-    width: Math.max(FileBrowserMetrics.menuWidth, Math.min(column.rowsWidth + leftPadding + rightPadding, flick.Window.width - FileBrowserMetrics.menuMargin * 2))
+    width: Math.max(Style.menuWidth, Math.min(column.rowsWidth + leftPadding + rightPadding, flick.Window.width - Style.menuScreenMargin * 2))
     padding: Style.spacingXS
     margins: 0
     modal: parentMenu === null
@@ -293,7 +293,7 @@ Popup {
     contentItem: DFlickable {
         id: flick
 
-        implicitHeight: Math.min(column.height, Math.max(Style.menuItemHeight * 3, flick.Window.height - FileBrowserMetrics.menuMargin * 2))
+        implicitHeight: Math.min(column.height, Math.max(Style.menuItemHeight * 3, flick.Window.height - Style.menuScreenMargin * 2))
         contentWidth: width
         contentHeight: column.height
         clip: true
@@ -370,11 +370,11 @@ Popup {
         Timer {
             id: submenuIntent
 
-            interval: FileBrowserMetrics.submenuDelay
+            interval: Style.submenuDelay
             onTriggered: root.followPointer()
         }
 
-        FileMenuRows {
+        DMenuRows {
             id: column
 
             width: parent.width
@@ -385,14 +385,14 @@ Popup {
             sectionRadius: segmented ? Math.max(0, Style.cornerRadiusS - inset) : innerRadius
             innerRadius: segmented ? sectionRadius : Math.min(Style.cornerRadiusS, outerRadius)
 
-            FileMenuItem {
+            DMenuItem {
                 visible: root.coversParent
                 iconName: "arrow_back"
                 text: root.backText
                 onClicked: root.back()
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: root.coversParent
             }
         }
