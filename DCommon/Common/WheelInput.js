@@ -63,6 +63,23 @@ function verticalNotchSteps(wheel, currentDistance, notchAngle, touchpadThreshol
     return accumulateSteps(currentDistance, delta, threshold);
 }
 
+// Velocity at lift time: samples older than the window are not part of the gesture's end
+function flingVelocity(samples, now, windowMs, maxVelocity) {
+    let first = 0;
+    while (first < samples.length && now - samples[first].time >= windowMs)
+        first++;
+    if (samples.length - first < 2)
+        return 0;
+    const span = now - samples[first].time;
+    if (span <= 0)
+        return 0;
+    let distance = 0;
+    for (let i = first; i < samples.length; i++)
+        distance += samples[i].delta;
+    const velocity = distance / span * 1000;
+    return Math.max(-maxVelocity, Math.min(maxVelocity, velocity));
+}
+
 function dominantDelta(point) {
     return Math.abs(point.x) > Math.abs(point.y) ? point.x : point.y;
 }
