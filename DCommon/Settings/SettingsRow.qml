@@ -51,6 +51,8 @@ T.Control {
     property bool modified: resetKeys.length > 0 && resetStore?.isDefault(resetKeys) === false
     property bool resetByKeys: true
     property bool resetInHeader: true
+    property string resetIconName: "restart_alt"
+    property string resetText: I18n.tr("Reset to default")
 
     default property alias trailing: trailingSlot.data
     property alias leading: leadingSlot.data
@@ -391,7 +393,7 @@ T.Control {
                                     easing.bezierCurve: Style.expressiveCurves.expressiveEffects
                                 }
                             }
-                            Accessible.name: I18n.tr("Reset to default")
+                            Accessible.name: root.resetText
                             Accessible.description: root.title
                             onClicked: root.resetRequested()
 
@@ -403,7 +405,7 @@ T.Control {
                                 anchors.right: parent.right
                                 anchors.rightMargin: SettingsMetrics.resetChipPaddingH - Style.spacingXXS
                                 anchors.verticalCenter: parent.verticalCenter
-                                name: "restart_alt"
+                                name: root.resetIconName
                                 size: Style.iconSizeSmall
                                 color: root.supportingContentColor
                                 smoothTransform: true
@@ -412,7 +414,7 @@ T.Control {
                             StateLayer {
                                 control: chip
                                 stateColor: root.contentColor
-                                tooltipText: I18n.tr("Reset to default")
+                                tooltipText: root.resetText
                             }
                         }
                     }
