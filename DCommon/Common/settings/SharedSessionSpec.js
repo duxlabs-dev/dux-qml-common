@@ -1,6 +1,21 @@
 .pragma library
 .import "../MaterialWallpaper.js" as MaterialWallpaper
 
+// A location is {name, latitude, longitude}, or null when unset. 0,0 is how older sessions and the backend say unset.
+function coerceLocation(value) {
+    var latitude = value?.latitude;
+    var longitude = value?.longitude;
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180)
+        return null;
+    if (latitude === 0 && longitude === 0)
+        return null;
+    return {
+        name: typeof value.name === "string" ? value.name : "",
+        latitude: latitude,
+        longitude: longitude
+    };
+}
+
 var SPEC = {
     isLightMode: {
         def: false
@@ -29,22 +44,15 @@ var SPEC = {
         def: {}
     },
     weatherLocation: {
-        def: ""
-    },
-    weatherCoordinates: {
-        def: ""
+        def: null,
+        coerce: coerceLocation
     },
     regionLocationAuto: {
         def: false
     },
-    regionLocationName: {
-        def: ""
-    },
-    regionLatitude: {
-        def: 0.0
-    },
-    regionLongitude: {
-        def: 0.0
+    regionLocation: {
+        def: null,
+        coerce: coerceLocation
     },
     weatherLocationOverride: {
         def: false
