@@ -34,6 +34,21 @@ var SPEC = {
     weatherCoordinates: {
         def: ""
     },
+    regionLocationAuto: {
+        def: false
+    },
+    regionLocationName: {
+        def: ""
+    },
+    regionLatitude: {
+        def: 0.0
+    },
+    regionLongitude: {
+        def: 0.0
+    },
+    weatherLocationOverride: {
+        def: false
+    },
     desktopWidgetInstancePositions: {
         def: {}
     },
