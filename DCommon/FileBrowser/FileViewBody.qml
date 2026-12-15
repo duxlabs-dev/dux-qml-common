@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.DCommon.Common
 import qs.DCommon.Widgets
+import "ClickIntent.js" as ClickIntent
 import "FilePreview.js" as FilePreview
 import "TypeAhead.js" as TypeAhead
 
@@ -353,23 +354,19 @@ FocusScope {
         if (!entry)
             return;
         selection.keyboardCursor = false;
-        if (!multiSelect) {
-            selection.select(entry.path);
-            return;
-        }
-        if (singleClickActivates && modifiers === Qt.NoModifier) {
+        switch (ClickIntent.resolve(entry, multiSelect, singleClickActivates, modifiers)) {
+        case ClickIntent.Intent.activate:
             activate(index);
             return;
-        }
-        if ((modifiers & Qt.ShiftModifier) !== 0) {
+        case ClickIntent.Intent.extend:
             selection.extendTo(directory.entries, index);
             return;
-        }
-        if ((modifiers & Qt.ControlModifier) !== 0) {
+        case ClickIntent.Intent.toggle:
             selection.toggle(entry.path);
             return;
+        default:
+            selection.select(entry.path);
         }
-        selection.select(entry.path);
     }
 
     function moveTo(target, modifiers) {
