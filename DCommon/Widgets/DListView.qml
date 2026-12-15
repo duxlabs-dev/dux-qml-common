@@ -108,19 +108,47 @@ ListView {
 
     Component {
         id: selectionHighlight
-        DListHighlight {
+        // the frame slides between rows; the highlight inside follows a pressed row's draw-in through its margins
+        Item {
+            id: highlightFrame
             readonly property Item row: listView.currentItem
+            readonly property bool animate: listView.animateSelection && listView._selectionMotionReady && !(row?.down ?? false)
             visible: row !== null
-            // a pressed row draws in on its own motion; the highlight follows it exactly instead of easing after it
-            animate: listView.animateSelection && listView._selectionMotionReady && !(row?.down ?? false) && !(row?.leftInset ?? 0) && !(row?.topInset ?? 0)
-            x: (row?.x ?? 0) + (row?.leftInset ?? 0)
-            y: (row?.y ?? 0) + (row?.topInset ?? 0)
-            width: (row?.width ?? 0) - (row?.leftInset ?? 0) - (row?.rightInset ?? 0)
-            height: (row?.height ?? 0) - (row?.topInset ?? 0) - (row?.bottomInset ?? 0)
-            topLeftRadius: row?.topLeftRadius ?? radius
-            topRightRadius: row?.topRightRadius ?? radius
-            bottomLeftRadius: row?.bottomLeftRadius ?? radius
-            bottomRightRadius: row?.bottomRightRadius ?? radius
+            x: row?.x ?? 0
+            y: row?.y ?? 0
+            width: row?.width ?? 0
+            height: row?.height ?? 0
+
+            Behavior on x {
+                enabled: highlightFrame.parent && highlightFrame.parent.visible && highlightFrame.animate && !Style.reduceMotion
+                NumberAnimation {
+                    duration: Style.expressiveDurations.expressiveFastEffects
+                    easing.type: Easing.BezierSpline
+                    easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
+                }
+            }
+            Behavior on y {
+                enabled: highlightFrame.parent && highlightFrame.parent.visible && highlightFrame.animate && !Style.reduceMotion
+                NumberAnimation {
+                    duration: Style.expressiveDurations.expressiveFastEffects
+                    easing.type: Easing.BezierSpline
+                    easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
+                }
+            }
+
+            DListHighlight {
+                readonly property Item row: highlightFrame.row
+                animate: false
+                anchors.fill: parent
+                anchors.leftMargin: row?.leftInset ?? 0
+                anchors.rightMargin: row?.rightInset ?? 0
+                anchors.topMargin: row?.topInset ?? 0
+                anchors.bottomMargin: row?.bottomInset ?? 0
+                topLeftRadius: row?.topLeftRadius ?? radius
+                topRightRadius: row?.topRightRadius ?? radius
+                bottomLeftRadius: row?.bottomLeftRadius ?? radius
+                bottomRightRadius: row?.bottomRightRadius ?? radius
+            }
         }
     }
 
