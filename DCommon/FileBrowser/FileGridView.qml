@@ -16,9 +16,12 @@ DGridView {
     property bool multiSelect: true
     property bool singleClickActivates: false
     property string nameHighlight: ""
+    property real viewportWidth: width
+    property point resizeOffsets: Qt.point(0, 0)
 
     readonly property real minimumCellWidth: iconSize + FileBrowserMetrics.gridTilePadding * 2 + FileBrowserMetrics.gridGap
-    readonly property int columnsPerRow: Math.max(1, Math.floor(width / minimumCellWidth))
+    readonly property real layoutWidth: viewportWidth + resizeOffsets.y
+    readonly property int columnsPerRow: columnsForWidth(layoutWidth)
     readonly property real labelLineHeight: Math.ceil(labelMetrics.lineSpacing)
     readonly property real contentOrigin: headerItem ? headerItem.y + headerItem.height : originY
 
@@ -32,6 +35,10 @@ DGridView {
     signal renameSubmitted(string path, string name)
     signal renameCancelled
     signal renameDismissed
+
+    function columnsForWidth(available) {
+        return Math.max(1, Math.floor(available / minimumCellWidth));
+    }
 
     function resetScroll() {
         positionViewAtBeginning();
@@ -90,7 +97,15 @@ DGridView {
     clip: true
     keyNavigationEnabled: false
     activeFocusOnTab: false
-    cellWidth: Math.floor(width / columnsPerRow)
+    cellWidth: {
+        const target = Math.floor(layoutWidth / columnsPerRow);
+        const span = resizeOffsets.y - resizeOffsets.x;
+        if (!span)
+            return target;
+        const startWidth = viewportWidth + resizeOffsets.x;
+        const start = Math.floor(startWidth / columnsForWidth(startWidth));
+        return target + (start - target) * resizeOffsets.y / span;
+    }
     cellHeight: iconSize + labelLineHeight * 3 + FileBrowserMetrics.gridTileVerticalPadding * 2 + FileBrowserMetrics.gridNameSpacing * 2
     cacheBuffer: Math.max(0, height)
     currentIndex: -1

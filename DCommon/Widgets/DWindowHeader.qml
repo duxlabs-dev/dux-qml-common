@@ -18,6 +18,9 @@ Item {
     property bool closeEnabled: true
     property bool closeVisible: true
     property string closeTooltipText: ""
+    // Only the button cluster, for a row the app shares with it; the caller gives the height and owns dragging.
+    property bool buttonsOnly: false
+    property bool buttonsDivider: false
     default property alias actions: extraActions.data
 
     readonly property bool compositorDecorated: controls !== null && !Host.ownWindowDecorations
@@ -26,11 +29,16 @@ Item {
     readonly property bool centered: titleAlignment === Text.AlignHCenter
     readonly property real edgeInset: horizontalPadding >= 0 ? horizontalPadding : Style.windowInset
     readonly property real titleGap: horizontalPadding >= 0 ? horizontalPadding : Style.spacingM
-    readonly property real buttonsReserve: buttons.width + edgeInset + titleGap
+    readonly property real buttonsReserve: collapsed ? 0 : buttons.width + edgeInset + titleGap
 
     signal closeRequested
 
-    implicitHeight: collapsed ? verticalPadding : Math.max(buttons.implicitHeight, titleColumn.implicitHeight) + verticalPadding * 2
+    implicitWidth: buttonsOnly ? buttonsReserve : 0
+    implicitHeight: {
+        if (collapsed)
+            return buttonsOnly ? 0 : verticalPadding;
+        return Math.max(buttons.implicitHeight, buttonsOnly ? 0 : titleColumn.implicitHeight) + verticalPadding * 2;
+    }
     height: implicitHeight
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
@@ -47,7 +55,7 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.rightMargin: Style.spacingM
-        enabled: root.controls !== null && !root.compositorDecorated
+        enabled: root.controls !== null && !root.compositorDecorated && !root.buttonsOnly
         onPressed: root.controls.tryStartMove()
         onDoubleClicked: root.controls.tryToggleMaximize()
     }
@@ -58,7 +66,7 @@ Item {
         x: root.centered ? (root.width - width) / 2 : (LayoutMirroring.enabled ? root.buttonsReserve : root.edgeInset)
         anchors.verticalCenter: parent.verticalCenter
         spacing: Style.spacingXS
-        visible: !root.compositorDecorated
+        visible: !root.compositorDecorated && !root.buttonsOnly
 
         StyledText {
             width: parent.width
@@ -88,12 +96,20 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: root.edgeInset
         anchors.verticalCenter: parent.verticalCenter
-        spacing: Style.windowInset
+        spacing: Style.spacingS
+
+        Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.buttonsDivider && !root.compositorDecorated
+            width: Style.outlineWidth
+            height: Style.iconSizeSmall
+            color: Style.outlineVariant
+        }
 
         Row {
             id: extraActions
             anchors.verticalCenter: parent.verticalCenter
-            spacing: Style.windowInset
+            spacing: Style.spacingS
         }
 
         WindowButton {
