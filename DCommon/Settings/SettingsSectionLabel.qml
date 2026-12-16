@@ -48,7 +48,7 @@ Item {
     signal toggleRequested
 
     width: parent?.width ?? 0
-    height: Math.max(label.implicitHeight, actionsRow.implicitHeight, collapsible ? caret.height : 0) + topGap + bottomGap
+    height: Math.max(label.implicitHeight, collapsible ? caret.height : 0) + topGap + bottomGap
 
     StyledText {
         id: label

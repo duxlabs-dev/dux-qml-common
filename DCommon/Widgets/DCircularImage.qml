@@ -11,6 +11,7 @@ Rectangle {
     property string fallbackIcon: "material:notifications"
     property string fallbackText: ""
     property bool cacheImages: true
+    property bool asynchronous: true
     property real ringWidth: 0
     property color ringColor: Style.surfaceVariant
     property bool hasImage: imageSource !== ""
@@ -181,7 +182,7 @@ Rectangle {
         Image {
             id: staticImage
             anchors.fill: parent
-            asynchronous: true
+            asynchronous: root.asynchronous
             fillMode: Image.PreserveAspectCrop
             smooth: true
             mipmap: true

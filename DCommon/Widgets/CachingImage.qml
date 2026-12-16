@@ -15,6 +15,12 @@ Item {
     property bool asynchronous: true
     // Remote images are fetched on every load by default; on, a scaled jpeg copy is kept in the image cache keyed by URL.
     property bool cacheRemote: false
+    property string cacheVariant: ""
+    // A PNG cache of a large opaque image takes about a second to encode on the GUI thread.
+    property bool cacheOpaque: false
+    property bool retainWhileLoading: false
+    // Overrides asynchronous: only a known cache file loads synchronously.
+    property bool syncCacheHits: false
     property bool _fromCache: false
     property string _originalSource: ""
     property string _cacheTarget: ""
@@ -47,13 +53,18 @@ Item {
         return hash.toString(16).padStart(8, '0');
     }
 
+    function cacheName(hash, remote) {
+        const variant = cacheVariant ? `-${cacheVariant}` : "";
+        return `${hash}@${maxCacheSize}x${maxCacheSize}${variant}.${remote || cacheOpaque ? "jpg" : "png"}`;
+    }
+
     readonly property string imageHash: normalizedPath ? djb2Hash(normalizedPath) : ""
     readonly property string cacheFileName: {
         if (!imageHash || isAnimated)
             return "";
-        if (isRemoteUrl)
-            return cacheRemote ? `${imageHash}@${maxCacheSize}x${maxCacheSize}.jpg` : "";
-        return `${imageHash}@${maxCacheSize}x${maxCacheSize}.png`;
+        if (isRemoteUrl && !cacheRemote)
+            return "";
+        return cacheName(imageHash, isRemoteUrl);
     }
     readonly property string cachePath: cacheFileName ? `${Paths.stringify(Paths.imagecache)}/${cacheFileName}` : ""
     readonly property string encodedImagePath: {
@@ -78,7 +89,8 @@ Item {
         id: staticImg
         anchors.fill: parent
         visible: !root.isAnimated
-        asynchronous: root.asynchronous
+        asynchronous: root.syncCacheHits ? !(root._fromCache && ImageCacheIndex.ready) : root.asynchronous
+        retainWhileLoading: root.retainWhileLoading
         fillMode: root.fillMode
         smooth: true
 
@@ -156,15 +168,19 @@ Item {
             staticImg.source = encoded;
             return;
         }
-        const cacheName = `${hash}@${maxCacheSize}x${maxCacheSize}.${remote ? "jpg" : "png"}`;
+        const fileName = cacheName(hash, remote);
         _originalSource = encoded;
-        _cacheTarget = `${Paths.stringify(Paths.imagecache)}/${cacheName}`;
-        if (ImageCacheIndex.ready && !ImageCacheIndex.has(cacheName)) {
+        _cacheTarget = `${Paths.stringify(Paths.imagecache)}/${fileName}`;
+        if (ImageCacheIndex.ready && !ImageCacheIndex.has(fileName)) {
             staticImg.loadOriginal();
             return;
         }
         _fromCache = true;
-        staticImg.sourceSize = undefined;
+        // Resetting sourceSize reloads the current source, possibly a full-size original, synchronously.
+        if (staticImg.sourceSize.width > 0) {
+            staticImg.source = "";
+            staticImg.sourceSize = undefined;
+        }
         staticImg.source = _cacheTarget;
     }
 

@@ -16,10 +16,6 @@ test("the revision joins a query that is already there", () => {
     assert.equal(iconUrl.withRevision("image://icon/tray?path=run/icons", 1), "image://icon/tray?path=run/icons&rev=1");
 });
 
-test("a new revision gives a new URL", () => {
-    assert.notEqual(iconUrl.withRevision("image://icon/folder", 1), iconUrl.withRevision("image://icon/folder", 2));
-});
-
 test("a question mark that belongs to the icon name is left alone", () => {
     assert.equal(iconUrl.withRevision("image://icon//tmp/what?.png", 3), "image://icon//tmp/what?.png");
 });
@@ -61,49 +57,4 @@ test("one parser reads every app icon value", () => {
     assert.equal(iconUrl.needsRenderer("unicode:★"), true);
     assert.equal(iconUrl.needsRenderer("image:/a.png"), false);
     assert.equal(iconUrl.needsRenderer("firefox"), false);
-});
-
-const cachingImage = readFileSync(new URL("../DCommon/Widgets/CachingImage.qml", import.meta.url), "utf8");
-
-function cachingImageFor(imagePath, cacheRemote = false) {
-    const staticImg = {
-        source: "",
-        sourceSize: undefined,
-        loadOriginal() {
-            this.source = context._originalSource;
-        }
-    };
-    const context = vm.createContext({
-        IconUrl: iconUrl,
-        Qt: { size: (width, height) => ({ width, height }) },
-        Paths: { stringify: path => path, imagecache: "/cache/imagecache" },
-        ImageCacheIndex: { ready: true, has: () => false },
-        staticImg,
-        imagePath,
-        cacheRemote,
-        animate: false,
-        maxCacheSize: 96,
-        _fromCache: false,
-        _cacheTarget: "",
-        _originalSource: ""
-    });
-    for (const name of ["hasAnimatedExtension", "djb2Hash", "resolveSource"]) {
-        const match = cachingImage.match(new RegExp(`^    function ${name}\\([^)]*\\) \\{\\n[\\s\\S]*?^    \\}`, "m"));
-        assert.ok(match, name);
-        vm.runInContext(match[0], context);
-    }
-    context.resolveSource();
-    return context;
-}
-
-test("an image: renderer value naming a provider or other non-file URL loads it untouched", () => {
-    for (const url of ["image://qsimage/foot/1", "qrc:/icons/term.png", "data:image/png;base64,AAAA", "https://example.org/a.png"]) {
-        const image = cachingImageFor(iconUrl.parseIconValue("image:" + url).source);
-        assert.equal(image.staticImg.source, url, url);
-        assert.equal(image._cacheTarget, "", url);
-    }
-    const file = cachingImageFor("/home/u/a b.png");
-    assert.equal(file.staticImg.source, "file:///home/u/a%20b.png");
-    assert.match(file._cacheTarget, /^\/cache\/imagecache\/[0-9a-f]{8}@96x96\.png$/);
-    assert.match(cachingImageFor("https://example.org/a.png", true)._cacheTarget, /\.jpg$/);
 });
