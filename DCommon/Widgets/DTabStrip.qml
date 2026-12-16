@@ -33,7 +33,10 @@ Item {
     property real closingCount: 0
     property int dropIndex: -1
     readonly property real tabSpacing: connected ? Style.spacingS : Style.spacingXS
-    readonly property real tabHeight: connected ? Style.buttonHeightS : floatingTabHeight
+    readonly property real tabHeight: connected ? Style.windowChromeHeight - Style.windowChromeInset : floatingTabHeight
+    // Connected tabs keep their content on the window buttons' line; the rest of the tab joins the toolbar.
+    readonly property real contentHeight: connected ? Style.windowButtonSize : tabHeight
+    readonly property real contentCenter: height - tabHeight + contentHeight / 2
     readonly property real tabRadius: Style.cornerRadiusM
     readonly property real filletSize: connected ? Math.min(tabRadius, tabHeight / 2) : 0
     readonly property real focusHeadroom: Style.spacingXS
@@ -86,7 +89,7 @@ Item {
         }
     }
 
-    implicitHeight: Math.max(Style.buttonHeightS, tabHeight)
+    implicitHeight: Math.max(addButton.height, tabHeight)
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
     onVisibleChanged: {
@@ -562,7 +565,7 @@ Item {
                     Rectangle {
                         LayoutMirroring.enabled: false
                         x: row.LayoutMirroring.enabled ? -(row.tabSpacing + width) / 2 : tab.width + (row.tabSpacing - width) / 2
-                        anchors.verticalCenter: parent.verticalCenter
+                        y: (row.contentHeight - height) / 2
                         width: Style.dividerWidth
                         height: Style.iconSizeSmall
                         color: Style.outlineVariant
@@ -573,8 +576,7 @@ Item {
                     // No ripple: it would fill only the inset layer while the selected tab grows its fillets.
                     StateLayer {
                         control: tab
-                        anchors.topMargin: row.connected ? Style.spacingXS : 0
-                        anchors.bottomMargin: row.connected ? Style.spacingXS : 0
+                        anchors.bottomMargin: row.connected ? row.tabHeight - row.contentHeight : 0
                         enableRipple: !row.connected && Style.enableRippleEffects
                         bottomLeftRadius: row.connected ? row.tabRadius : tab.bottomLeftRadius
                         bottomRightRadius: row.connected ? row.tabRadius : tab.bottomRightRadius
@@ -598,7 +600,8 @@ Item {
                     }
 
                     Item {
-                        anchors.fill: parent
+                        width: parent.width
+                        height: row.contentHeight
                         clip: true
                         opacity: Math.min(1, tab.entry * 2)
 
@@ -654,7 +657,7 @@ Item {
                             anchors.rightMargin: Style.spacingXS
                             anchors.verticalCenter: parent.verticalCenter
                             visible: tab.closable
-                            buttonSize: Style.buttonHeightXXS
+                            buttonSize: Math.min(Style.buttonHeightXXS, row.tabHeight - Style.spacingS)
                             iconName: "close"
                             iconSize: Style.iconSizeSmall
                             iconColor: tab.contentColor
@@ -706,7 +709,7 @@ Item {
 
         anchors.left: strip.right
         anchors.leftMargin: strapline.width > 0 ? row.buttonMargin : 0
-        anchors.verticalCenter: parent.verticalCenter
+        y: row.contentCenter - height / 2
         visible: row.addButtonVisible
         focusPolicy: Qt.TabFocus
         buttonSize: Style.buttonHeightXS

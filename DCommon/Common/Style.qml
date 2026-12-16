@@ -280,6 +280,12 @@ Singleton {
     readonly property real spacingS: theme?.spacingS ?? 8
     readonly property real spacingM: theme?.spacingM ?? 12
     readonly property real windowInset: theme?.windowInset ?? spacingM
+    readonly property real windowButtonSize: buttonHeightXS
+    // Gap around each window button glyph; past spacingL the hover circle shares the window corner's center.
+    readonly property real windowChromeGap: Math.max(spacingL, windowRadius - iconSizeSmall / 2)
+    readonly property real windowChromeInset: windowChromeGap - (windowButtonSize - iconSizeSmall) / 2
+    readonly property real windowChromeHeight: windowChromeInset * 2 + windowButtonSize
+    readonly property real windowChromeColumn: windowChromeGap + iconSizeSmall / 2
     readonly property real spacingL: theme?.spacingL ?? 16
     readonly property real spacingXL: theme?.spacingXL ?? 24
     readonly property real fontSizeXSmall: theme?.fontSizeXSmall ?? 10

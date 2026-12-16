@@ -108,11 +108,11 @@ Singleton {
 
     readonly property real sidebarWidth: Style.sidebarWidth
     readonly property int sidebarBreakpoint: Style.mediumBreakpoint
-    readonly property real sidebarPadding: Style.spacingM
+    readonly property real sidebarPadding: Math.max(Style.spacingXS, Style.windowChromeColumn - sidebarIconSize / 2 - sidebarRowInset)
     readonly property real sidebarIconSize: Style.buttonHeightXS + densityStepS
     readonly property real sidebarRowHeight: Math.max(Style.buttonHeightXS, Style.buttonHeightS + densityStepM)
     readonly property real sidebarRowRadius: Style.cornerRadiusM
-    readonly property real sidebarRowInset: Style.spacingS
+    readonly property real sidebarRowInset: Style.spacingXS
     readonly property real sidebarRailWidth: sidebarIconSize + (sidebarRowInset + sidebarPadding) * 2
     readonly property real sidebarIconOnlyBelow: sidebarRowHeight * 2
     readonly property real sidebarRowGap: Math.max(0, Style.groupedListGap + densityLevel * Style.spacingXXS)

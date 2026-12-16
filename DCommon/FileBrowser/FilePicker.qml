@@ -476,11 +476,15 @@ FocusScope {
         anchors.top: header.bottom
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        width: root.sidebarDocked ? FileBrowserMetrics.sidebarWidth : 0
+        property real openness: root.sidebarDocked ? 1 : 0
+
+        width: sidebarSplitter.sidebarWidth * openness
         clip: true
 
-        Behavior on width {
+        Behavior on openness {
             DAnim {
+                id: sidebarSlide
+
                 duration: Style.expressiveDurations.expressiveSlowEffects
                 easing.bezierCurve: Style.expressiveCurves.expressiveSlowEffects
             }
@@ -490,7 +494,7 @@ FocusScope {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            width: FileBrowserMetrics.sidebarWidth
+            width: sidebarSplitter.sidebarWidth
             visible: parent.width > 0
             places: root.backend?.userDirs ?? []
             currentPath: browser.path
@@ -851,6 +855,19 @@ FocusScope {
                 }
             }
         }
+    }
+
+    DSidebarSplitter {
+        id: sidebarSplitter
+
+        anchors.top: sidebarSlot.top
+        anchors.bottom: sidebarSlot.bottom
+        anchors.left: sidebarSlot.right
+        anchors.leftMargin: -width / 2
+        visible: root.sidebarDocked && !sidebarSlide.running
+        cacheKey: "filePicker"
+        defaultWidth: FileBrowserMetrics.sidebarWidth
+        maximumWidth: root.width / 2
     }
 
     DMenu {
