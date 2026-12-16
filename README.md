@@ -52,7 +52,7 @@ Settings rows read two optional hooks. A row with a `settingKey` shows a reset b
 
 The stubs in `Common/` and `Services/` are the full list of what the library reads. `Services/FilesBackend.qml` implements the whole file browser backend over an in-memory tree. If a widget needs a new property, add it to the stub in the same change, or the gallery won't run.
 
-A `Paths` backend builds the URL of a theme icon with `DC.Paths.themeIconUrl(name)`, or `themeIconUrl(name, fallbackName)`, instead of calling `Quickshell.iconPath` itself. On a dux-qt-base that has `Quickshell.iconThemeRevision` the URL carries that revision, so every binding that resolves an icon loads it again when the icon theme changes; on an older one it is the plain `image://icon/<name>`. A backend that memoizes what it resolved drops the memo when `DC.Paths.iconThemeRevision` changes.
+A `Paths` backend builds the URL of a theme icon with `DC.Paths.themeIconUrl(name)`, or `themeIconUrl(name, fallbackName)`, instead of calling `Quickshell.iconPath` itself. On a dux-qt-runtime that has `Quickshell.iconThemeRevision` the URL carries that revision, so every binding that resolves an icon loads it again when the icon theme changes; on an older one it is the plain `image://icon/<name>`. A backend that memoizes what it resolved drops the memo when `DC.Paths.iconThemeRevision` changes.
 
 The theme's `shapeMorph` and `pillControls` bools are false in the shell's Classic interface style; a theme without them reads as true. `Style.buttonRadius` follows both: no press morph, and one `cornerRadiusL` for every control instead of pills. `DButtonGroup` without pills spaces its segments by `spacingXS` and rounds every corner, so they read as separate buttons. `DButtonGroupSegment` is one of those segments on its own, for connected rows with custom content.
 
@@ -64,7 +64,7 @@ The repo root is a runnable quickshell config with the stubs and a widget galler
 dms qs -p /path/to/dank-qml-common
 ```
 
-For qmlls, run `dms qs tooling -p .` at the repo root (again after a reboot). With a dux-qt-base that predates the `tooling` command, `rm -f .qmlls.ini && touch .qmlls.ini` once and Quickshell fills it in on the next launch.
+For qmlls, run `dms qs tooling -p .` at the repo root (again after a reboot). With a dux-qt-runtime that predates the `tooling` command, `rm -f .qmlls.ini && touch .qmlls.ini` once and Quickshell fills it in on the next launch.
 
 Run `node tests/run.mjs` for the tests. CI runs them through prek.
 
