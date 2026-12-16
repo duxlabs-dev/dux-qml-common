@@ -142,10 +142,10 @@ Item {
         }
     }
 
-    FileMenu {
+    DMenu {
         id: contextMenu
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Copy", "context menu action copying selected preview text")
             iconName: "content_copy"
             enabled: editor.selectedText !== ""
@@ -155,7 +155,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Select all", "context menu action selecting all preview text")
             iconName: "select_all"
             enabled: editor.text !== ""

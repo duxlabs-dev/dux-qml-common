@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Window
 import Quickshell.Io
-import Quickshell.Widgets
 import qs.DCommon.Common
 import qs.DCommon.Widgets
 
@@ -12,6 +11,7 @@ Rectangle {
     property string fallbackIcon: "material:notifications"
     property string fallbackText: ""
     property bool cacheImages: true
+    property bool asynchronous: true
     property real ringWidth: 0
     property color ringColor: Style.surfaceVariant
     property bool hasImage: imageSource !== ""
@@ -147,7 +147,6 @@ Rectangle {
         }
     }
 
-    // ClippingRectangle's edge is not antialiased; an opaque ring straddling it hides the stair-step.
     Rectangle {
         anchors.fill: parent
         anchors.margins: clipArea.anchors.margins - root.ringWidth / 2
@@ -159,12 +158,10 @@ Rectangle {
         visible: root.ringWidth > 0
     }
 
-    ClippingRectangle {
+    Item {
         id: clipArea
         anchors.fill: parent
         anchors.margins: root.ringWidth > 0 ? 2 : 0
-        radius: Math.min(width, height) / 2
-        color: "transparent"
 
         // Probes as AnimatedImage to read frameCount; retires once staticImage is ready.
         AnimatedImage {
@@ -185,7 +182,7 @@ Rectangle {
         Image {
             id: staticImage
             anchors.fill: parent
-            asynchronous: true
+            asynchronous: root.asynchronous
             fillMode: Image.PreserveAspectCrop
             smooth: true
             mipmap: true
@@ -195,6 +192,19 @@ Rectangle {
             sourceSize.height: Math.max(1, Math.ceil(root.height * Screen.devicePixelRatio))
             source: !root.shouldProbe || (root.probeSettled && !root.isAnimated) ? root.imageSource : ""
         }
+    }
+
+    ShaderEffect {
+        readonly property ShaderEffectSource source: ShaderEffectSource {
+            sourceItem: clipArea
+            hideSource: true
+        }
+        readonly property real widthPx: width * Screen.devicePixelRatio
+        readonly property real heightPx: height * Screen.devicePixelRatio
+
+        anchors.fill: clipArea
+        visible: root.imageSource !== "" && root.activeImage.status === Image.Ready
+        fragmentShader: Qt.resolvedUrl("../Shaders/qsb/circular_image.frag.qsb")
     }
 
     AppIconRenderer {

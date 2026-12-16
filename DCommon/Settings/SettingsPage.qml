@@ -48,6 +48,8 @@ DFlickable {
 
     Column {
         id: column
+
+        readonly property bool isSettingsPageColumn: true
         topPadding: root.embedded ? 0 : Style.spacingXS + SettingsMetrics.focusGutter
         width: root.embedded ? parent.width : Math.min(root.contentMaxWidth, parent.width - SettingsMetrics.focusGutter * 2)
         bottomPadding: (root.embedded ? 0 : SettingsMetrics.pagePaddingV) + (root.fabBar?.reservedHeight ?? 0)

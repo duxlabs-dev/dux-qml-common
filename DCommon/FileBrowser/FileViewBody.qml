@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.DCommon.Common
 import qs.DCommon.Widgets
+import "ClickIntent.js" as ClickIntent
 import "FilePreview.js" as FilePreview
 import "TypeAhead.js" as TypeAhead
 
@@ -14,6 +15,8 @@ FocusScope {
 
     property string viewMode: "list"
     property int gridZoom: 1
+    // Width offsets from the viewport to the start (x) and end (y) of the slide.
+    property point gridResize: Qt.point(0, 0)
     property int listZoom: 1
     property int columnZoom: FileBrowserMetrics.defaultColumnZoom
     property real columnPaneWidth: 0
@@ -88,6 +91,8 @@ FocusScope {
             return target.contentY < target.originY + target.contentHeight - target.height ? Math.min(1, (y - target.height + margin) / margin) : 0;
         return 0;
     }
+
+    clip: viewLoader.anchors.rightMargin < 0
 
     signal activateRequested(var entry)
     signal itemMenuRequested(int index, real pointX, real pointY, int modifiers)
@@ -209,6 +214,10 @@ FocusScope {
     function restoreScroll(offset) {
         _pendingScroll = Math.max(0, offset);
         scrollSettle.restart();
+    }
+
+    function keepScroll() {
+        _pendingScroll = scrollOffset();
     }
 
     function resetScroll() {
@@ -353,23 +362,19 @@ FocusScope {
         if (!entry)
             return;
         selection.keyboardCursor = false;
-        if (!multiSelect) {
-            selection.select(entry.path);
-            return;
-        }
-        if (singleClickActivates && modifiers === Qt.NoModifier) {
+        switch (ClickIntent.resolve(entry, multiSelect, singleClickActivates, modifiers)) {
+        case ClickIntent.Intent.activate:
             activate(index);
             return;
-        }
-        if ((modifiers & Qt.ShiftModifier) !== 0) {
+        case ClickIntent.Intent.extend:
             selection.extendTo(directory.entries, index);
             return;
-        }
-        if ((modifiers & Qt.ControlModifier) !== 0) {
+        case ClickIntent.Intent.toggle:
             selection.toggle(entry.path);
             return;
+        default:
+            selection.select(entry.path);
         }
-        selection.select(entry.path);
     }
 
     function moveTo(target, modifiers) {
@@ -441,6 +446,12 @@ FocusScope {
 
     function requestCounts(first, last) {
         if (!countFolders || viewMode !== "list" || !listColumns.includes("size"))
+            return;
+        // Counting a folder costs one directory round trip per folder; gvfs
+        // watches run without inotify, so on network mounts that serializes
+        // into seconds per screen — the size column stays empty there (same
+        // pollOnFocus check as networkThumbnails).
+        if (directory.pollOnFocus)
             return;
         const wanted = [];
         for (let i = Math.max(0, first); i <= Math.min(last, directory.count - 1); i++) {
@@ -816,6 +827,8 @@ FocusScope {
 
             selection: body.selection
             iconSize: body.iconSize
+            viewportWidth: body.width
+            resizeOffsets: body.gridResize
             renamingPath: body.renamingPath
             cutSet: body.cutSet
             singleClickActivates: body.singleClickActivates
@@ -908,6 +921,12 @@ FocusScope {
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.right: parent.right
+        // GridView packs by its actual width, so reveal the extra columns through the body clip.
+        anchors.rightMargin: {
+            if (body.gridResize.y === 0 || !(item instanceof FileGridView))
+                return 0;
+            return body.width - Math.ceil(item.cellWidth * item.columnsPerRow);
+        }
         sourceComponent: body.viewMode === "grid" ? gridComponent : (body.columnsMode ? columnsComponent : listComponent)
     }
 

@@ -13,6 +13,7 @@ StyledButton {
     property string tooltipText: ""
     property string iconName: ""
     property string glyph: ""
+    property bool preferGlyph: false
     property string path: ""
     property string actionIcon: ""
     property string actionTooltip: ""
@@ -160,8 +161,10 @@ StyledButton {
                     iconName: row.iconName
                     iconOverride: row.look?.icon ?? ""
                     glyph: row.glyph
+                    preferGlyph: row.preferGlyph
+                    filled: row.preferGlyph && row.selected
                     size: FileBrowserMetrics.sidebarGlyphSize
-                    color: Style.primary
+                    color: row.preferGlyph && row.ringValue < 0 ? row.contentColor : Style.primary
                     tint: row.look?.color || "transparent"
                 }
 

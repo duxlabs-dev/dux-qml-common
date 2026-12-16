@@ -5,7 +5,7 @@ import test from "node:test";
 
 const ctx = vm.createContext({ Qt: { NoScrollPhase: 0, ScrollBegin: 1, ScrollUpdate: 2, ScrollEnd: 3 } });
 vm.runInContext(readFileSync(new URL("../DCommon/Common/WheelInput.js", import.meta.url), "utf8").replace(/^\.pragma.*$/gm, ""), ctx);
-const { isTouchpad, verticalKind, anyAxisDelta, accumulateSteps, verticalNotchSteps } = ctx;
+const { isTouchpad, verticalKind, anyAxisDelta, accumulateSteps, verticalNotchSteps, flingVelocity } = ctx;
 const Kind = vm.runInContext("Kind", ctx);
 
 const event = (phase, angle, pixel) => ({ phase, angleDelta: { x: angle[0], y: angle[1] }, pixelDelta: { x: pixel[0], y: pixel[1] } });
@@ -66,4 +66,21 @@ test("verticalNotchSteps steps touchpads by pixel threshold", () => {
     assert.equal(fourteenth.steps, -1);
     assert.equal(fourteenth.distance, -2);
     assert.equal(accumulateSteps(0, 120, 120).steps, 1);
+});
+
+const sample = (delta, time) => ({ delta, time });
+
+test("fling velocity ends at lift time, not the last motion sample", () => {
+    const samples = [sample(20, 0), sample(20, 20)];
+    assert.equal(flingVelocity(samples, 25, 100, 2500), 1600);
+    assert.ok(flingVelocity(samples, 60, 100, 2500) < 1600);
+    assert.equal(flingVelocity(samples, 120, 100, 2500), 0);
+    assert.equal(flingVelocity([sample(20, 0)], 25, 100, 2500), 0);
+    assert.equal(flingVelocity(samples, 25, 100, 500), 500);
+    assert.equal(flingVelocity([sample(-20, 0), sample(-20, 20)], 25, 100, 2500), -1600);
+});
+
+test("fling velocity drops motion outside the sample window", () => {
+    const samples = [sample(1000, 0), sample(10, 90), sample(10, 100)];
+    assert.ok(Math.abs(flingVelocity(samples, 105, 100, 2500) - 20 / 15 * 1000) < 1e-9);
 });

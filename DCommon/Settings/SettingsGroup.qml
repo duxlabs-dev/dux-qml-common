@@ -16,8 +16,7 @@ Item {
     property var slots: []
     property bool layingOut: false
     property bool layoutReady: false
-    // Children report a change of visibility before their parent does; laying out on each would rebuild the slots per row
-    property bool shown: false
+    property bool layoutQueued: false
 
     width: parent?.width ?? 0
     implicitHeight: 0
@@ -27,13 +26,9 @@ Item {
     onSpacingChanged: root.layout()
     onCustomPaddingHChanged: root.layout()
     onCustomPaddingVChanged: root.layout()
-    onVisibleChanged: {
-        shown = visible;
-        layout();
-    }
+    onVisibleChanged: layout()
     Component.onCompleted: {
         layoutReady = true;
-        shown = visible;
         layout();
     }
     Component.onDestruction: layoutReady = false
@@ -59,8 +54,23 @@ Item {
         return true;
     }
 
+    // Rows added or removed by a Repeater change children, visibility and heights once each; lay out once per turn
+    function queueLayout() {
+        if (layoutQueued || layingOut)
+            return;
+        layoutQueued = true;
+        polishPoke.width = polishPoke.width === 0 ? 1 : 0;
+        Qt.callLater(root.flushLayout);
+    }
+
+    function flushLayout() {
+        if (layoutQueued)
+            layout();
+    }
+
     function layout() {
-        if (!layoutReady || !shown || !visible || layingOut)
+        layoutQueued = false;
+        if (!layoutReady || !visible || layingOut)
             return;
         layingOut = true;
         const items = [];
@@ -105,18 +115,49 @@ Item {
             });
             y += h + spacing;
         }
-        if (!sameSlots(slots, next))
+        if (!sameSlots(slots, next)) {
+            if (slotModel.count > next.length)
+                slotModel.remove(next.length, slotModel.count - next.length);
             slots = next;
+            while (slotModel.count < next.length)
+                slotModel.append({});
+        }
         implicitHeight = Math.max(0, y - spacing);
         layingOut = false;
     }
 
+    // Flushes in the polish pass, before the frame syncs; Qt.callLater covers a window that isn't rendering
+    Row {
+        visible: false
+        onPositioningComplete: root.flushLayout()
+
+        Item {
+            id: polishPoke
+
+            height: 1
+        }
+    }
+
+    // An integer model would rebuild every slot and tracker each time the row count changes
+    ListModel {
+        id: slotModel
+    }
+
+    ListModel {
+        id: trackerModel
+    }
+
     Repeater {
-        model: root.slots.length
+        model: slotModel
 
         Rectangle {
             required property int index
-            readonly property var slot: root.slots[index]
+            // A removed slot's index is -1 until Qt deletes it
+            readonly property var slot: root.slots[index] ?? ({
+                    "y": 0,
+                    "height": 0,
+                    "transparent": true
+                })
             readonly property bool first: index === 0
             readonly property bool last: index === root.slots.length - 1
 
@@ -185,11 +226,17 @@ Item {
         anchors.right: parent.right
         height: root.implicitHeight
 
-        onChildrenChanged: root.layout()
+        onChildrenChanged: {
+            if (trackerModel.count > children.length)
+                trackerModel.remove(children.length, trackerModel.count - children.length);
+            while (trackerModel.count < children.length)
+                trackerModel.append({});
+            root.queueLayout();
+        }
     }
 
     Instantiator {
-        model: host.children.length
+        model: trackerModel
 
         QtObject {
             required property int index
@@ -197,8 +244,8 @@ Item {
             readonly property bool childVisible: child?.visible ?? false
             readonly property real childHeight: child?.height ?? 0
 
-            onChildVisibleChanged: root.layout()
-            onChildHeightChanged: root.layout()
+            onChildVisibleChanged: root.queueLayout()
+            onChildHeightChanged: root.queueLayout()
         }
     }
 }

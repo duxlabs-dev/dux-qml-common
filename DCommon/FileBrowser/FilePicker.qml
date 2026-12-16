@@ -476,11 +476,15 @@ FocusScope {
         anchors.top: header.bottom
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        width: root.sidebarDocked ? FileBrowserMetrics.sidebarWidth : 0
+        property real openness: root.sidebarDocked ? 1 : 0
+
+        width: sidebarSplitter.sidebarWidth * openness
         clip: true
 
-        Behavior on width {
+        Behavior on openness {
             DAnim {
+                id: sidebarSlide
+
                 duration: Style.expressiveDurations.expressiveSlowEffects
                 easing.bezierCurve: Style.expressiveCurves.expressiveSlowEffects
             }
@@ -490,7 +494,7 @@ FocusScope {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            width: FileBrowserMetrics.sidebarWidth
+            width: sidebarSplitter.sidebarWidth
             visible: parent.width > 0
             places: root.backend?.userDirs ?? []
             currentPath: browser.path
@@ -853,14 +857,27 @@ FocusScope {
         }
     }
 
-    FileMenu {
+    DSidebarSplitter {
+        id: sidebarSplitter
+
+        anchors.top: sidebarSlot.top
+        anchors.bottom: sidebarSlot.bottom
+        anchors.left: sidebarSlot.right
+        anchors.leftMargin: -width / 2
+        visible: root.sidebarDocked && !sidebarSlide.running
+        cacheKey: "filePicker"
+        defaultWidth: FileBrowserMetrics.sidebarWidth
+        maximumWidth: root.width / 2
+    }
+
+    DMenu {
         id: itemMenu
 
         property var entry: null
 
         anchorItem: root
 
-        FileMenuItem {
+        DMenuItem {
             visible: itemMenu.entry?.isDir === true
             iconName: "folder_open"
             text: I18n.tr("Open", "file browser open button")
@@ -870,7 +887,7 @@ FocusScope {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.capabilities.rename === true
             iconName: "edit"
             text: I18n.tr("Rename", "file browser item context menu action")
@@ -880,7 +897,7 @@ FocusScope {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.capabilities.trash === true
             iconName: "delete"
             text: I18n.tr("Move to Trash", "file browser item context menu action")
@@ -891,7 +908,7 @@ FocusScope {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "content_copy"
             text: I18n.tr("Copy path", "file browser item context menu action")
             onClicked: {
@@ -901,12 +918,12 @@ FocusScope {
         }
     }
 
-    FileMenu {
+    DMenu {
         id: backgroundMenu
 
         anchorItem: root
 
-        FileMenuItem {
+        DMenuItem {
             visible: root.capabilities.mkdir === true
             iconName: "create_new_folder"
             text: I18n.tr("New folder", "file browser toolbar button creating a folder")
@@ -916,7 +933,7 @@ FocusScope {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             iconName: "content_copy"
             text: I18n.tr("Copy path", "file browser item context menu action")
             onClicked: {

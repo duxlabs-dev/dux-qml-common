@@ -28,7 +28,7 @@ Item {
     property int folderRequest: 0
 
     readonly property real gap: FileBrowserMetrics.contentSpacing
-    readonly property real targetWidth: FilePreview.drawerWidth(available, grip.pressed ? dragWidth : preferredWidth, FileBrowserMetrics.previewDrawerMinWidth, drawer.viewMinimum, FileBrowserMetrics.previewDrawerRatio)
+    readonly property real targetWidth: widthFor(available)
     readonly property bool shown: open && targetWidth > 0
     readonly property string folderName: FilePaths.baseName(body.directory.path) || body.directory.path
     readonly property real devicePixelRatio: Window.window?.devicePixelRatio ?? Screen.devicePixelRatio
@@ -37,6 +37,10 @@ Item {
 
     signal resized(real width)
     signal focusRequested
+
+    function widthFor(availableWidth) {
+        return FilePreview.drawerWidth(availableWidth, grip.pressed ? dragWidth : preferredWidth, FileBrowserMetrics.previewDrawerMinWidth, drawer.viewMinimum, FileBrowserMetrics.previewDrawerRatio);
+    }
 
     function snapshot(item) {
         return {
