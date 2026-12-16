@@ -126,7 +126,7 @@
     "Enter filename...": "Введіть ім'я файлу..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "Введіть час"
   },
   "File": {
     "File": "Файл"
@@ -168,7 +168,7 @@
     "Hibernate": "Гібернація"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "Приховати деталі"
   },
   "Hide keyboard": {
     "Hide keyboard": "Приховати клавіатуру"
@@ -222,7 +222,7 @@
     "MB": "МБ"
   },
   "Match": {
-    "Match": ""
+    "Match": "Відповідає"
   },
   "Maximize": {
     "Maximize": "Максимізувати"
@@ -273,7 +273,7 @@
     "Open": "Відкрити"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "Відкрити у великому вигляді"
   },
   "Original location": {
     "Original location": "Початкове розташування"
@@ -342,7 +342,7 @@
     "Select File": "Вибрати файл"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "Вибрати все"
   },
   "Select time": {
     "Select time": "Вибрати час"
@@ -351,7 +351,7 @@
     "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "Показати деталі"
   },
   "Show hidden files": {
     "Show hidden files": "Показувати приховані файли"
@@ -390,10 +390,10 @@
     "Switch User": "Змінити користувача"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "Переключитися на годинник"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "Переключитися на текстове введення"
   },
   "System": {
     "System": "Система"

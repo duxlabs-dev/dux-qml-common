@@ -126,7 +126,7 @@
     "Enter filename...": "Masukkan nama file..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "Masukkan waktu"
   },
   "File": {
     "File": "File"
@@ -168,7 +168,7 @@
     "Hibernate": "Hibernasi"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "Sembunyikan rincian"
   },
   "Hide keyboard": {
     "Hide keyboard": "Sembunyikan keyboard"
@@ -222,7 +222,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "Cocok"
   },
   "Maximize": {
     "Maximize": "Maximize"
@@ -273,7 +273,7 @@
     "Open": "Buka"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "Buka dalam ukuran besar"
   },
   "Original location": {
     "Original location": "Lokasi semula"
@@ -342,7 +342,7 @@
     "Select File": "Pilih File"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "Pilih semua"
   },
   "Select time": {
     "Select time": "Pilih waktu"
@@ -351,7 +351,7 @@
     "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "Tampilkan rincian"
   },
   "Show hidden files": {
     "Show hidden files": "Tampilkan file tersembunyi"
@@ -390,10 +390,10 @@
     "Switch User": "Pindah User"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "Ganti menjadi jam"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "Ganti menjadi input teks"
   },
   "System": {
     "System": "Sistem"

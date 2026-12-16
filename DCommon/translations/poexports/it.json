@@ -126,7 +126,7 @@
     "Enter filename...": "Inserisci il nome del file..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "Inserisci l’ora"
   },
   "File": {
     "File": "File"
@@ -168,7 +168,7 @@
     "Hibernate": "Iberna"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "Nascondi dettagli"
   },
   "Hide keyboard": {
     "Hide keyboard": "Nascondi tastiera"
@@ -222,7 +222,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "Corrispondenza"
   },
   "Maximize": {
     "Maximize": "Massimizza"
@@ -273,7 +273,7 @@
     "Open": "Apri"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "Apri in vista ingrandita"
   },
   "Original location": {
     "Original location": "Posizione originale"
@@ -342,7 +342,7 @@
     "Select File": "Seleziona file"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "Seleziona tutto"
   },
   "Select time": {
     "Select time": "Seleziona orario"
@@ -351,7 +351,7 @@
     "Shift": "Maiusc"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "Mostra dettagli"
   },
   "Show hidden files": {
     "Show hidden files": "Mostra file nascosti"
@@ -390,10 +390,10 @@
     "Switch User": "Cambia utente"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "Passa all’orologio"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "Passa all’input di testo"
   },
   "System": {
     "System": "Sistema"
