@@ -23,7 +23,7 @@ MouseArea {
     property int transitionDuration: Style.expressiveDurations.expressiveFastEffects
     property var transitionCurve: Style.expressiveCurves.expressiveFastEffects
 
-    readonly property bool isPressed: control ? control.down : pressed
+    property bool isPressed: control ? control.down : pressed
     // the held ripple is the pressed layer whenever it can draw
     readonly property bool rippleDrawsPress: enableRipple && !Style.reduceMotion
     readonly property real stateOpacity: {

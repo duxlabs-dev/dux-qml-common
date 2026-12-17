@@ -40,6 +40,8 @@ Item {
     readonly property real tabRadius: Style.cornerRadiusM
     readonly property real filletSize: connected ? Math.min(tabRadius, tabHeight / 2) : 0
     readonly property real focusHeadroom: Style.spacingXS
+    // Runs the joined tab's antialiased bottom edge past the clip so it meets the toolbar on a whole pixel.
+    readonly property real seamBleed: connected ? Style.spacingXS : 0
     readonly property real buttonMargin: Style.spacingXS + Style.spacingXXS - filletSize
     // Whole pixels: a fractional width would sawtooth the strapline against stripRoom.
     readonly property real stripRoom: Math.max(0, Math.floor(width - (addButtonVisible ? addButton.width + buttonMargin : 0)))
@@ -184,6 +186,8 @@ Item {
         draggingIndex = index;
         pressOffset = pointerX - (positions[index] ?? filletSize);
         dragX = positions[index] ?? filletSize;
+        if (index !== currentIndex)
+            activated(index);
     }
 
     function dragTo(pointerX) {
@@ -414,6 +418,7 @@ Item {
                     readonly property string iconName: info.icon ?? ""
                     readonly property bool marked: info.marked ?? false
                     readonly property bool current: index === row.currentIndex
+                    readonly property bool joined: row.connected && current
                     readonly property bool dragging: row.draggingIndex === index
                     readonly property bool closable: tabRepeater.count > 1
                     readonly property bool dropTarget: row.dropIndex === index
@@ -442,6 +447,7 @@ Item {
                     topRightRadius: row.connected ? row.tabRadius : pillRadius
                     bottomLeftRadius: row.connected ? 0 : pillRadius
                     bottomRightRadius: row.connected ? 0 : pillRadius
+                    bottomInset: -row.seamBleed
                     color: {
                         if (dropTarget)
                             return Style.primaryContainer;
@@ -499,9 +505,9 @@ Item {
                         x: -row.filletSize
                         y: tab.height - row.filletSize
                         width: row.filletSize
-                        height: row.filletSize
+                        height: row.filletSize + row.seamBleed
                         opacity: Math.min(1, tab.entry * 2)
-                        visible: row.connected && tab.current && !tab.dragging && row.filletSize > 0
+                        visible: tab.joined && row.filletSize > 0
                         preferredRendererType: Shape.CurveRenderer
 
                         ShapePath {
@@ -518,8 +524,12 @@ Item {
                                 direction: PathArc.Clockwise
                             }
                             PathLine {
+                                x: 0
+                                y: row.filletSize + row.seamBleed
+                            }
+                            PathLine {
                                 x: row.filletSize
-                                y: row.filletSize
+                                y: row.filletSize + row.seamBleed
                             }
                             PathLine {
                                 x: row.filletSize
@@ -533,9 +543,9 @@ Item {
                         x: tab.width
                         y: tab.height - row.filletSize
                         width: row.filletSize
-                        height: row.filletSize
+                        height: row.filletSize + row.seamBleed
                         opacity: Math.min(1, tab.entry * 2)
-                        visible: row.connected && tab.current && !tab.dragging && row.filletSize > 0
+                        visible: tab.joined && row.filletSize > 0
                         preferredRendererType: Shape.CurveRenderer
 
                         ShapePath {
@@ -552,8 +562,12 @@ Item {
                                 direction: PathArc.Counterclockwise
                             }
                             PathLine {
+                                x: row.filletSize
+                                y: row.filletSize + row.seamBleed
+                            }
+                            PathLine {
                                 x: 0
-                                y: row.filletSize
+                                y: row.filletSize + row.seamBleed
                             }
                             PathLine {
                                 x: 0
@@ -574,13 +588,16 @@ Item {
                     }
 
                     // No ripple: it would fill only the inset layer while the selected tab grows its fillets.
+                    // The joined tab is already the toolbar's surface, so an inset tint would float it off the toolbar.
                     StateLayer {
                         control: tab
                         anchors.bottomMargin: row.connected ? row.tabHeight - row.contentHeight : 0
                         enableRipple: !row.connected && Style.enableRippleEffects
                         bottomLeftRadius: row.connected ? row.tabRadius : tab.bottomLeftRadius
                         bottomRightRadius: row.connected ? row.tabRadius : tab.bottomRightRadius
-                        hovered: !(row.connected && tab.current) && tab.hovered
+                        hovered: !tab.joined && tab.hovered
+                        focused: !tab.joined && tab.visualFocus
+                        isPressed: !tab.joined && tab.down
                         stateColor: tab.contentColor
                         tooltipText: tab.tooltip || (titleText.truncated ? tab.title : null)
                     }
