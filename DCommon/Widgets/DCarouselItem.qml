@@ -7,6 +7,8 @@ Item {
     id: root
 
     default property alias content: content.data
+    // Sized to the visible mask and stacked above the press layer, for badges and hover actions.
+    property alias overlay: overlay.data
     property var tooltipText: null
     readonly property DCarousel carousel: ListView.view as DCarousel
     readonly property var geometry: carousel?.keylines ? Carousel.itemGeometry(carousel.keylines, x + width / 2 - carousel.contentX) : ({
@@ -40,6 +42,11 @@ Item {
         StateLayer {
             tooltipText: root.tooltipText
             onClicked: root.clicked()
+        }
+
+        Item {
+            id: overlay
+            anchors.fill: parent
         }
     }
 }
