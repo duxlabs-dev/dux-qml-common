@@ -24,7 +24,9 @@ Popup {
     readonly property real borderWidth: anchorItem?.border.width ?? 0
     readonly property real seam: Math.ceil(anchorItem?.focusedBorderWidth ?? 0)
     readonly property real seamOverlap: Style.outlineWidth
-    readonly property real overhangRadius: width > (anchorItem?.width ?? 0) ? cornerRadius : 0
+    readonly property real anchorWidth: anchorItem?.width ?? 0
+    readonly property real overhangLeft: Math.min(cornerRadius, Math.max(0, -x))
+    readonly property real overhangRight: Math.min(cornerRadius, Math.max(0, x + width - anchorWidth))
     readonly property real foldedHeight: topPadding + bottomPadding
 
     signal chosen(var row)
@@ -60,9 +62,9 @@ Popup {
     }
 
     parent: anchorItem
-    x: I18n.isRtl ? (anchorItem?.width ?? 0) - width : 0
+    x: I18n.isRtl ? anchorWidth - width : 0
     y: (anchorItem?.height ?? 0) - seam
-    width: Math.max(anchorItem?.width ?? 0, FileBrowserMetrics.suggestionMinWidth)
+    width: Math.max(anchorWidth, FileBrowserMetrics.suggestionMinWidth)
     height: foldedHeight + (implicitHeight - foldedHeight) * reveal
     margins: 0
     padding: Style.spacingXS
@@ -140,8 +142,8 @@ Popup {
                 level: Style.elevationLevel2
                 fallbackOffset: Style.spacingXS
                 targetRadius: root.cornerRadius
-                topLeftRadius: I18n.isRtl ? root.overhangRadius : 0
-                topRightRadius: I18n.isRtl ? 0 : root.overhangRadius
+                topLeftRadius: root.overhangLeft
+                topRightRadius: root.overhangRight
                 targetColor: root.containerColor
                 borderColor: root.anchorItem?.border.color ?? "transparent"
                 borderWidth: root.borderWidth
@@ -150,9 +152,11 @@ Popup {
         }
 
         Rectangle {
-            x: root.seam
+            readonly property real anchorLeft: Math.max(0, -root.x)
+
+            x: anchorLeft + root.seam
             y: -root.seamOverlap
-            width: Math.min(parent.width, root.anchorItem?.width ?? 0) - root.seam * 2
+            width: Math.min(parent.width, root.anchorWidth - root.x) - anchorLeft - root.seam * 2
             height: Math.max(root.seam, Style.dividerWidth) + root.seamOverlap * 2
             color: root.containerColor
 
@@ -172,8 +176,8 @@ Popup {
         implicitWidth: column.implicitWidth
         implicitHeight: column.implicitHeight
         color: "transparent"
-        topLeftRadius: Math.max(0, (I18n.isRtl ? root.overhangRadius : 0) - root.padding)
-        topRightRadius: Math.max(0, (I18n.isRtl ? 0 : root.overhangRadius) - root.padding)
+        topLeftRadius: Math.max(0, root.overhangLeft - root.padding)
+        topRightRadius: Math.max(0, root.overhangRight - root.padding)
         bottomLeftRadius: Math.max(0, root.cornerRadius - root.padding)
         bottomRightRadius: Math.max(0, root.cornerRadius - root.padding)
 
@@ -263,7 +267,7 @@ Popup {
                         anchors.right: parent.right
                         anchors.rightMargin: Style.spacingM
                         anchors.verticalCenter: parent.verticalCenter
-                        width: Math.min(implicitWidth, parent.width * FileBrowserMetrics.suggestionHintRatio)
+                        width: Math.min(implicitWidth, Math.max(parent.width * FileBrowserMetrics.suggestionHintRatio, parent.width - entryName.x - nameMetrics.advanceWidth - Style.spacingM * 2))
                         visible: entry.modelData.hint !== ""
                         text: FileFormat.markRanges(entry.modelData.hint, entry.modelData.hintMarks, Style.primary)
                         textFormat: Text.StyledText
@@ -274,7 +278,16 @@ Popup {
                         elide: Text.ElideLeft
                     }
 
+                    TextMetrics {
+                        id: nameMetrics
+
+                        font: entryName.font
+                        text: entry.modelData.name
+                    }
+
                     StyledText {
+                        id: entryName
+
                         anchors.left: entryIcon.right
                         anchors.leftMargin: Style.spacingM
                         anchors.right: entryHint.visible ? entryHint.left : parent.right

@@ -126,7 +126,7 @@
     "Enter filename...": "Dateiname eingeben ..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "Zeit eingeben"
   },
   "File": {
     "File": "Datei"
@@ -168,7 +168,7 @@
     "Hibernate": "Ruhezustand"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "Details ausblenden"
   },
   "Hide keyboard": {
     "Hide keyboard": "Tastatur ausblenden"
@@ -222,7 +222,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "Übereinstimmung"
   },
   "Maximize": {
     "Maximize": "Maximieren"
@@ -273,7 +273,7 @@
     "Open": "Öffnen"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "In Großansicht öffnen"
   },
   "Original location": {
     "Original location": "Ursprünglicher Ort"
@@ -342,7 +342,7 @@
     "Select File": "Datei auswählen"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "Alle auswählen"
   },
   "Select time": {
     "Select time": "Zeit auswählen"
@@ -351,7 +351,7 @@
     "Shift": "Umschalt"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "Details zeigen"
   },
   "Show hidden files": {
     "Show hidden files": "Ausgeblendete Dateien zeigen"
@@ -390,10 +390,10 @@
     "Switch User": "Benutzer wechseln"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "Zur Uhr wechseln"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "Zur Texteingabe wechseln"
   },
   "System": {
     "System": "System"
