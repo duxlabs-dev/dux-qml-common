@@ -126,7 +126,7 @@
     "Enter filename...": "Írd be a fájlnevet…"
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "Add meg az időt"
   },
   "File": {
     "File": "Fájl"
@@ -168,7 +168,7 @@
     "Hibernate": "Hibernálás"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "Részletek elrejtése"
   },
   "Hide keyboard": {
     "Hide keyboard": "Billentyűzet elrejtése"
@@ -222,7 +222,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "Egyezés"
   },
   "Maximize": {
     "Maximize": "Maximalizálás"
@@ -273,7 +273,7 @@
     "Open": "Megnyitás"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "Megnyitás nagy nézetben"
   },
   "Original location": {
     "Original location": "Eredeti hely"
@@ -342,7 +342,7 @@
     "Select File": "Fájl kiválasztása"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "Összes kijelölése"
   },
   "Select time": {
     "Select time": "Idő kiválasztása"
@@ -351,7 +351,7 @@
     "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "Részletek megjelenítése"
   },
   "Show hidden files": {
     "Show hidden files": "Rejtett fájlok megjelenítése"
@@ -390,10 +390,10 @@
     "Switch User": "Felhasználóváltás"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "Váltás órára"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "Váltás szövegbevitelre"
   },
   "System": {
     "System": "Rendszer"
