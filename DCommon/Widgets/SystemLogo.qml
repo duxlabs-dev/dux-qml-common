@@ -17,10 +17,14 @@ Item {
     property bool useNerdFont: false
     property string nerdFontIcon: ""
     property string themeLogo: ""
+    property real visualCenterDrop: 0
+    readonly property real visualCenterLift: Math.round(height * visualCenterDrop * Screen.devicePixelRatio) / Screen.devicePixelRatio
 
     IconImage {
         id: iconImage
         anchors.fill: parent
+        anchors.topMargin: -root.visualCenterLift
+        anchors.bottomMargin: root.visualCenterLift
         visible: !root.useNerdFont
         source: Paths.themeIconUrl(root.themeLogo)
         backer.sourceSize: {
@@ -58,12 +62,18 @@ Item {
             const distroId = output.trim();
             if (!distroId)
                 return;
-            const supportedDistroNFs = ["debian", "arch", "archcraft", "fedora", "freebsd", "nixos", "ubuntu", "linuxmint", "guix", "gentoo", "endeavouros", "manjaro", "opensuse"];
+            const supportedDistroNFs = ["debian", "arch", "archcraft", "fedora", "freebsd", "nixos", "ubuntu", "linuxmint", "guix", "gentoo", "endeavouros", "manjaro", "opensuse", "void"];
             if (supportedDistroNFs.includes(distroId)) {
                 if (!root)
                     return;
                 root.useNerdFont = true;
                 root.nerdFontIcon = distroId;
+                return;
+            }
+            if (distroId === "aerynos") {
+                // The triangle fills its canvas edge to edge, so its centre sits below the canvas centre.
+                root.visualCenterDrop = 0.144;
+                iconImage.source = "file:///usr/share/icons/aerynos-logo-dark.svg";
                 return;
             }
 
