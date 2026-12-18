@@ -29,6 +29,45 @@ Item {
     width: Math.max(view.contentWidth, view.width)
     height: Math.max(view.contentHeight, view.height)
 
+    function itemAt(pointX, pointY) {
+        const contentY = pointY + background.y;
+        if (contentY < background.view.contentOrigin)
+            return null;
+        const index = background.view.indexAt(pointX, contentY);
+        return index >= 0 ? background.view.itemAtIndex(index) : null;
+    }
+
+    TapHandler {
+        id: backgroundTouch
+        acceptedDevices: PointerDevice.TouchScreen
+        longPressThreshold: 500
+
+        onPressedChanged: {
+            if (pressed && background.itemAt(point.position.x, point.position.y)) {
+                enabled = false;
+                backgroundTouchReenable.restart();
+            }
+        }
+
+        onTapped: point => {
+            if (background.itemAt(point.position.x, point.position.y))
+                return;
+            background.cleared();
+        }
+
+        onLongPressed: point => {
+            if (background.itemAt(point.position.x, point.position.y))
+                return;
+            background.contextMenuRequested(point.position.x, point.position.y);
+        }
+    }
+
+    Timer {
+        id: backgroundTouchReenable
+        interval: 700
+        onTriggered: backgroundTouch.enabled = true
+    }
+
     MouseArea {
         id: area
 
@@ -44,11 +83,19 @@ Item {
         y: background.y
         width: background.width
         height: background.height
+        // Above the delegates so a drag that starts on a row's padding bands
+        // instead of clicking; presses on row content are rejected and reach
+        // the row's own handlers.
         z: 2
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         preventStealing: true
 
         onPressed: mouse => {
+            // Touch-synthesized mouse events belong to the row touch handlers.
+            if (mouse.source !== Qt.MouseEventNotSynthesized) {
+                mouse.accepted = false;
+                return;
+            }
             const contentY = mouse.y + background.y;
             const index = background.view.indexAt(mouse.x, contentY);
             const item = background.view.itemAtIndex(index);

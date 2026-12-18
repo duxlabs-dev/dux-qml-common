@@ -27,6 +27,7 @@ FocusScope {
     property var columnSortKeys: ({})
     property bool showHidden: false
     property bool multiSelect: true
+    property bool touchSelection: false
     property bool dragEnabled: true
     property bool dropEnabled: true
     property bool showSelectionFooter: true
@@ -297,6 +298,14 @@ FocusScope {
         selection.select(selection.cursorPath);
     }
 
+
+    function itemLongPressed(source, index, pointX, pointY, modifiers) {
+        const entry = entryAt(index);
+        if (entry && !selection.contains(entry.path))
+            selection.select(entry.path);
+        touchSelection = true;
+        forwardItemMenu(source, index, pointX, pointY, modifiers);
+    }
     function forwardItemMenu(source, index, pointX, pointY, modifiers) {
         const entry = entryAt(index);
         if (entry && !selection.contains(entry.path))
@@ -364,15 +373,20 @@ FocusScope {
         selection.keyboardCursor = false;
         switch (ClickIntent.resolve(entry, multiSelect, singleClickActivates, modifiers)) {
         case ClickIntent.Intent.activate:
+            touchSelection = false;
             activate(index);
             return;
         case ClickIntent.Intent.extend:
+            touchSelection = false;
             selection.extendTo(directory.entries, index);
             return;
         case ClickIntent.Intent.toggle:
+            // Touch taps in touch-selection mode arrive with Ctrl and keep the
+            // mode; a real mouse/keyboard Ctrl+click also toggles.
             selection.toggle(entry.path);
             return;
         default:
+            touchSelection = false;
             selection.select(entry.path);
         }
     }
@@ -755,6 +769,7 @@ FocusScope {
             if (body.renamingPath !== "")
                 body.dismissRename();
             body.focusRequested();
+            body.touchSelection = false;
             body.selection.clear();
         }
         onContextMenuRequested: (pointX, pointY) => {
@@ -773,6 +788,7 @@ FocusScope {
             id: listView
 
             selection: body.selection
+            touchSelection: body.touchSelection
             iconSize: body.iconSize
             zoom: body.zoom
             renamingPath: body.renamingPath
@@ -792,6 +808,7 @@ FocusScope {
             onItemActivated: index => body.activate(index)
             onItemMiddleClicked: index => body.middleClick(index)
             onItemContextMenu: (index, pointX, pointY, modifiers) => body.forwardItemMenu(listView, index, pointX, pointY, modifiers)
+            onItemLongPressed: (index, pointX, pointY, modifiers) => body.itemLongPressed(listView, index, pointX, pointY, modifiers)
             onItemDragStarted: index => body.startDrag(index)
             onItemDropped: (index, drop) => body.dropOn(index, drop)
             onItemSpringLoaded: index => body.springLoad(index)
@@ -826,6 +843,7 @@ FocusScope {
             id: gridView
 
             selection: body.selection
+            touchSelection: body.touchSelection
             iconSize: body.iconSize
             viewportWidth: body.width
             resizeOffsets: body.gridResize
@@ -842,6 +860,7 @@ FocusScope {
             onItemActivated: index => body.activate(index)
             onItemMiddleClicked: index => body.middleClick(index)
             onItemContextMenu: (index, pointX, pointY, modifiers) => body.forwardItemMenu(gridView, index, pointX, pointY, modifiers)
+            onItemLongPressed: (index, pointX, pointY, modifiers) => body.itemLongPressed(gridView, index, pointX, pointY, modifiers)
             onItemDragStarted: index => body.startDrag(index)
             onItemDropped: (index, drop) => body.dropOn(index, drop)
             onItemSpringLoaded: index => body.springLoad(index)
@@ -956,6 +975,15 @@ FocusScope {
         wrapMode: Text.Wrap
     }
 
+    Connections {
+        target: body.selection
+
+        function onCountChanged() {
+            if (body.selection.count === 0)
+                body.touchSelection = false;
+        }
+    }
+
     SelectionFooter {
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
@@ -964,7 +992,10 @@ FocusScope {
         width: Math.min(implicitWidth, body.width - Style.spacingL * 2)
         count: body.selection.count
         bytes: body.selectedBytes()
-        onCleared: body.selection.clear()
+        onCleared: {
+            body.touchSelection = false;
+            body.selection.clear();
+        }
     }
 
     // Stacked above the views, which take every wheel event that reaches them

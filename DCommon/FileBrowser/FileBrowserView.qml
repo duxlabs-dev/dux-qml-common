@@ -372,8 +372,13 @@ FocusScope {
                 anchors.fill: parent
                 anchors.rightMargin: drawer.width
 
+                HoverHandler {
+                    id: paneHover
+                }
+
                 MouseArea {
                     anchors.fill: parent
+                    enabled: paneHover.hovered
                     onPressed: mouse => {
                         const point = mapToItem(viewBody, mouse.x, mouse.y);
                         viewBody.beginBand(point.x, point.y, mouse.modifiers);
@@ -389,6 +394,33 @@ FocusScope {
                 TapHandler {
                     acceptedButtons: Qt.RightButton
                     onTapped: point => {
+                        root.focusRequested();
+                        const pos = paneBackground.mapToItem(root, point.position.x, point.position.y);
+                        root.backgroundMenuRequested(pos.x, pos.y);
+                    }
+                }
+
+                Timer {
+                    id: paneTouchReenable
+                    interval: 700
+                    onTriggered: paneTouch.enabled = true
+                }
+
+                TapHandler {
+                    id: paneTouch
+                    acceptedDevices: PointerDevice.TouchScreen
+                    longPressThreshold: 500
+                    onPressedChanged: {
+                        const local = viewBody.mapFromItem(paneBackground, point.position.x, point.position.y);
+                        if (pressed && viewBody.contains(local)) {
+                            enabled = false;
+                            paneTouchReenable.restart();
+                        }
+                    }
+                    onLongPressed: point => {
+                        const local = viewBody.mapFromItem(paneBackground, point.position.x, point.position.y);
+                        if (viewBody.contains(local))
+                            return;
                         root.focusRequested();
                         const pos = paneBackground.mapToItem(root, point.position.x, point.position.y);
                         root.backgroundMenuRequested(pos.x, pos.y);
