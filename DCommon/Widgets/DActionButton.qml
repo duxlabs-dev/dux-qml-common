@@ -5,6 +5,11 @@ import "../Common/Contrast.js" as Contrast
 StyledButton {
     id: root
 
+    // ripples on Enter; a pointer press morphs the corners
+    property bool pressFeedback: true
+    // set while a drag owns the press
+    property bool pressCancelled: false
+
     property string iconName: ""
     property int iconSize: Style.iconSizeMedium
     property color iconColor: Style.onSurfaceVariant
@@ -32,7 +37,7 @@ StyledButton {
 
     implicitWidth: buttonSize
     implicitHeight: buttonSize
-    radius: Style.buttonRadius(width - 2 * stateLayerInset, height - 2 * stateLayerInset, buttonSize, pressed, circular) + stateLayerInset
+    radius: Style.buttonRadius(width - 2 * stateLayerInset, height - 2 * stateLayerInset, buttonSize, pressed && !pressCancelled, circular) + stateLayerInset
     color: enabled || backgroundColor.a === 0 ? backgroundColor : Style.onSurface_10
     Accessible.role: Accessible.Button
     Accessible.name: tooltipText || iconName
@@ -79,5 +84,13 @@ StyledButton {
         onExited: root.exited()
         tooltipText: root.tooltipText
         tooltipSide: root.tooltipSide
+    }
+
+    DPressFeedback {
+        control: root
+        active: root.pressFeedback
+        cancelled: root.pressCancelled
+        depth: 0
+        rippleColor: root.stateColor
     }
 }
