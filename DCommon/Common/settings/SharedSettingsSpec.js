@@ -44,6 +44,8 @@ function lockWidgetDefaults() {
         })];
 }
 
+var DEFAULT_DATE_FORMAT = "ddd d";
+
 var GREETER_WIDGET_TYPES = ["desktopClock", "lockDate", "lockAuth", "lockStatus", "lockPower", "greeterSession"];
 
 function greeterSessionDefault() {
@@ -172,6 +174,9 @@ var SPEC = {
     },
     wallpaperBackgroundCustomColor: {
         def: "#000000"
+    },
+    regionDateFormat: {
+        def: ""
     },
     lockDateFormat: {
         def: ""
