@@ -18,6 +18,7 @@ StyledRect {
     }
 
     property alias text: textInput.text
+    readonly property alias displayText: textInput.displayText
     property alias cursorPosition: textInput.cursorPosition
     property string placeholderText: ""
     property string labelText: ""
@@ -43,6 +44,7 @@ StyledRect {
     readonly property bool imeShielded: echoMode === TextInput.Password && !passwordVisible && !textInput.readOnly
     readonly property bool inputFocused: textInput.activeFocus || imeSink.activeFocus
     readonly property bool composing: textInput.inputMethodComposing || imeSink.inputMethodComposing
+    readonly property string preeditText: imeShielded ? imeSink.preeditText : textInput.preeditText
     property bool usePopupTransparency: !Style.isFloatingWindow(root)
     property color backgroundColor: Style.chipSurface
     property color focusedBorderColor: expressive ? Style.focusRingColor : Style.primary
@@ -84,7 +86,7 @@ StyledRect {
         let p = Style.spacingS + rightAccessoryWidth;
         if (showPasswordToggle)
             p += accessorySize + Style.spacingXS;
-        if (showClearButton && text.length > 0)
+        if (showClearButton && (text.length > 0 || composing))
             p += accessorySize + Style.spacingXS;
         return p;
     }
@@ -119,7 +121,13 @@ StyledRect {
         textInput.select(start, end);
     }
     function clear() {
+        if (composing)
+            Qt.inputMethod.reset();
         textInput.clear();
+    }
+    function commitInputMethod() {
+        if (composing)
+            Qt.inputMethod.commit();
     }
     function insertText(str) {
         textInput.insert(textInput.cursorPosition, str);
@@ -573,7 +581,7 @@ StyledRect {
         anchors.rightMargin: (root.outlined || root.expressive ? Style.spacingXS : Style.spacingS) + root.rightAccessoryWidth
         anchors.verticalCenter: textInput.verticalCenter
         spacing: root.outlined || root.expressive ? 0 : Style.spacingXS
-        visible: showPasswordToggle || (showClearButton && !readOnly && text.length > 0) || trailingContent !== null || showAcceptButton || (busy && expressive && !morph)
+        visible: showPasswordToggle || (showClearButton && !readOnly && (text.length > 0 || composing)) || trailingContent !== null || showAcceptButton || (busy && expressive && !morph)
 
         Loader {
             active: root.showPasswordToggle
@@ -593,7 +601,7 @@ StyledRect {
 
         Loader {
             active: root.showClearButton && !root.readOnly
-            visible: active && root.text.length > 0
+            visible: active && (root.text.length > 0 || root.composing)
             sourceComponent: DActionButton {
                 focusPolicy: Qt.TabFocus
                 objectName: "clearButton"
