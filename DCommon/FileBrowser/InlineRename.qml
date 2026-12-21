@@ -12,7 +12,7 @@ FocusScope {
     property bool multiline: false
     property real maxHeight: 0
 
-    readonly property string currentText: editorLoader.item?.text ?? ""
+    readonly property string currentText: editorLoader.item?.displayText ?? editorLoader.item?.text ?? ""
     readonly property string trimmed: currentText.trim()
     readonly property bool valid: FileFormat.validName(currentText)
     property bool _done: false
@@ -43,16 +43,19 @@ FocusScope {
     function commit() {
         if (_done)
             return;
-        if (!valid) {
+        const result = trimmed;
+        const isValid = valid;
+        editorLoader.item?.commitInputMethod();
+        if (!isValid) {
             invalidHint.showNow();
             return;
         }
-        if (trimmed === name) {
+        if (result === name) {
             cancel();
             return;
         }
         _done = true;
-        field.committed(trimmed);
+        field.committed(result);
     }
 
     implicitWidth: editorLoader.implicitWidth
