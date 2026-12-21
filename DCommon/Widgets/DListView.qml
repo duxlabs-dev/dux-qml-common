@@ -353,9 +353,9 @@ ListView {
                 release();
         }
 
-        function release() {
+        function release(allowMomentum = true) {
             isUserScrolling = false;
-            if (!sessionUsedMouseWheel) {
+            if (allowMomentum && !sessionUsedMouseWheel) {
                 momentumVelocity = WheelInput.flingVelocity(velocitySamples, Date.now(), Scroll.velocitySampleWindowMs, Scroll.maxMomentumVelocity);
                 if (Math.abs(momentumVelocity) >= Scroll.minMomentumVelocity) {
                     startMomentum();
@@ -400,6 +400,7 @@ ListView {
 
     DTopFade {
         view: listView
+        onWheelCanceled: wheelHandler.release(false)
     }
 
     ScrollBar.vertical: DScrollbar {
