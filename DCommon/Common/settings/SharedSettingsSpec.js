@@ -46,7 +46,7 @@ function lockWidgetDefaults() {
 
 var DEFAULT_DATE_FORMAT = "ddd d";
 
-// Before settings version 53 a lock screen took its date format from lockDateFormat and a desktop clock from the bar clock's;
+// Before settings version 54 a lock screen took its date format from lockDateFormat and a desktop clock from the bar clock's;
 // unset, a date widget showed the long format and a clock "ddd, MMM d". Each instance keeps what it showed.
 function withDateFormats(instances, format, lockScreen) {
     if (!Array.isArray(instances))
