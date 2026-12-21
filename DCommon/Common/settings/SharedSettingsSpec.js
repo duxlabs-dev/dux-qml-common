@@ -46,6 +46,32 @@ function lockWidgetDefaults() {
 
 var DEFAULT_DATE_FORMAT = "ddd d";
 
+// Before settings version 53 a lock screen took its date format from lockDateFormat and a desktop clock from the bar clock's;
+// unset, a date widget showed the long format and a clock "ddd, MMM d". Each instance keeps what it showed.
+function withDateFormats(instances, format, lockScreen) {
+    if (!Array.isArray(instances))
+        return instances;
+    return instances.map(inst => {
+        const config = inst?.config && typeof inst.config === "object" ? inst.config : {};
+        if (lockScreen && inst?.widgetType === "lockDate")
+            return Object.assign({}, inst, {
+                config: Object.assign({}, config, format ? {
+                    format: "custom",
+                    customFormat: format
+                } : {
+                    format: config.format ?? "long"
+                })
+            });
+        if (inst?.widgetType === "desktopClock" && (config.showDate ?? !lockScreen) && config.dateFormat === undefined)
+            return Object.assign({}, inst, {
+                config: Object.assign({}, config, {
+                    dateFormat: format || "ddd, MMM d"
+                })
+            });
+        return inst;
+    });
+}
+
 var GREETER_WIDGET_TYPES = ["desktopClock", "lockDate", "lockAuth", "lockStatus", "lockPower", "greeterSession"];
 
 function greeterSessionDefault() {
@@ -176,9 +202,6 @@ var SPEC = {
         def: "#000000"
     },
     regionDateFormat: {
-        def: ""
-    },
-    lockDateFormat: {
         def: ""
     },
     greeterRememberLastSession: {
