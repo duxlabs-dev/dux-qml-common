@@ -37,7 +37,10 @@ StyledRect {
     property var keyForwardTargets: []
 
     readonly property real contentHeight: textEdit.contentHeight
-    readonly property bool placeholderVisible: textEdit.text.length === 0 && !textEdit.inputMethodComposing && (!hidePlaceholderOnFocus || !textEdit.activeFocus)
+    readonly property bool composing: textEdit.inputMethodComposing
+    readonly property string preeditText: textEdit.preeditText
+    readonly property string displayText: composing ? textEdit.text.slice(0, textEdit.cursorPosition) + textEdit.preeditText + textEdit.text.slice(textEdit.cursorPosition) : textEdit.text
+    readonly property bool placeholderVisible: textEdit.text.length === 0 && !composing && (!hidePlaceholderOnFocus || !textEdit.activeFocus)
 
     signal textEdited
     signal editingFinished
@@ -59,7 +62,13 @@ StyledRect {
         textEdit.select(start, end);
     }
     function clear() {
+        if (composing)
+            Qt.inputMethod.reset();
         textEdit.clear();
+    }
+    function commitInputMethod() {
+        if (composing)
+            Qt.inputMethod.commit();
     }
     function insertText(str) {
         textEdit.insert(textEdit.cursorPosition, str);
