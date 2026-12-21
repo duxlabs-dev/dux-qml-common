@@ -10,6 +10,8 @@ Item {
     required property Flickable view
     readonly property bool cutting: strip.item?.painting ?? false
 
+    signal wheelCanceled
+
     parent: view
     // A view that clips nothing keeps what it draws past its other edges
     x: view.clip ? 0 : -view.width
@@ -51,6 +53,11 @@ Item {
                 onActiveChanged: {
                     if (!active)
                         root.view.forwardWheelEnd();
+                }
+                // Unloading the strip mid-gesture skips activeChanged; view teardown leaves strip.active true
+                Component.onDestruction: {
+                    if (active && !strip.active)
+                        root.wheelCanceled();
                 }
             }
         }
