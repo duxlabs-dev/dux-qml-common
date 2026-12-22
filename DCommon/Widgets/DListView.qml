@@ -44,7 +44,7 @@ ListView {
     property real friction: Scroll.friction
     readonly property real maximumContentY: Math.max(originY, contentHeight - height + originY)
     // Rows the model just inserted fade in; rows the view creates while scrolling do not
-    readonly property bool populating: orphanSweep.running
+    readonly property bool populating: orphanSweep.running && orphanSweep.frames < 3
     property bool rowFadeEnabled: true
     property bool fadeInitialRows: true
     property int _insertFirst: 0
@@ -195,11 +195,15 @@ ListView {
         }
 
         onTriggered: {
+            frames++;
+            // A removed row's index is -1 a frame before its remove transition starts.
+            if (listView.remove?.enabled && (frames < 3 || listView.remove.running))
+                return;
             for (const c of listView.contentItem.children) {
                 if (c?.index < 0 && c.visible)
                     c.visible = false;
             }
-            if (++frames >= 3)
+            if (frames >= 3)
                 running = false;
         }
     }

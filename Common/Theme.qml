@@ -433,7 +433,9 @@ Singleton {
             "expressiveSlowSpatial": [0.39, 1.29, 0.35, 0.98, 1, 1],
             "expressiveFastEffects": [0.31, 0.94, 0.34, 1, 1, 1],
             "expressiveEffects": [0.34, 0.8, 0.34, 1, 1, 1],
-            "expressiveSlowEffects": [0.34, 0.88, 0.34, 1, 1, 1]
+            "expressiveSlowEffects": [0.34, 0.88, 0.34, 1, 1, 1],
+            "emphasizedDecel": [0.05, 0.7, 0.1, 1, 1, 1],
+            "emphasizedAccel": [0.3, 0, 0.8, 0.15, 1, 1]
         })
 
     readonly property var expressiveDurations: ({
