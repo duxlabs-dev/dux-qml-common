@@ -30,6 +30,14 @@ QtObject {
     readonly property real layoutPreviewRatio: 0.4
     readonly property real layoutPreviewSplit: 0.3
 
+    readonly property real sidebarWidth: 336
+    readonly property real paneMargin: Style.windowInset
+    readonly property real navIconSize: Style.avatarSize
+    readonly property bool navIconBadges: !Style.classicStyle
+    readonly property real navItemMinHeight: rowMinHeight
+    readonly property real sidebarGroupGap: Style.spacingM
+    readonly property real searchBarGap: Style.spacingM
+
     readonly property bool continuousGroups: Style.classicStyle
     readonly property real groupGap: continuousGroups ? 0 : Style.groupedListGap
     readonly property real groupInnerRadius: continuousGroups ? 0 : Style.groupedListInnerRadius
