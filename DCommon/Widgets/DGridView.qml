@@ -154,14 +154,7 @@ GridView {
                     "time": currentTime
                 });
                 velocitySamples = velocitySamples.filter(s => currentTime - s.time < Scroll.velocitySampleWindowMs);
-
-                if (velocitySamples.length > 1) {
-                    const totalDelta = velocitySamples.reduce((sum, s) => sum + s.delta, 0);
-                    const timeSpan = currentTime - velocitySamples[0].time;
-                    if (timeSpan > 0) {
-                        momentumVelocity = Math.max(-Scroll.maxMomentumVelocity, Math.min(Scroll.maxMomentumVelocity, totalDelta / timeSpan * 1000));
-                    }
-                }
+                momentumVelocity = WheelInput.flingVelocity(velocitySamples, currentTime, Scroll.velocitySampleWindowMs, Scroll.maxMomentumVelocity);
 
                 if (timeDelta < Scroll.momentumTimeThreshold) {
                     momentum = momentum * momentumRetention + delta * Scroll.momentumDeltaFactor;
@@ -188,9 +181,12 @@ GridView {
         }
 
         function release() {
-            if (!sessionUsedMouseWheel && Math.abs(momentumVelocity) >= Scroll.minMomentumVelocity) {
-                startMomentum();
-                return;
+            if (!sessionUsedMouseWheel) {
+                momentumVelocity = WheelInput.flingVelocity(velocitySamples, Date.now(), Scroll.velocitySampleWindowMs, Scroll.maxMomentumVelocity);
+                if (Math.abs(momentumVelocity) >= Scroll.minMomentumVelocity) {
+                    startMomentum();
+                    return;
+                }
             }
             velocitySamples = [];
             momentumVelocity = 0;

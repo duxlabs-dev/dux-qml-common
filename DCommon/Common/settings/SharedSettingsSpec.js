@@ -103,6 +103,15 @@ var SPEC = {
         coerce: Shape.normalizeFixedRadius,
         onChange: "updateCompositorLayout"
     },
+    focusRingEnabled: {
+        def: true
+    },
+    focusRingWidth: {
+        def: 1.5
+    },
+    focusRingColor: {
+        def: "primary"
+    },
     clockFormat: {
         def: "auto"
     },

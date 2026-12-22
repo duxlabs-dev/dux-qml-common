@@ -21,6 +21,7 @@ FocusScope {
     property bool sortDescending: false
     property string viewMode: "list"
     property int gridZoom: 1
+    property alias gridResize: viewBody.gridResize
     property int listZoom: 1
     property int columnZoom: FileBrowserMetrics.defaultColumnZoom
     property real columnPaneWidth: 0
@@ -160,6 +161,9 @@ FocusScope {
     }
 
     function refresh() {
+        if (!directory.pollOnFocus)
+            return;
+        viewBody.keepScroll();
         directory.refresh();
     }
 

@@ -38,6 +38,15 @@ Column {
             opened = true;
     }
     readonly property bool hasHeader: root.title !== ""
+    readonly property bool leadsPage: {
+        for (let item = root; item?.parent; item = item.parent) {
+            if (item.parent.isSettingsPageColumn === true)
+                return item.y <= item.parent.topPadding;
+            if (item.y > 0)
+                return false;
+        }
+        return false;
+    }
     property bool userToggledCollapse: false
 
     width: parent?.width ?? 0
@@ -52,6 +61,7 @@ Column {
         id: sectionLabel
         width: parent.width
         text: root.title
+        topGap: root.leadsPage ? 0 : SettingsMetrics.sectionLabelTopGap
         visible: root.hasHeader
         collapsible: root.collapsible
         expanded: root.expanded

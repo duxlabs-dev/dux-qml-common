@@ -126,7 +126,7 @@
     "Enter filename...": "Bestandsnaam invoeren..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "Voer tijd in"
   },
   "File": {
     "File": "Bestand"
@@ -168,7 +168,7 @@
     "Hibernate": "Sluimerstand"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "Details verbergen"
   },
   "Hide keyboard": {
     "Hide keyboard": "Toetsenbord verbergen"
@@ -222,7 +222,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "Overeenkomst"
   },
   "Maximize": {
     "Maximize": "Maximaliseren"
@@ -273,7 +273,7 @@
     "Open": "Openen"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "Openen in grote weergave"
   },
   "Original location": {
     "Original location": "Oorspronkelijke locatie"
@@ -342,7 +342,7 @@
     "Select File": "Bestand selecteren"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "Alles selecteren"
   },
   "Select time": {
     "Select time": "Tijd selecteren"
@@ -351,7 +351,7 @@
     "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "Details tonen"
   },
   "Show hidden files": {
     "Show hidden files": "Verborgen bestanden tonen"
@@ -390,10 +390,10 @@
     "Switch User": "Ander account"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "Overschakelen naar klok"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "Overschakelen naar tekstinvoer"
   },
   "System": {
     "System": "Systeem"

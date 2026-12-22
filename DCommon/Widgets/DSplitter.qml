@@ -23,6 +23,7 @@ Item {
     signal started
     signal moved(real offset)
     signal finished
+    signal canceled
     signal stepped(real delta)
     signal reset
 
@@ -30,7 +31,7 @@ Item {
     implicitHeight: vertical ? thickness : 0
     activeFocusOnTab: true
     Accessible.role: Accessible.Separator
-    Accessible.focusable: true
+    Accessible.focusable: activeFocusOnTab && enabled
 
     Keys.onPressed: event => {
         const toward = LayoutMirroring.enabled ? -keyStep : keyStep;
@@ -119,10 +120,12 @@ Item {
             return root.vertical ? point.y : point.x;
         }
 
-        function finish() {
+        function finish(canceled) {
             if (!dragging)
                 return;
             dragging = false;
+            if (canceled)
+                root.canceled();
             root.finished();
         }
 
@@ -146,8 +149,8 @@ Item {
             }
             root.moved(!root.vertical && root.LayoutMirroring.enabled ? -offset : offset);
         }
-        onReleased: finish()
-        onCanceled: finish()
+        onReleased: finish(false)
+        onCanceled: finish(true)
         onDoubleClicked: root.reset()
     }
 }

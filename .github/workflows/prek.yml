@@ -12,7 +12,7 @@ permissions:
 jobs:
   pre-commit-check:
     runs-on: ubuntu-latest
-    container: archlinux:base
+    container: ghcr.io/archlinux/archlinux:base
     timeout-minutes: 15
     steps:
       - name: Install test dependencies

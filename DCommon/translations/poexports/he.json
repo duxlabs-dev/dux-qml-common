@@ -126,7 +126,7 @@
     "Enter filename...": "הזן/י שם קובץ..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "הזן/י שעה"
   },
   "File": {
     "File": "קובץ"
@@ -168,7 +168,7 @@
     "Hibernate": "שינה עמוקה"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "הסתרת פרטים"
   },
   "Hide keyboard": {
     "Hide keyboard": "הסתרת המקלדת"
@@ -222,7 +222,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "התאמה"
   },
   "Maximize": {
     "Maximize": "ממוקסם"
@@ -273,7 +273,7 @@
     "Open": "פתח/י"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "פתיחה בתצוגה מוגדלת"
   },
   "Original location": {
     "Original location": "המיקום המקורי"
@@ -342,7 +342,7 @@
     "Select File": "בחר/י קובץ"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "בחר/י הכול"
   },
   "Select time": {
     "Select time": "בחירת שעה"
@@ -351,7 +351,7 @@
     "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "הצגת פרטים"
   },
   "Show hidden files": {
     "Show hidden files": "הצגת קבצים מוסתרים"
@@ -390,10 +390,10 @@
     "Switch User": "החלף/י משתמש"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "מעבר לשעון"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "מעבר לקלט טקסט"
   },
   "System": {
     "System": "מערכת"

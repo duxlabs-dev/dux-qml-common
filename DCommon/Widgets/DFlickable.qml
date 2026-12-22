@@ -137,14 +137,7 @@ Flickable {
                     "time": currentTime
                 });
                 velocitySamples = velocitySamples.filter(s => currentTime - s.time < Scroll.velocitySampleWindowMs);
-
-                if (velocitySamples.length > 1) {
-                    const totalDelta = velocitySamples.reduce((sum, s) => sum + s.delta, 0);
-                    const timeSpan = currentTime - velocitySamples[0].time;
-                    if (timeSpan > 0) {
-                        flickable.momentumVelocity = Math.max(-Scroll.maxMomentumVelocity, Math.min(Scroll.maxMomentumVelocity, totalDelta / timeSpan * 1000));
-                    }
-                }
+                flickable.momentumVelocity = WheelInput.flingVelocity(velocitySamples, currentTime, Scroll.velocitySampleWindowMs, Scroll.maxMomentumVelocity);
 
                 if (timeDelta < Scroll.momentumTimeThreshold) {
                     momentum = momentum * momentumRetention + delta * Scroll.momentumDeltaFactor;
@@ -169,12 +162,15 @@ Flickable {
         }
 
         function release() {
-            if (!sessionUsedMouseWheel && Math.abs(flickable.momentumVelocity) >= Scroll.minMomentumVelocity) {
-                startMomentum();
-            } else {
-                velocitySamples = [];
-                flickable.momentumVelocity = 0;
+            if (!sessionUsedMouseWheel) {
+                flickable.momentumVelocity = WheelInput.flingVelocity(velocitySamples, Date.now(), Scroll.velocitySampleWindowMs, Scroll.maxMomentumVelocity);
+                if (Math.abs(flickable.momentumVelocity) >= Scroll.minMomentumVelocity) {
+                    startMomentum();
+                    return;
+                }
             }
+            velocitySamples = [];
+            flickable.momentumVelocity = 0;
         }
     }
 

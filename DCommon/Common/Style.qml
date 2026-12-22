@@ -264,8 +264,14 @@ Singleton {
 
     readonly property int densityLevel: theme?.densityLevel ?? 0
     readonly property real menuItemIconSize: densityLevel < -1 ? iconSizeSmall : iconSizeMedium
-    readonly property real menuRowHeight: menuItemHeight + densityLevel * spacingXS
+    readonly property real menuRowHeight: Math.max(menuItemIconSize, Math.round(fontSizeMedium * 1.4)) + spacingL + densityLevel * spacingXXS
     readonly property real menuPadding: spacingS + densityLevel * spacingXXS
+    readonly property real menuWidth: spacingXL * 9
+    readonly property real menuDividerHeight: Math.max(spacingXS, spacingS + densityLevel * spacingXXS)
+    readonly property real menuScreenMargin: spacingL
+    readonly property real submenuOverlap: spacingS
+    readonly property real submenuAimSlope: 0.3
+    readonly property int submenuDelay: 200
     readonly property real groupedListGap: theme?.groupedListGap ?? spacingXXS
     readonly property real groupedListInnerRadius: theme?.groupedListInnerRadius ?? innerRadius("xs")
     readonly property real groupedListOuterRadius: theme?.groupedListOuterRadius ?? cornerRadiusL
@@ -274,6 +280,12 @@ Singleton {
     readonly property real spacingS: theme?.spacingS ?? 8
     readonly property real spacingM: theme?.spacingM ?? 12
     readonly property real windowInset: theme?.windowInset ?? spacingM
+    readonly property real windowButtonSize: buttonHeightXS
+    // Gap around each window button glyph; past spacingL the hover circle shares the window corner's center.
+    readonly property real windowChromeGap: Math.max(spacingL, windowRadius - iconSizeSmall / 2)
+    readonly property real windowChromeInset: windowChromeGap - (windowButtonSize - iconSizeSmall) / 2
+    readonly property real windowChromeHeight: windowChromeInset * 2 + windowButtonSize
+    readonly property real windowChromeColumn: windowChromeGap + iconSizeSmall / 2
     readonly property real spacingL: theme?.spacingL ?? 16
     readonly property real spacingXL: theme?.spacingXL ?? 24
     readonly property real fontSizeXSmall: theme?.fontSizeXSmall ?? 10

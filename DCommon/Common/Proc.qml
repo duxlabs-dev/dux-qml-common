@@ -75,6 +75,8 @@ Singleton {
             release(id);
             return;
         }
+        const program = entry.command[0];
+        const timeoutMs = entry.timeoutMs;
         const proc = procComp.createObject(root, {
             command: entry.command
         });
@@ -87,11 +89,13 @@ Singleton {
         let outSeen = false;
         let errSeen = false;
         let timedOut = false;
+        let completed = false;
 
-        timeoutTimer.interval = entry.timeoutMs;
+        timeoutTimer.interval = timeoutMs;
         timeoutTimer.triggered.connect(function () {
             if (!exitSeen) {
                 timedOut = true;
+                log.warn("runCommand", program, "timed out after", timeoutMs, "ms, output is partial");
                 proc.running = false;
                 exitSeen = true;
                 exitCodeValue = 124;
@@ -120,6 +124,8 @@ Singleton {
         });
 
         proc.exited.connect(function (code) {
+            if (exitSeen)
+                return;
             timeoutTimer.stop();
             exitSeen = true;
             exitCodeValue = code;
@@ -127,16 +133,17 @@ Singleton {
         });
 
         function maybeComplete() {
-            if (!exitSeen || !outSeen || !errSeen)
+            if (completed || !exitSeen || !outSeen || !errSeen)
                 return;
+            completed = true;
             timeoutTimer.stop();
             if (entry && entry.callback && typeof entry.callback === "function" && !_ownerDead(entry)) {
                 try {
                     const safeOutput = capturedOut !== null && capturedOut !== undefined ? capturedOut : "";
                     const safeExitCode = exitCodeValue !== null && exitCodeValue !== undefined ? exitCodeValue : -1;
-                    entry.callback(safeOutput, safeExitCode);
+                    entry.callback(safeOutput, safeExitCode, timedOut);
                 } catch (e) {
-                    log.warn("runCommand callback error for command:", entry.command, "Error:", e);
+                    log.warn("runCommand callback error for", program, "Error:", e);
                 }
             }
             try {
@@ -166,7 +173,7 @@ Singleton {
         }
 
         proc.running = true;
-        if (entry.timeoutMs !== noTimeout)
+        if (timeoutMs !== noTimeout)
             timeoutTimer.start();
     }
 

@@ -126,7 +126,7 @@
     "Enter filename...": "أدخل اسم الملف..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "أدخل الوقت"
   },
   "File": {
     "File": "ملف"
@@ -168,7 +168,7 @@
     "Hibernate": "إسبات"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "إخفاء التفاصيل"
   },
   "Hide keyboard": {
     "Hide keyboard": "إخفاء لوحة المفاتيح"
@@ -222,7 +222,7 @@
     "MB": "ميجابايت"
   },
   "Match": {
-    "Match": ""
+    "Match": "مطابقة"
   },
   "Maximize": {
     "Maximize": "تكبير"
@@ -273,7 +273,7 @@
     "Open": "فتح"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "فتح في عرض كبير"
   },
   "Original location": {
     "Original location": "الموقع الأصلي"
@@ -342,7 +342,7 @@
     "Select File": "اختيار ملف"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "تحديد الكل"
   },
   "Select time": {
     "Select time": "اختر الوقت"
@@ -351,7 +351,7 @@
     "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "عرض التفاصيل"
   },
   "Show hidden files": {
     "Show hidden files": "إظهار الملفات المخفية"
@@ -390,10 +390,10 @@
     "Switch User": "تبديل الحساب"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "التبديل إلى الساعة"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "التبديل إلى إدخال النص"
   },
   "System": {
     "System": "النظام"

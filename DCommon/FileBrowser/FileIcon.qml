@@ -10,13 +10,15 @@ Item {
     property string iconName: ""
     property string iconOverride: ""
     property string glyph: ""
+    property bool preferGlyph: false
+    property bool filled: false
     property string thumbnail: ""
     property int size: Style.iconSize
     property color color: Style.surfaceText
     property color tint: "transparent"
     property bool asynchronous: true
 
-    readonly property string themeIconPath: glyph !== "" ? "" : (Paths.resolveIconPath(iconOverride) || Paths.resolveIconPath(iconName))
+    readonly property string themeIconPath: Paths.resolveIconPath(iconOverride) || (glyph !== "" || preferGlyph ? "" : Paths.resolveIconPath(iconName))
     readonly property real devicePixelRatio: Window.window?.devicePixelRatio ?? Screen.devicePixelRatio
     readonly property int rasterSize: Style.iconRasterSize(size * devicePixelRatio)
 
@@ -27,6 +29,25 @@ Item {
         switch (true) {
         case name.startsWith("user-trash"):
             return "delete";
+        case name === "user-home":
+            return "home";
+        case name === "user-desktop":
+            return "desktop_windows";
+        case name === "folder-download":
+            return "download";
+        case name === "folder-documents":
+            return "description";
+        case name === "folder-pictures":
+            return "image";
+        case name === "folder-videos":
+            return "movie";
+        case name === "folder-music":
+            return "music_note";
+        case name === "folder-templates":
+            return "file_copy";
+        case name === "folder-publicshare":
+        case name === "folder-remote":
+            return "folder_shared";
         case name.startsWith("folder"):
         case name.startsWith("user-"):
         case name === "inode-directory":
@@ -40,8 +61,12 @@ Item {
             return "usb";
         case name.startsWith("drive-"):
             return "hard_drive";
-        case name === "media-optical":
+        case name.startsWith("media-optical"):
             return "album";
+        case name.startsWith("media-flash"):
+            return "sd_card";
+        case name.startsWith("network-"):
+            return "lan";
         case name === "multimedia-player":
         case name === "phone":
             return "smartphone";
@@ -102,6 +127,7 @@ Item {
         sourceComponent: DIcon {
             name: root.glyph !== "" ? root.glyph : root.glyphFor(root.iconName)
             size: root.size
+            filled: root.filled
             color: root.tint.a > 0 ? root.tint : root.color
         }
     }

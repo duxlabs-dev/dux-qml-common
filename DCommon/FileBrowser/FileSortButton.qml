@@ -124,7 +124,7 @@ Row {
             popupAnchorItem: control
             focusReturnTarget: keySegment
             alignPopupRight: !I18n.isRtl
-            popupWidth: FileBrowserMetrics.menuWidth
+            popupWidth: Style.menuWidth
             options: control.keys.map(entry => entry.label)
             optionIcons: control.keys.map(entry => entry.icon)
             onValueChanged: value => {

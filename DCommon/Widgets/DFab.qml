@@ -6,6 +6,9 @@ import qs.DCommon.Common
 StyledButton {
     id: root
 
+    // ripples on Enter
+    property bool pressFeedback: true
+
     property string iconName: ""
     property string colorRole: "primaryContainer"
     property bool busy: false
@@ -26,6 +29,8 @@ StyledButton {
         }
     }
     readonly property color contentColor: {
+        if (!enabled)
+            return Style.onSurface_38;
         switch (colorRole) {
         case "secondaryContainer":
             return Style.onSecondaryContainer;
@@ -41,13 +46,13 @@ StyledButton {
     implicitHeight: Style.buttonHeightM
     implicitWidth: extended ? Math.max(implicitHeight, contentRow.implicitWidth + Style.spacingL * 2) : implicitHeight
     radius: Math.min(Style.cornerRadiusL, height / 2)
-    color: containerColor
+    color: enabled ? containerColor : Style.onSurface_10
     Accessible.name: text || tooltipText || iconName
 
     Loader {
         anchors.fill: parent
         z: -1
-        active: Style.elevationEnabled
+        active: Style.elevationEnabled && root.enabled
         sourceComponent: ElevationShadow {
             level: Style.elevationLevel3
             targetColor: root.color
@@ -109,5 +114,12 @@ StyledButton {
             color: root.contentColor
             anchors.verticalCenter: parent.verticalCenter
         }
+    }
+
+    DPressFeedback {
+        control: root
+        active: root.pressFeedback
+        depth: 0
+        rippleColor: root.contentColor
     }
 }
