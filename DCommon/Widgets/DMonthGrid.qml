@@ -306,22 +306,41 @@ Item {
                     id: bar
 
                     readonly property var segments: cell.dotColors.slice(0, root.maxBarSegments)
+                    readonly property int extraCount: Math.max(0, cell.dotColors.length - root.maxBarSegments)
 
-                    width: Math.round(cell.width * 0.5)
                     height: root.barHeight
-                    spacing: 1
+                    spacing: Style.spacingXXS
 
-                    Repeater {
-                        model: bar.segments
+                    Row {
+                        id: track
 
-                        Rectangle {
-                            required property var modelData
+                        // narrower when "+N" follows, so the pair stays clear of the day number
+                        width: Math.round(cell.width * (bar.extraCount > 0 ? 0.35 : 0.5))
+                        height: parent.height
+                        spacing: 1
 
-                            width: (bar.width - bar.spacing * (bar.segments.length - 1)) / bar.segments.length
-                            height: bar.height
-                            radius: Style.fullRadius(width, height)
-                            color: modelData
+                        Repeater {
+                            model: bar.segments
+
+                            Rectangle {
+                                required property var modelData
+
+                                width: (track.width - track.spacing * (bar.segments.length - 1)) / bar.segments.length
+                                height: track.height
+                                radius: Style.fullRadius(width, height)
+                                color: modelData
+                            }
                         }
+                    }
+
+                    // overflows the bar's height on purpose; centered on the bar, it sits beside the number
+                    StyledText {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "+" + bar.extraCount
+                        font.pixelSize: Style.fontSizeXSmall
+                        font.weight: Style.fontWeightMedium
+                        color: cell.isSelected ? Style.onPrimary : Style.primary
+                        visible: bar.extraCount > 0
                     }
                 }
             }
