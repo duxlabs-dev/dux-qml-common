@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "Повреждённая ссылка"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "Отмена"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "Закрыть"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "Цвет"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "Значки"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "Гибернация"
+  },
+  "Hidden": {
+    "Hidden": "Скрытый"
   },
   "Hide details": {
     "Hide details": ""
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "Увеличить"
   },
+  "Inline": {
+    "Inline": "Внутри дока"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": ""
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": ""
+  },
+  "Layout": {
+    "Layout": "Макет"
   },
   "List view": {
     "List view": "Список"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "Вложенная плашка"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "Новая папка"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "Нет совпадений"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": ""
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": ""
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": ""
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "Поиск местоположения…"
   },
+  "Search settings": {
+    "Search settings": "Поиск настроек"
+  },
   "Search...": {
     "Search...": "Поиск..."
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "Выбор времени"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Shift"
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "Контейнер третичного цвета"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": "Не удалось открыть папку"
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": ""
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "Рабочее пространство"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "Недостаточно прав для просмотра папки"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "кБ"

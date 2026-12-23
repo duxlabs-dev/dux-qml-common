@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": ""
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "취소"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "닫기"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "색상"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": ""
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "최대 절전 모드"
+  },
+  "Hidden": {
+    "Hidden": "숨김"
   },
   "Hide details": {
     "Hide details": ""
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "증가"
   },
+  "Inline": {
+    "Inline": "인라인"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": ""
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": ""
+  },
+  "Layout": {
+    "Layout": "레이어"
   },
   "List view": {
     "List view": ""
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "중첩 칩"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": ""
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "일치 항목 없음"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": ""
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": ""
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": ""
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "위치 검색..."
   },
+  "Search settings": {
+    "Search settings": "설정 검색"
+  },
   "Search...": {
     "Search...": "검색..."
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": ""
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": ""
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "제3의 컨테이너"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": ""
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": ""
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "워크스페이스"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": ""
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": ""
