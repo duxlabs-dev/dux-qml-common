@@ -250,9 +250,7 @@ FocusScope {
         root.typeaheadQuery += text;
         typeaheadTimer.restart();
 
-        const index = root.optionKeys.findIndex(key =>
-            root.labelOf(key).toLocaleLowerCase().startsWith(root.typeaheadQuery)
-        );
+        const index = root.optionKeys.findIndex(key => root.labelOf(key).toLocaleLowerCase().startsWith(root.typeaheadQuery));
 
         if (index < 0)
             return;
@@ -584,6 +582,7 @@ FocusScope {
                 if (mode !== ListView.Contain)
                     listView.positionViewAtIndex(index, mode);
                 listView.revealIndex(index);
+                listView.settlePreviews();
             }
 
             function focusInput() {
@@ -662,11 +661,7 @@ FocusScope {
 
                     const blockedModifiers = Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier;
                     const isControlCharacter = character => /[\x00-\x1f\x7f]/.test(character);
-                    if (!root.enableFuzzySearch
-                            && !(event.modifiers & blockedModifiers)
-                            && event.text
-                            && event.text.length > 0
-                            && !isControlCharacter(event.text)) {
+                    if (!root.enableFuzzySearch && !(event.modifiers & blockedModifiers) && event.text && event.text.length > 0 && !isControlCharacter(event.text)) {
                         const lowercaseKey = event.text.toLocaleLowerCase();
                         root.jumpToTypedItem(lowercaseKey);
                         event.accepted = true;
@@ -842,6 +837,57 @@ FocusScope {
                             }
                             spacing: root.menuSpacing
 
+                            readonly property bool hasFontPreviews: Object.keys(root.optionFontMap ?? {}).length > 0
+                            property bool previewsSettled: false
+                            property real previewsTop: 0
+                            readonly property bool scrolling: hasFontPreviews && (moving || flicking || isMomentumActive)
+
+                            function settlePreviews() {
+                                if (!hasFontPreviews)
+                                    return;
+                                previewSettle.stop();
+                                previewsTop = contentY;
+                                previewsSettled = true;
+                            }
+
+                            // A new delegate starts at y 0 before ListView positions it.
+                            function previewsCover(index: int): bool {
+                                if (index < 0)
+                                    return false;
+                                const rowTop = originY + index * (root.menuItemHeight + root.menuSpacing);
+                                return rowTop + root.menuItemHeight > previewsTop && rowTop < previewsTop + height;
+                            }
+
+                            onHasFontPreviewsChanged: {
+                                if (!dropdownMenu.visible)
+                                    return;
+                                previewsSettled = false;
+                                previewSettle.stop();
+                                if (hasFontPreviews)
+                                    previewSettle.start();
+                            }
+                            onContentYChanged: {
+                                if (!hasFontPreviews || !root.menuOpen)
+                                    return;
+                                previewsSettled = false;
+                                previewSettle.restart();
+                            }
+                            onScrollingChanged: {
+                                if (!hasFontPreviews || !root.menuOpen)
+                                    return;
+                                if (!scrolling && !previewsSettled)
+                                    previewSettle.start();
+                            }
+
+                            Timer {
+                                id: previewSettle
+                                interval: Timing.debounce
+                                onTriggered: {
+                                    if (root.menuOpen && !listView.scrolling)
+                                        listView.settlePreviews();
+                                }
+                            }
+
                             interactive: true
                             flickDeceleration: Scroll.flickDeceleration
                             maximumFlickVelocity: Scroll.maximumFlickVelocity
@@ -872,6 +918,15 @@ FocusScope {
                                 property string imageValue: root.optionImageMap[modelData] ?? ""
                                 property var swatchColor: root.optionColorMap[modelData]
                                 readonly property color contentColor: isCurrentValue ? Style.onSelectedContainer : Style.surfaceText
+                                readonly property string optionFont: root.optionFontMap[modelData] ?? "ui"
+                                readonly property bool previewsFont: !Style.isUiFontToken(optionFont)
+                                property string shownFont: ""
+
+                                Binding on shownFont {
+                                    when: delegateRoot.previewsFont && listView.previewsSettled && listView.previewsCover(delegateRoot.index)
+                                    value: delegateRoot.optionFont
+                                    restoreMode: Binding.RestoreNone
+                                }
 
                                 width: ListView.view.width
                                 height: root.menuItemHeight
@@ -939,7 +994,9 @@ FocusScope {
                                     StyledText {
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: root.labelOf(delegateRoot.modelData)
-                                        fontToken: root.optionFontMap[delegateRoot.modelData] ?? "ui"
+                                        fontToken: delegateRoot.previewsFont && delegateRoot.shownFont !== delegateRoot.optionFont ? "ui" : delegateRoot.optionFont
+                                        // Changing hinting with fontToken can trigger a hinted layout first.
+                                        font.hintingPreference: delegateRoot.previewsFont ? Font.PreferNoHinting : Font.PreferDefaultHinting
                                         font.pixelSize: Style.fontSizeMedium
                                         color: delegateRoot.contentColor
                                         font.weight: delegateRoot.isCurrentValue ? Style.fontWeightMedium : Style.fontWeight

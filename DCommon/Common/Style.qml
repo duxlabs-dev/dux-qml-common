@@ -264,10 +264,10 @@ Singleton {
 
     readonly property int densityLevel: theme?.densityLevel ?? 0
     readonly property real menuItemIconSize: densityLevel < -1 ? iconSizeSmall : iconSizeMedium
-    readonly property real menuRowHeight: menuItemHeight + densityLevel * spacingXS
+    readonly property real menuRowHeight: Math.max(menuItemIconSize, Math.round(fontSizeMedium * 1.4)) + spacingL + densityLevel * spacingXXS
     readonly property real menuPadding: spacingS + densityLevel * spacingXXS
     readonly property real menuWidth: spacingXL * 9
-    readonly property real menuDividerHeight: Math.max(spacingS, spacingS * 2 + densityLevel * spacingXS)
+    readonly property real menuDividerHeight: Math.max(spacingXS, spacingS + densityLevel * spacingXXS)
     readonly property real menuScreenMargin: spacingL
     readonly property real submenuOverlap: spacingS
     readonly property real submenuAimSlope: 0.3

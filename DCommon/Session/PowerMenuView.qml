@@ -71,6 +71,10 @@ Rectangle {
 
                 ClippingRectangle {
                     anchors.fill: parent
+                    anchors.leftMargin: button.leftInset
+                    anchors.rightMargin: button.rightInset
+                    anchors.topMargin: button.topInset
+                    anchors.bottomMargin: button.bottomInset
                     color: "transparent"
                     topLeftRadius: button.topLeftRadius
                     topRightRadius: button.topRightRadius

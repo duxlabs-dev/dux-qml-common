@@ -32,7 +32,7 @@ FocusScope {
 
     readonly property bool canComplete: typeof backend?.list === "function"
     readonly property bool canResolve: typeof backend?.resolveLocation === "function"
-    readonly property string typed: field.text.trim()
+    readonly property string typed: field.displayText.trim()
     readonly property var completionTarget: editing && !connecting && canComplete ? PathCompletion.target(typed, path, homePath) : null
     readonly property string completionDir: completionTarget?.dir ?? ""
     readonly property string completionPrefix: completionTarget?.prefix ?? ""
@@ -139,10 +139,14 @@ FocusScope {
     }
 
     function completeTab() {
-        const next = PathCompletion.tab(field.text, rows, suggestionPopup.highlightIndex);
+        const current = field.displayText;
+        field.commitInputMethod();
+        const next = PathCompletion.tab(current, rows, suggestionPopup.highlightIndex);
         if (!next)
             return false;
         if (next.text !== field.text) {
+            if (field.composing)
+                Qt.inputMethod.reset();
             field.text = next.text;
             field.cursorPosition = next.text.length;
         }
@@ -280,16 +284,18 @@ FocusScope {
     function acceptTyped() {
         if (connecting)
             return;
+        const target = typed;
+        field.commitInputMethod();
         const picked = suggestionPopup.highlightedRow();
         if (picked) {
             openRow(picked);
             return;
         }
-        if (typed === "") {
+        if (target === "") {
             stopEditing();
             return;
         }
-        resolve(typed, rows.length > 0 && !PathCompletion.isPathLike(typed) ? rows[0] : null, "");
+        resolve(target, rows.length > 0 && !PathCompletion.isPathLike(target) ? rows[0] : null, "");
     }
 
     onPathChanged: {
