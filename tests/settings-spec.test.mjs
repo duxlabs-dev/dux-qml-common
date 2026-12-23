@@ -22,3 +22,22 @@ test("useFahrenheit becomes temperatureUnit in old and versionless files only", 
         assert.equal(settings.temperatureUnit, expected, label);
     }
 });
+
+test("a versionless lockDateFormat reaches the date widgets", () => {
+    const formats = list => list.filter(inst => inst.widgetType === "lockDate").map(inst => inst.config.customFormat ?? inst.config.format);
+    const date = config => [{ widgetType: "lockDate", config }];
+    const custom = { format: "custom", customFormat: "dd/MM" };
+
+    const stored = { lockDateFormat: "yyyy-MM-dd", lockScreenWidgetInstances: date({ format: "short" }), greeterWidgetInstances: date(custom) };
+    ctx.adoptLockDateFormat(stored);
+    assert.deepEqual([...formats(stored.lockScreenWidgetInstances), ...formats(stored.greeterWidgetInstances)], ["yyyy-MM-dd", "dd/MM"]);
+
+    const defaults = { lockDateFormat: "yyyy-MM-dd" };
+    ctx.adoptLockDateFormat(defaults);
+    assert.deepEqual([...formats(defaults.lockScreenWidgetInstances)], ["yyyy-MM-dd"]);
+    assert.equal("greeterWidgetInstances" in defaults, false, "the greeter mirrors the lock widgets while it has no list");
+
+    const current = { configVersion: 54, lockDateFormat: "yyyy-MM-dd" };
+    ctx.adoptLockDateFormat(current);
+    assert.equal("lockScreenWidgetInstances" in current, false);
+});

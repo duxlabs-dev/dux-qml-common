@@ -82,6 +82,18 @@ function adoptTemperatureUnit(settings) {
     delete settings.useFahrenheit;
 }
 
+// Versionless files are read as current on every load, so lockDateFormat only counts while it is there, and a custom format wins.
+// Without a stored list the widgets are the defaults, which still need the format.
+function adoptLockDateFormat(settings) {
+    if (settings.configVersion !== undefined || !settings.lockDateFormat)
+        return;
+    const adopt = instances => instances.map(inst => inst?.widgetType === "lockDate" && inst.config?.format === "custom" ? inst : withDateFormats([inst], settings.lockDateFormat, true)[0]);
+    settings.lockScreenWidgetInstances = adopt(Array.isArray(settings.lockScreenWidgetInstances) ? settings.lockScreenWidgetInstances : lockWidgetDefaults());
+    if (Array.isArray(settings.greeterWidgetInstances))
+        settings.greeterWidgetInstances = adopt(settings.greeterWidgetInstances);
+    delete settings.lockDateFormat;
+}
+
 // QLocale::ImperialUSSystem; Locale is not reachable from a library script.
 var IMPERIAL_US = 1;
 
