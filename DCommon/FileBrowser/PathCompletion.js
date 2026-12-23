@@ -37,8 +37,42 @@ function absolute(text, cwd, home) {
     return normalize(cwd + "/" + text);
 }
 
-function target(text, cwd, home) {
+function swapRoot(text, roots, from, to) {
+    let head = "";
+    let swapped = text;
+    for (const root of Array.isArray(roots) ? roots : []) {
+        if (!root?.path || !root.uri)
+            continue;
+        const prefix = root[from].replace(/\/+$/, "");
+        if (prefix.length <= head.length || (text !== prefix && !text.startsWith(prefix + "/")))
+            continue;
+        head = prefix;
+        swapped = root[to].replace(/\/+$/, "") + (text.substring(prefix.length) || "/");
+    }
+    return swapped;
+}
+
+// A mount root with a uri reads as that address, with the rest of the path unescaped.
+function toAddress(path, roots) {
+    return swapRoot(path, roots, "path", "uri");
+}
+
+// Text that climbs above the root with ".." stays as typed: the mount's parent is not on the server.
+function fromAddress(text, roots) {
+    const local = swapRoot(text, roots, "uri", "path");
+    const landed = normalize(local);
+    return toAddress(landed, roots) === landed ? text : local;
+}
+
+function target(text, cwd, home, roots) {
     const typed = text.trim();
+    const local = fromAddress(typed, roots);
+    if (local !== typed) {
+        const found = target(local, cwd, home);
+        if (found)
+            found.base = toAddress(found.base, roots);
+        return found;
+    }
     if (typed === "" || isUri(typed))
         return null;
     if (typed === "~")
@@ -133,7 +167,7 @@ function row(match, kind) {
     };
 }
 
-function rank(entries, completion, home, limit) {
+function rank(entries, completion, home, limit, roots) {
     const needle = completion.prefix.toLowerCase();
     const starts = [];
     const contains = [];
@@ -147,7 +181,9 @@ function rank(entries, completion, home, limit) {
         });
     }
     return starts.concat(contains).slice(0, limit).map(hit => {
-        const display = compact(hit.entry.path, home);
+        const address = toAddress(hit.entry.path, roots);
+        // A mount listed in its parent folder keeps its folder name.
+        const display = compact(address.endsWith("/") ? hit.entry.path : address, home);
         const offset = split(display).start + hit.at;
         const positions = [];
         for (let index = 0; index < needle.length; index++)

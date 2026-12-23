@@ -6,6 +6,77 @@ import Quickshell
 import qs.DCommon.Common
 
 Singleton {
+    function glyphFor(name) {
+        switch (true) {
+        case name.startsWith("user-trash"):
+            return "delete";
+        case name === "user-home":
+            return "home";
+        case name === "user-desktop":
+            return "desktop_windows";
+        case name === "folder-download":
+            return "download";
+        case name === "folder-documents":
+            return "description";
+        case name === "folder-pictures":
+            return "image";
+        case name === "folder-videos":
+            return "movie";
+        case name === "folder-music":
+            return "music_note";
+        case name === "folder-templates":
+            return "file_copy";
+        case name === "folder-publicshare":
+        case name === "folder-remote":
+            return "folder_shared";
+        case name.startsWith("folder"):
+        case name.startsWith("user-"):
+        case name === "inode-directory":
+            return "folder";
+        case name === "inode-symlink":
+            return "link";
+        case name === "emblem-unreadable":
+        case name === "lock":
+            return "lock";
+        case name.startsWith("drive-removable"):
+            return "usb";
+        case name.startsWith("drive-"):
+            return "hard_drive";
+        case name.startsWith("media-optical"):
+            return "album";
+        case name.startsWith("media-flash"):
+            return "sd_card";
+        case name.startsWith("network-"):
+            return "lan";
+        case name === "multimedia-player":
+        case name === "phone":
+            return "smartphone";
+        case name === "camera-photo":
+            return "photo_camera";
+        case name === "application-pdf":
+            return "picture_as_pdf";
+        case name.startsWith("image"):
+            return "image";
+        case name.startsWith("video"):
+            return "movie";
+        case name.startsWith("audio"):
+            return "music_note";
+        case name.startsWith("text"):
+            return "description";
+        case name.startsWith("application-x-executable"):
+        case name.startsWith("application-x-shellscript"):
+            return "terminal";
+        case name.startsWith("application-zip"):
+        case name.startsWith("application-gzip"):
+        case name.startsWith("application-zstd"):
+        case name.startsWith("application-x-7z"):
+        case name.startsWith("application-x-tar"):
+            return "folder_zip";
+        default:
+            return "draft";
+        }
+    }
+
     function size(bytes) {
         if (bytes < 0)
             return "";
