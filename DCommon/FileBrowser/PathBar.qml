@@ -11,6 +11,7 @@ FocusScope {
 
     property string path: ""
     property string homePath: FilePaths.home
+    property var mountRoots: []
     property color chipColor: Style.chipSurface
     property bool editing: false
     property bool editable: true
@@ -33,13 +34,13 @@ FocusScope {
     readonly property bool canComplete: typeof backend?.list === "function"
     readonly property bool canResolve: typeof backend?.resolveLocation === "function"
     readonly property string typed: field.displayText.trim()
-    readonly property var completionTarget: editing && !connecting && canComplete ? PathCompletion.target(typed, path, homePath) : null
+    readonly property var completionTarget: editing && !connecting && canComplete ? PathCompletion.target(typed, path, homePath, mountRoots) : null
     readonly property string completionDir: completionTarget?.dir ?? ""
     readonly property string completionPrefix: completionTarget?.prefix ?? ""
     readonly property var rows: {
         if (!editing || connecting)
             return [];
-        const completed = completionTarget ? PathCompletion.rank(completions, completionTarget, homePath, FileBrowserMetrics.suggestionCap) : [];
+        const completed = completionTarget ? PathCompletion.rank(completions, completionTarget, homePath, FileBrowserMetrics.suggestionCap, mountRoots) : [];
         const visited = visitedRows(typed);
         return jumpMode ? PathCompletion.merge(visited, completed) : PathCompletion.merge(completed, visited);
     }
@@ -53,25 +54,40 @@ FocusScope {
     signal menuRequested(string target, real pointX, real pointY)
     signal itemsDropped(string dest, var drop)
 
-    readonly property var segments: bar.segmentsFor(path, homePath)
+    readonly property var segments: bar.segmentsFor(path, homePath, mountRoots)
     readonly property real frameRadius: pill ? Style.fullRadius(width, height) : FileBrowserMetrics.pathPillRadius
 
-    function segmentsFor(path, home) {
+    function segmentsFor(path, home, mounts) {
         if (path === "")
             return [];
 
-        const rooted = home !== "" && (path === home || path.startsWith(home + "/"));
-        const head = rooted ? {
-            "label": "",
-            "iconName": "home",
-            "path": home
-        } : {
-            "label": "",
-            "iconName": "hard_drive",
-            "path": "/"
-        };
+        let head = null;
+        if (home !== "" && (path === home || path.startsWith(home + "/")))
+            head = {
+                "label": "",
+                "iconName": "home",
+                "path": home
+            };
+        for (const mount of Array.isArray(mounts) ? mounts : []) {
+            const root = typeof mount?.path === "string" ? mount.path.replace(/\/+$/, "") : "";
+            if (!root.startsWith("/") || !(path === root || path.startsWith(root + "/")))
+                continue;
+            if (head && head.path.length >= root.length)
+                continue;
+            head = {
+                "label": mount.name || root.substring(root.lastIndexOf("/") + 1),
+                "iconName": mount.icon ?? "",
+                "path": root
+            };
+        }
+        if (!head)
+            head = {
+                "label": "",
+                "iconName": "hard_drive",
+                "path": "/"
+            };
 
-        const rest = rooted ? path.substring(home.length) : path;
+        const rest = head.path === "/" ? path : path.substring(head.path.length);
         const out = [head];
         let walked = head.path === "/" ? "" : head.path;
         for (const name of rest.split("/")) {
@@ -92,7 +108,7 @@ FocusScope {
             editRequested();
             return;
         }
-        beginEditing(false, path);
+        beginEditing(false, PathCompletion.toAddress(path, mountRoots));
         field.selectAll();
     }
 
@@ -243,17 +259,23 @@ FocusScope {
             navigated(target);
     }
 
-    function resolve(text, fallback, staleJump) {
+    function resolve(text, fallback, staleJump, asTyped) {
+        const location = asTyped ? text : PathCompletion.fromAddress(text, mountRoots);
         if (!canResolve) {
-            resolveLocally(text, fallback);
+            resolveLocally(location, fallback);
             return;
         }
         const request = ++resolveRequest;
-        backend.resolveLocation(text, path, result => {
+        backend.resolveLocation(location, path, result => {
             if (request !== bar.resolveRequest || !bar.editing)
                 return;
             if (!result.error) {
                 bar.apply(result.location);
+                return;
+            }
+            // A pasted address can be percent-encoded, which only the server side decodes.
+            if (result.code === "ENOENT" && location !== text && /^[^:]+:\/\/[^/]*\/.*%[0-9A-F]{2}/i.test(text)) {
+                bar.resolve(text, fallback, staleJump, true);
                 return;
             }
             if (result.code === "ENOENT" && fallback) {
@@ -467,7 +489,7 @@ FocusScope {
 
                             height: pills.height
                             radius: Math.max(0, bar.frameRadius - strip.inset)
-                            label: segment.modelData.iconName === "home" ? I18n.tr("Home", "file browser quick access location") : segment.modelData.label
+                            label: segment.modelData.label !== "" ? segment.modelData.label : (segment.modelData.iconName === "home" ? I18n.tr("Home", "file browser quick access location") : "")
                             iconName: bar.pill ? "" : segment.modelData.iconName
                             path: segment.modelData.path
                             flat: bar.flat || bar.pill

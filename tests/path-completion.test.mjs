@@ -5,7 +5,7 @@ import test from "node:test";
 
 const ctx = vm.createContext({});
 vm.runInContext(readFileSync(new URL("../DCommon/FileBrowser/PathCompletion.js", import.meta.url), "utf8").replace(/^\.pragma.*$/gm, ""), ctx);
-const { target, rank, row, tab, commonPrefix, merge, isPathLike } = ctx;
+const { target, rank, row, tab, commonPrefix, merge, isPathLike, toAddress, fromAddress } = ctx;
 
 const plain = value => JSON.parse(JSON.stringify(value));
 const home = "/home/me";
@@ -106,4 +106,18 @@ test("bare words are not paths", () => {
     assert.equal(isPathLike("repos/x"), true);
     assert.equal(isPathLike("~"), true);
     assert.equal(isPathLike("sftp://host/"), true);
+});
+
+test("a mount with a uri reads as that address and back", () => {
+    const share = "/run/gvfs/smb-share:server=nas,share=data";
+    const roots = [{ path: share, uri: "smb://nas/data/" }, { path: "/run/gvfs/two", uri: "smb://nas/data2" }, { path: "/mnt/disk" }];
+    for (const [path, address] of [[share, "smb://nas/data/"], [`${share}/a b/100%#?ü`, "smb://nas/data/a b/100%#?ü"], ["/run/gvfs/two/x", "smb://nas/data2/x"], ["/mnt/disk/x", "/mnt/disk/x"]]) {
+        assert.equal(toAddress(path, roots), address);
+        assert.equal(fromAddress(address, roots), path === share ? share + "/" : path);
+    }
+    assert.equal(fromAddress("smb://nas/data", roots), share + "/");
+    for (const other of ["smb://nas/data3/x", "smb://nas/data/..", "smb://nas/data/a/../../x", "/etc"])
+        assert.equal(fromAddress(other, roots), other);
+    assert.deepEqual(plain(target("smb://nas/data/sub/Do", share, home, roots)), { dir: `${share}/sub`, prefix: "Do", base: "smb://nas/data/sub/" });
+    assert.deepEqual(plain(target("smb://nas/data", "/tmp", home, roots)), { dir: share, prefix: "", base: "smb://nas/data/" });
 });
