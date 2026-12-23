@@ -122,6 +122,7 @@ FocusScope {
 
             MouseArea {
                 anchors.fill: parent
+                hoverEnabled: true
                 onClicked: {
                     if (root.closeEnabled)
                         root.rejected();
@@ -177,6 +178,7 @@ FocusScope {
             MouseArea {
                 anchors.fill: parent
                 enabled: !root.embedded
+                hoverEnabled: true
             }
 
             DWindowHeader {
