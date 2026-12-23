@@ -126,7 +126,7 @@
     "Enter filename...": "Dosya adı gir..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "Saat girin"
   },
   "File": {
     "File": "Dosya"
@@ -168,7 +168,7 @@
     "Hibernate": "Hazırda Beklet"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "Ayrıntıları gizle"
   },
   "Hide keyboard": {
     "Hide keyboard": "Klavyeyi gizle"
@@ -222,7 +222,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "Eşleştir"
   },
   "Maximize": {
     "Maximize": "Maksimize et"
@@ -273,7 +273,7 @@
     "Open": "Aç"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "Büyük görünümde aç"
   },
   "Original location": {
     "Original location": "Özgün konum"
@@ -342,7 +342,7 @@
     "Select File": "Dosya Seç"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "Tümünü seç"
   },
   "Select time": {
     "Select time": "Saat seç"
@@ -351,7 +351,7 @@
     "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "Ayrıntıları göster"
   },
   "Show hidden files": {
     "Show hidden files": "Gizli dosyaları göster"
@@ -390,10 +390,10 @@
     "Switch User": "Kullanıcı Değiştir"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "Saate geç"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "Metin girişine geç"
   },
   "System": {
     "System": "Sistem"

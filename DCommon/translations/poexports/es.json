@@ -6,7 +6,7 @@
     "%1 of %2": "%1 de %2"
   },
   "%1 selected": {
-    "%1 selected": "%1 seleccionado(s)"
+    "%1 selected": "%1 seleccionados"
   },
   "%1 × %2": {
     "%1 × %2": "%1 × %2"
@@ -126,7 +126,7 @@
     "Enter filename...": "Introducir nombre de archivo..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "Introducir hora"
   },
   "File": {
     "File": "Archivo"
@@ -168,7 +168,7 @@
     "Hibernate": "Hibernar"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "Ocultar detalles"
   },
   "Hide keyboard": {
     "Hide keyboard": "Ocultar teclado"
@@ -222,7 +222,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "Coincidencia"
   },
   "Maximize": {
     "Maximize": "Maximizar"
@@ -273,7 +273,7 @@
     "Open": "Abrir"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "Abrir en vista grande"
   },
   "Original location": {
     "Original location": "Ubicación original"
@@ -342,7 +342,7 @@
     "Select File": "Seleccionar archivo"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "Seleccionar todo"
   },
   "Select time": {
     "Select time": "Seleccionar hora"
@@ -351,7 +351,7 @@
     "Shift": "Mayús"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "Mostrar detalles"
   },
   "Show hidden files": {
     "Show hidden files": "Mostrar archivos ocultos"
@@ -390,10 +390,10 @@
     "Switch User": "Cambiar usuario"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "Cambiar a reloj"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "Cambiar a entrada de texto"
   },
   "System": {
     "System": "Sistema"

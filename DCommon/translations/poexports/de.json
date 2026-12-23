@@ -21,7 +21,7 @@
     "1 selected": "1 ausgewählt"
   },
   "A file with this name already exists. Do you want to overwrite it?": {
-    "A file with this name already exists. Do you want to overwrite it?": "Eine Datei mit diesem Name existiert bereits. Möchten Sie sie überschreiben?"
+    "A file with this name already exists. Do you want to overwrite it?": "Eine Datei mit diesem Namen existiert bereits. Möchten Sie sie überschreiben?"
   },
   "A name cannot be empty or contain a slash": {
     "A name cannot be empty or contain a slash": "Ein Name darf nicht leer sein oder einen Schrägstrich enthalten"
@@ -201,7 +201,7 @@
     "Increase": "Erhöhen"
   },
   "Inverse Surface": {
-    "Inverse Surface": "Inverse Oberfläche"
+    "Inverse Surface": "Inverse Fläche"
   },
   "Jump to a folder you visited": {
     "Jump to a folder you visited": "Zu einem von Ihnen besuchten Ordner springen"
@@ -372,16 +372,16 @@
     "Status": "Status"
   },
   "Surface": {
-    "Surface": "Oberfläche"
+    "Surface": "Fläche"
   },
   "Surface Container": {
-    "Surface Container": "Oberflächencontainer"
+    "Surface Container": "Flächencontainer"
   },
   "Surface High": {
-    "Surface High": "Oberfläche hoch"
+    "Surface High": "Fläche hoch"
   },
   "Surface Highest": {
-    "Surface Highest": "Oberfläche Am höchsten"
+    "Surface Highest": "Fläche Am höchsten"
   },
   "Suspend": {
     "Suspend": "Bereitschaft"
