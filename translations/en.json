@@ -2,13 +2,13 @@
   {
     "term": "%1 items",
     "context": "%1 items",
-    "reference": "FileBrowser/FileFormat.qml:25",
+    "reference": "FileBrowser/FileFormat.qml:96",
     "comment": "number of items in a folder"
   },
   {
     "term": "%1 of %2",
     "context": "%1 of %2",
-    "reference": "FileBrowser/FilePreviewDrawer.qml:210",
+    "reference": "FileBrowser/FilePreviewDrawer.qml:225",
     "comment": "position of the previewed item among the selected items"
   },
   {
@@ -26,13 +26,13 @@
   {
     "term": "%1, %2",
     "context": "%1, %2",
-    "reference": "FileBrowser/FileFormat.qml:61",
+    "reference": "FileBrowser/FileFormat.qml:132",
     "comment": "relative file time, %1 is the weekday name and %2 the time of day"
   },
   {
     "term": "1 item",
     "context": "1 item",
-    "reference": "FileBrowser/FileFormat.qml:24",
+    "reference": "FileBrowser/FileFormat.qml:95",
     "comment": "a folder holding a single item"
   },
   {
@@ -44,13 +44,13 @@
   {
     "term": "A file with this name already exists. Do you want to overwrite it?",
     "context": "A file with this name already exists. Do you want to overwrite it?",
-    "reference": "FileBrowser/FilePicker.qml:978",
+    "reference": "FileBrowser/FilePicker.qml:995",
     "comment": "file browser overwrite dialog message"
   },
   {
     "term": "A name cannot be empty or contain a slash",
     "context": "A name cannot be empty or contain a slash",
-    "reference": "FileBrowser/InlineRename.qml:170",
+    "reference": "FileBrowser/InlineRename.qml:173",
     "comment": "inline rename validation message"
   },
   {
@@ -74,13 +74,13 @@
   {
     "term": "B",
     "context": "B",
-    "reference": "FileBrowser/FileFormat.qml:12",
+    "reference": "FileBrowser/FileFormat.qml:83",
     "comment": "file size unit"
   },
   {
     "term": "Back",
     "context": "Back",
-    "reference": "FileBrowser/FileMenu.qml:19, FileBrowser/FilePicker.qml:555, FileBrowser/NavButtonPair.qml:27",
+    "reference": "FileBrowser/NavButtonPair.qml:27, FileBrowser/FilePicker.qml:559, Widgets/DMenu.qml:19",
     "comment": "menu row that returns to the parent menu | tooltip on the button going to the previous location"
   },
   {
@@ -98,25 +98,31 @@
   {
     "term": "Broken link",
     "context": "Broken link",
-    "reference": "FileBrowser/FileFormat.qml:72",
+    "reference": "FileBrowser/FileFormat.qml:143",
     "comment": "file type shown for a symlink with no target"
+  },
+  {
+    "term": "Buttons share the title row",
+    "context": "Buttons share the title row",
+    "reference": "Settings/SettingsWindowLayoutPicker.qml:23",
+    "comment": "window layout description"
   },
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "FileBrowser/FilePicker.qml:832, FileBrowser/FilePicker.qml:959, FileBrowser/FilePicker.qml:995, Widgets/DConfirmDialogContent.qml:10, Widgets/DTimePicker.qml:786",
+    "reference": "FileBrowser/FilePicker.qml:836, FileBrowser/FilePicker.qml:976, FileBrowser/FilePicker.qml:1012, Widgets/DConfirmDialogContent.qml:10, Widgets/DTimePicker.qml:786",
     "comment": "file browser overwrite dialog cancel button"
   },
   {
     "term": "Cards",
     "context": "Cards",
-    "reference": "Settings/SettingsSurfacePreview.qml:48",
+    "reference": "Settings/SettingsSurfacePreview.qml:123",
     "comment": "surface role"
   },
   {
     "term": "Chip",
     "context": "Chip",
-    "reference": "Settings/SettingsSurfacePreview.qml:55",
+    "reference": "Settings/SettingsSurfacePreview.qml:133",
     "comment": "surface role"
   },
   {
@@ -128,7 +134,7 @@
   {
     "term": "Clear",
     "context": "Clear",
-    "reference": "Widgets/DTextField.qml:599",
+    "reference": "Widgets/DTextField.qml:608",
     "comment": ""
   },
   {
@@ -140,8 +146,14 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Widgets/DIconPicker.qml:213, Widgets/DWindowHeader.qml:120",
-    "comment": ""
+    "reference": "Widgets/DWindowHandle.qml:159, Widgets/DIconPicker.qml:213, Widgets/DWindowHeader.qml:146",
+    "comment": "window handle menu item that closes the window"
+  },
+  {
+    "term": "Close Tab",
+    "context": "Close Tab",
+    "reference": "Widgets/DTabStrip.qml:681",
+    "comment": "tooltip on the button closing a tab"
   },
   {
     "term": "Color",
@@ -170,13 +182,13 @@
   {
     "term": "Copy path",
     "context": "Copy path",
-    "reference": "FileBrowser/FilePicker.qml:896, FileBrowser/FilePicker.qml:921",
+    "reference": "FileBrowser/FilePicker.qml:913, FileBrowser/FilePicker.qml:938",
     "comment": "file browser item context menu action"
   },
   {
     "term": "Create",
     "context": "Create",
-    "reference": "FileBrowser/FilePicker.qml:965",
+    "reference": "FileBrowser/FilePicker.qml:982",
     "comment": "confirm button of the new folder dialog"
   },
   {
@@ -194,7 +206,7 @@
   {
     "term": "Decrease",
     "context": "Decrease",
-    "reference": "Settings/SettingsSliderControl.qml:55, Widgets/DNumberStepper.qml:55, Widgets/DSlider.qml:295",
+    "reference": "Settings/SettingsSliderControl.qml:55, Widgets/DSlider.qml:295, Widgets/DNumberStepper.qml:55",
     "comment": "Accessible name for a button that decreases a numeric value"
   },
   {
@@ -230,7 +242,7 @@
   {
     "term": "Drag to reorder",
     "context": "Drag to reorder",
-    "reference": "Widgets/DDragHandle.qml:22, Widgets/DDragHandle.qml:24",
+    "reference": "Widgets/DDragHandle.qml:24, Widgets/DDragHandle.qml:26",
     "comment": ""
   },
   {
@@ -248,7 +260,7 @@
   {
     "term": "Enter filename...",
     "context": "Enter filename...",
-    "reference": "FileBrowser/FilePicker.qml:812",
+    "reference": "FileBrowser/FilePicker.qml:816",
     "comment": "file browser save filename input placeholder"
   },
   {
@@ -260,13 +272,13 @@
   {
     "term": "File",
     "context": "File",
-    "reference": "FileBrowser/FileFormat.qml:78",
+    "reference": "FileBrowser/FileFormat.qml:149",
     "comment": "file type shown when nothing more precise is known"
   },
   {
     "term": "File Already Exists",
     "context": "File Already Exists",
-    "reference": "FileBrowser/FilePicker.qml:977",
+    "reference": "FileBrowser/FilePicker.qml:994",
     "comment": "file browser overwrite dialog title"
   },
   {
@@ -284,7 +296,7 @@
   {
     "term": "Files are unavailable because the file service is not running",
     "context": "Files are unavailable because the file service is not running",
-    "reference": "FileBrowser/FileFormat.qml:89",
+    "reference": "FileBrowser/FileFormat.qml:160",
     "comment": "file browser placeholder when no backend is connected"
   },
   {
@@ -296,19 +308,19 @@
   {
     "term": "Folder",
     "context": "Folder",
-    "reference": "FileBrowser/FileFormat.qml:70",
+    "reference": "FileBrowser/FileFormat.qml:141",
     "comment": "file type shown for a directory"
   },
   {
     "term": "Folder name",
     "context": "Folder name",
-    "reference": "FileBrowser/FilePicker.qml:954",
+    "reference": "FileBrowser/FilePicker.qml:971",
     "comment": "label of the name field in the new folder dialog"
   },
   {
     "term": "Forward",
     "context": "Forward",
-    "reference": "FileBrowser/FilePicker.qml:562, FileBrowser/NavButtonPair.qml:36",
+    "reference": "FileBrowser/NavButtonPair.qml:36, FileBrowser/FilePicker.qml:566",
     "comment": "tooltip on the button going to the next location"
   },
   {
@@ -320,7 +332,7 @@
   {
     "term": "GB",
     "context": "GB",
-    "reference": "FileBrowser/FileFormat.qml:12",
+    "reference": "FileBrowser/FileFormat.qml:83",
     "comment": "file size unit"
   },
   {
@@ -330,10 +342,22 @@
     "comment": "file browser toolbar button switching to the grid"
   },
   {
+    "term": "Handle",
+    "context": "Handle",
+    "reference": "Settings/SettingsWindowLayoutPicker.qml:27",
+    "comment": "window layout: a thin drag handle replaces the title row"
+  },
+  {
     "term": "Hibernate",
     "context": "Hibernate",
     "reference": "Session/LockPowerMenu.qml:138",
     "comment": ""
+  },
+  {
+    "term": "Hidden",
+    "context": "Hidden",
+    "reference": "Settings/SettingsWindowLayoutPicker.qml:32",
+    "comment": "window layout: no title area at all"
   },
   {
     "term": "Hide details",
@@ -350,7 +374,7 @@
   {
     "term": "Hide password",
     "context": "Hide password",
-    "reference": "Widgets/DTextField.qml:584",
+    "reference": "Widgets/DTextField.qml:593",
     "comment": "Accessible name for the password visibility button"
   },
   {
@@ -380,13 +404,13 @@
   {
     "term": "Home",
     "context": "Home",
-    "reference": "FileBrowser/FileBrowserSidebar.qml:27, FileBrowser/PathBar.qml:464",
+    "reference": "FileBrowser/FileBrowserSidebar.qml:27, FileBrowser/PathBar.qml:492",
     "comment": "file browser quick access location"
   },
   {
     "term": "Host",
     "context": "Host",
-    "reference": "Settings/SettingsSurfacePreview.qml:41",
+    "reference": "Settings/SettingsSurfacePreview.qml:113",
     "comment": "surface role"
   },
   {
@@ -398,8 +422,20 @@
   {
     "term": "Increase",
     "context": "Increase",
-    "reference": "Settings/SettingsSliderControl.qml:82, Widgets/DNumberStepper.qml:34, Widgets/DSlider.qml:295",
+    "reference": "Settings/SettingsSliderControl.qml:82, Widgets/DSlider.qml:295, Widgets/DNumberStepper.qml:34",
     "comment": "Accessible name for a button that increases a numeric value"
+  },
+  {
+    "term": "Inline",
+    "context": "Inline",
+    "reference": "Settings/SettingsWindowModeRow.qml:8",
+    "comment": "settings location option showing settings inside the app window"
+  },
+  {
+    "term": "Integrated",
+    "context": "Integrated",
+    "reference": "Settings/SettingsWindowLayoutPicker.qml:22",
+    "comment": "window layout: window buttons sit in the top row"
   },
   {
     "term": "Inverse Surface",
@@ -410,7 +446,7 @@
   {
     "term": "Jump to a folder you visited",
     "context": "Jump to a folder you visited",
-    "reference": "FileBrowser/PathBar.qml:532",
+    "reference": "FileBrowser/PathBar.qml:560",
     "comment": "location bar placeholder in folder jump mode"
   },
   {
@@ -418,6 +454,12 @@
     "context": "Last used",
     "reference": "FileBrowser/FileColumns.qml:110",
     "comment": "recent files list column header, when a file was last opened"
+  },
+  {
+    "term": "Layout",
+    "context": "Layout",
+    "reference": "Settings/SettingsWindowLayoutPicker.qml:61",
+    "comment": "noun, settings section title for arrangement options"
   },
   {
     "term": "List view",
@@ -440,7 +482,7 @@
   {
     "term": "MB",
     "context": "MB",
-    "reference": "FileBrowser/FileFormat.qml:12",
+    "reference": "FileBrowser/FileFormat.qml:83",
     "comment": "file size unit"
   },
   {
@@ -452,8 +494,8 @@
   {
     "term": "Maximize",
     "context": "Maximize",
-    "reference": "Widgets/DWindowHeader.qml:110",
-    "comment": ""
+    "reference": "Widgets/DWindowHandle.qml:150, Widgets/DWindowHeader.qml:136",
+    "comment": "window handle menu item"
   },
   {
     "term": "Media",
@@ -464,7 +506,7 @@
   {
     "term": "Minimize",
     "context": "Minimize",
-    "reference": "Widgets/DWindowHeader.qml:102",
+    "reference": "Widgets/DWindowHeader.qml:128",
     "comment": ""
   },
   {
@@ -476,19 +518,19 @@
   {
     "term": "Modified",
     "context": "Modified",
-    "reference": "FileBrowser/FileColumns.qml:94, FileBrowser/FileSortButton.qml:33",
+    "reference": "FileBrowser/FileSortButton.qml:33, FileBrowser/FileColumns.qml:94",
     "comment": "file browser sort criterion option"
   },
   {
     "term": "Move to Trash",
     "context": "Move to Trash",
-    "reference": "FileBrowser/FilePicker.qml:886",
+    "reference": "FileBrowser/FilePicker.qml:903",
     "comment": "file browser item context menu action"
   },
   {
     "term": "Name",
     "context": "Name",
-    "reference": "FileBrowser/FileColumns.qml:90, FileBrowser/FileSortButton.qml:23",
+    "reference": "FileBrowser/FileSortButton.qml:23, FileBrowser/FileColumns.qml:90",
     "comment": "file browser sort criterion option"
   },
   {
@@ -500,13 +542,19 @@
   {
     "term": "Nested chip",
     "context": "Nested chip",
-    "reference": "Settings/SettingsSurfacePreview.qml:72",
+    "reference": "Settings/SettingsSurfacePreview.qml:154",
     "comment": "surface role"
+  },
+  {
+    "term": "New Tab",
+    "context": "New Tab",
+    "reference": "Widgets/DTabStrip.qml:15",
+    "comment": "tooltip on the button opening a new tab"
   },
   {
     "term": "New folder",
     "context": "New folder",
-    "reference": "FileBrowser/FilePicker.qml:570, FileBrowser/FilePicker.qml:912, FileBrowser/FilePicker.qml:941",
+    "reference": "FileBrowser/FilePicker.qml:574, FileBrowser/FilePicker.qml:929, FileBrowser/FilePicker.qml:958",
     "comment": "file browser toolbar button creating a folder"
   },
   {
@@ -518,13 +566,19 @@
   {
     "term": "No matches",
     "context": "No matches",
-    "reference": "FileBrowser/FilePicker.qml:669",
+    "reference": "Settings/SettingsSidebar.qml:226, FileBrowser/FilePicker.qml:673",
     "comment": ""
+  },
+  {
+    "term": "No title area, close with Esc",
+    "context": "No title area, close with Esc",
+    "reference": "Settings/SettingsWindowLayoutPicker.qml:13",
+    "comment": "window layout description"
   },
   {
     "term": "Nothing is at this location",
     "context": "Nothing is at this location",
-    "reference": "FileBrowser/PathBar.qml:200",
+    "reference": "FileBrowser/PathBar.qml:220",
     "comment": "location bar error when the typed location does not exist"
   },
   {
@@ -542,7 +596,7 @@
   {
     "term": "Open",
     "context": "Open",
-    "reference": "FileBrowser/FilePicker.qml:846, FileBrowser/FilePicker.qml:866",
+    "reference": "FileBrowser/FilePicker.qml:850, FileBrowser/FilePicker.qml:883",
     "comment": "file browser open button"
   },
   {
@@ -550,6 +604,12 @@
     "context": "Open in large view",
     "reference": "FileBrowser/FilePreviewPane.qml:427",
     "comment": "tooltip on button opening the preview in an expanded overlay"
+  },
+  {
+    "term": "Open settings in",
+    "context": "Open settings in",
+    "reference": "Settings/SettingsWindowModeRow.qml:5",
+    "comment": "setting label choosing whether settings open inside the app window or in their own window"
   },
   {
     "term": "Original location",
@@ -560,7 +620,7 @@
   {
     "term": "Overwrite",
     "context": "Overwrite",
-    "reference": "FileBrowser/FilePicker.qml:1000",
+    "reference": "FileBrowser/FilePicker.qml:1017",
     "comment": "file browser overwrite dialog confirm button"
   },
   {
@@ -602,7 +662,7 @@
   {
     "term": "Quick Access",
     "context": "Quick Access",
-    "reference": "FileBrowser/FileBrowserSidebar.qml:44, FileBrowser/FilePicker.qml:548",
+    "reference": "FileBrowser/FileBrowserSidebar.qml:44, FileBrowser/FilePicker.qml:552",
     "comment": "file browser sidebar section header"
   },
   {
@@ -620,20 +680,20 @@
   {
     "term": "Rename",
     "context": "Rename",
-    "reference": "FileBrowser/FilePicker.qml:876",
+    "reference": "FileBrowser/FilePicker.qml:893",
     "comment": "file browser item context menu action"
   },
   {
     "term": "Reset to default",
     "context": "Reset to default",
-    "reference": "Settings/SettingsRow.qml:388, Settings/SettingsRow.qml:408",
+    "reference": "Settings/SettingsRow.qml:55",
     "comment": ""
   },
   {
     "term": "Restore",
     "context": "Restore",
-    "reference": "Widgets/DWindowHeader.qml:110",
-    "comment": ""
+    "reference": "Widgets/DWindowHandle.qml:150, Widgets/DWindowHeader.qml:136",
+    "comment": "window handle menu item"
   },
   {
     "term": "Review changes",
@@ -650,7 +710,7 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "FileBrowser/FilePicker.qml:842",
+    "reference": "FileBrowser/FilePicker.qml:846",
     "comment": "file browser save button"
   },
   {
@@ -660,9 +720,15 @@
     "comment": ""
   },
   {
+    "term": "Search settings",
+    "context": "Search settings",
+    "reference": "Settings/SettingsSidebar.qml:144",
+    "comment": "placeholder in the settings search field"
+  },
+  {
     "term": "Search...",
     "context": "Search...",
-    "reference": "FileBrowser/FilePicker.qml:600, FileBrowser/FilePicker.qml:625, Widgets/DDropdown.qml:718, Widgets/DIconPicker.qml:204",
+    "reference": "FileBrowser/FilePicker.qml:604, FileBrowser/FilePicker.qml:629, Widgets/DIconPicker.qml:204, Widgets/DDropdown.qml:754",
     "comment": ""
   },
   {
@@ -696,6 +762,12 @@
     "comment": ""
   },
   {
+    "term": "Separate window",
+    "context": "Separate window",
+    "reference": "Settings/SettingsWindowModeRow.qml:8",
+    "comment": "settings location option opening settings in their own window"
+  },
+  {
     "term": "Shift",
     "context": "Shift",
     "reference": "Session/ExpressiveKeyboardKey.qml:42",
@@ -710,19 +782,19 @@
   {
     "term": "Show hidden files",
     "context": "Show hidden files",
-    "reference": "FileBrowser/FilePicker.qml:633",
+    "reference": "FileBrowser/FilePicker.qml:637",
     "comment": "file browser toolbar toggle"
   },
   {
     "term": "Show password",
     "context": "Show password",
-    "reference": "Widgets/DTextField.qml:584",
+    "reference": "Widgets/DTextField.qml:593",
     "comment": "Accessible name for the password visibility button"
   },
   {
     "term": "Size",
     "context": "Size",
-    "reference": "FileBrowser/FileColumns.qml:92, FileBrowser/FileSortButton.qml:28",
+    "reference": "FileBrowser/FileSortButton.qml:28, FileBrowser/FileColumns.qml:92",
     "comment": "file browser sort criterion option"
   },
   {
@@ -800,7 +872,7 @@
   {
     "term": "TB",
     "context": "TB",
-    "reference": "FileBrowser/FileFormat.qml:12",
+    "reference": "FileBrowser/FileFormat.qml:83",
     "comment": "file size unit"
   },
   {
@@ -810,81 +882,87 @@
     "comment": "surface color option"
   },
   {
+    "term": "Thin drag handle, right-click for actions",
+    "context": "Thin drag handle, right-click for actions",
+    "reference": "Settings/SettingsWindowLayoutPicker.qml:28",
+    "comment": "window layout description"
+  },
+  {
     "term": "This folder could not be opened",
     "context": "This folder could not be opened",
-    "reference": "FileBrowser/FileFormat.qml:91, FileBrowser/PathBar.qml:210",
+    "reference": "FileBrowser/FileFormat.qml:162, FileBrowser/PathBar.qml:230",
     "comment": "directory listing error"
   },
   {
     "term": "This folder is empty",
     "context": "This folder is empty",
-    "reference": "FileBrowser/FileBrowserView.qml:38, FileBrowser/FileColumnsView.qml:564, FileBrowser/FilePicker.qml:669, FileBrowser/FileViewBody.qml:31",
+    "reference": "FileBrowser/FileBrowserView.qml:39, FileBrowser/FileColumnsView.qml:564, FileBrowser/FilePicker.qml:673, FileBrowser/FileViewBody.qml:34",
     "comment": "empty directory placeholder"
   },
   {
     "term": "This folder no longer exists",
     "context": "This folder no longer exists",
-    "reference": "FileBrowser/FileFormat.qml:85",
+    "reference": "FileBrowser/FileFormat.qml:156",
     "comment": "directory listing error"
   },
   {
     "term": "This item already exists",
     "context": "This item already exists",
-    "reference": "FileBrowser/FileFormat.qml:102",
+    "reference": "FileBrowser/FileFormat.qml:173",
     "comment": "file conflict dialog header"
   },
   {
     "term": "This item cannot be moved here directly",
     "context": "This item cannot be moved here directly",
-    "reference": "FileBrowser/FileFormat.qml:106",
+    "reference": "FileBrowser/FileFormat.qml:177",
     "comment": "file operation error"
   },
   {
     "term": "This item could not be handled",
     "context": "This item could not be handled",
-    "reference": "FileBrowser/FileFormat.qml:109, FileBrowser/FileFormat.qml:111",
+    "reference": "FileBrowser/FileFormat.qml:180, FileBrowser/FileFormat.qml:182",
     "comment": "file operation error"
   },
   {
     "term": "This item is in use",
     "context": "This item is in use",
-    "reference": "FileBrowser/FileFormat.qml:104",
+    "reference": "FileBrowser/FileFormat.qml:175",
     "comment": "file operation error"
   },
   {
     "term": "This item no longer exists",
     "context": "This item no longer exists",
-    "reference": "FileBrowser/FileFormat.qml:98",
+    "reference": "FileBrowser/FileFormat.qml:169",
     "comment": "file operation error"
   },
   {
     "term": "This kind of location is not supported",
     "context": "This kind of location is not supported",
-    "reference": "FileBrowser/PathBar.qml:208",
+    "reference": "FileBrowser/PathBar.qml:228",
     "comment": "location bar error for an unknown address scheme"
   },
   {
     "term": "Today, %1",
     "context": "Today, %1",
-    "reference": "FileBrowser/FileFormat.qml:57",
+    "reference": "FileBrowser/FileFormat.qml:128",
     "comment": "relative file time, %1 is the time of day"
   },
   {
     "term": "Tooltip",
     "context": "Tooltip",
-    "reference": "Settings/SettingsSurfacePreview.qml:89",
+    "reference": "Settings/SettingsSurfacePreview.qml:180",
     "comment": "surface role"
   },
   {
     "term": "Type",
     "context": "Type",
-    "reference": "FileBrowser/FileColumns.qml:96, FileBrowser/FileSortButton.qml:38",
+    "reference": "FileBrowser/FileSortButton.qml:38, FileBrowser/FileColumns.qml:96",
     "comment": "file browser sort criterion option"
   },
   {
     "term": "Type a path, ~ or an address such as sftp://host",
     "context": "Type a path, ~ or an address such as sftp://host",
-    "reference": "FileBrowser/PathBar.qml:206",
+    "reference": "FileBrowser/PathBar.qml:226",
     "comment": "location bar error when the text is not a location"
   },
   {
@@ -896,14 +974,20 @@
   {
     "term": "Use this folder",
     "context": "Use this folder",
-    "reference": "FileBrowser/FilePicker.qml:844",
+    "reference": "FileBrowser/FilePicker.qml:848",
     "comment": "file browser folder selection confirm button"
   },
   {
     "term": "Use ~ for your own home folder or type the full path",
     "context": "Use ~ for your own home folder or type the full path",
-    "reference": "FileBrowser/PathBar.qml:204",
+    "reference": "FileBrowser/PathBar.qml:224",
     "comment": "location bar error when another user's home was typed as ~name"
+  },
+  {
+    "term": "Window handle",
+    "context": "Window handle",
+    "reference": "Widgets/DWindowHandle.qml:39",
+    "comment": "accessible name of the bar that moves the window and opens its menu"
   },
   {
     "term": "Workspace",
@@ -914,25 +998,31 @@
   {
     "term": "Yesterday, %1",
     "context": "Yesterday, %1",
-    "reference": "FileBrowser/FileFormat.qml:59",
+    "reference": "FileBrowser/FileFormat.qml:130",
     "comment": "relative file time, %1 is the time of day"
   },
   {
     "term": "You do not have permission to do this",
     "context": "You do not have permission to do this",
-    "reference": "FileBrowser/FileFormat.qml:100",
+    "reference": "FileBrowser/FileFormat.qml:171",
     "comment": "file operation error"
   },
   {
     "term": "You do not have permission to view this folder",
     "context": "You do not have permission to view this folder",
-    "reference": "FileBrowser/FileFormat.qml:87, FileBrowser/PathBar.qml:202",
+    "reference": "FileBrowser/FileFormat.qml:158, FileBrowser/PathBar.qml:222",
     "comment": "directory listing error"
+  },
+  {
+    "term": "inline popout separate window",
+    "context": "inline popout separate window",
+    "reference": "Settings/SettingsWindowModeRow.qml:7",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "kB",
     "context": "kB",
-    "reference": "FileBrowser/FileFormat.qml:12",
+    "reference": "FileBrowser/FileFormat.qml:83",
     "comment": "file size unit"
   }
 ]

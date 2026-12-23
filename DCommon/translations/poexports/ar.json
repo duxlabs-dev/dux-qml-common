@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "رابط معطل"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "إلغاء"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "اغلاق"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "اللون"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "عرض الشبكة"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "إسبات"
+  },
+  "Hidden": {
+    "Hidden": "مخفي"
   },
   "Hide details": {
     "Hide details": "إخفاء التفاصيل"
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "زيادة"
   },
+  "Inline": {
+    "Inline": "ضمن السطر"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": "سطح معكوس"
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": "آخر استخدام"
+  },
+  "Layout": {
+    "Layout": "التخطيط"
   },
   "List view": {
     "List view": "عرض القائمة"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "شريحة متداخلة"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "مجلد جديد"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "لا توجد نتائج"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": "لا يوجد شيء في هذا الموقع"
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": "فتح في عرض كبير"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": "الموقع الأصلي"
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "البحث عن موقع..."
   },
+  "Search settings": {
+    "Search settings": "إعدادات البحث"
+  },
   "Search...": {
     "Search...": "ابحث هنا..."
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "اختر الوقت"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Shift"
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "حاوية ثالثية"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": "تعذر فتح هذا المجلد"
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": "استخدم ~ لمجلدك الرئيسي أو اكتب المسار الكامل"
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "سطح المكتب"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "ليس لديك إذن لعرض هذا المجلد"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "كيلوبايت"

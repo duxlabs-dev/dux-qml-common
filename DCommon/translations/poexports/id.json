@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "Link rusak"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "Batal"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "Tutup"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "Warna"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "Tampilan kisi"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "Hibernasi"
+  },
+  "Hidden": {
+    "Hidden": "Tersembunyi"
   },
   "Hide details": {
     "Hide details": "Sembunyikan rincian"
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "Tambah"
   },
+  "Inline": {
+    "Inline": "Menyatu"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": "Balikkan Warna Permukaan"
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": "Terakhir dibuka"
+  },
+  "Layout": {
+    "Layout": "Tata Letak"
   },
   "List view": {
     "List view": "Tampilan daftar"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "Chip dalam chip"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "Folder baru"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "Tidak ada hasil yang cocok"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": "Tidak ada apa-apa di lokasi ini"
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": "Buka dalam ukuran besar"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": "Lokasi semula"
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "Cari lokasi..."
   },
+  "Search settings": {
+    "Search settings": "Cari pengaturan"
+  },
   "Search...": {
     "Search...": "Cari..."
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "Pilih waktu"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Shift"
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "Kontainer Tersier"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": "Folder ini tidak bisa dibuka"
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": "Pakai ~ untuk home folder-mu atau ketik full path"
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "Workspace"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "Anda tidak punya izin untuk melihat folder ini"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "kB"

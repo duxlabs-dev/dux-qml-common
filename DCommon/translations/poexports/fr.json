@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "Lien cassé"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "Annuler"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "Fermer"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "Couleur"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "Vue en grille"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "Veille prolongée"
+  },
+  "Hidden": {
+    "Hidden": "Masqué"
   },
   "Hide details": {
     "Hide details": "Masquer les détails"
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "Augmenter"
   },
+  "Inline": {
+    "Inline": "Intégré"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": "Surface inverse"
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": "Dernière utilisation"
+  },
+  "Layout": {
+    "Layout": "Disposition"
   },
   "List view": {
     "List view": "Vue en liste"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "Puce imbriquée"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "Nouveau dossier"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "Aucune correspondance"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": "Rien à cet emplacement"
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": "Ouvrir en grand"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": "Emplacement d’origine"
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "Rechercher un lieu…"
   },
+  "Search settings": {
+    "Search settings": "Rechercher dans les paramètres"
+  },
   "Search...": {
     "Search...": "Rechercher…"
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "Sélectionner l’heure"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Maj"
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "Conteneur tertiaire"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": "Ce dossier n’a pas pu être ouvert"
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": "Utilisez ~ pour votre dossier personnel ou saisissez le chemin complet"
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "Espace de travail"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "Vous n’avez pas l’autorisation d’afficher ce dossier"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "ko"

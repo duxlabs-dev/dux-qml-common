@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": ""
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "Отказ"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "Затваряне"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "Цвят"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": ""
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "Хибернация"
+  },
+  "Hidden": {
+    "Hidden": "Скрито"
   },
   "Hide details": {
     "Hide details": ""
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": ""
   },
+  "Inline": {
+    "Inline": ""
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": ""
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": ""
+  },
+  "Layout": {
+    "Layout": "Подредба"
   },
   "List view": {
     "List view": ""
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": ""
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": ""
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "Няма съвпадения"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": ""
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": ""
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": ""
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": ""
   },
+  "Search settings": {
+    "Search settings": ""
+  },
   "Search...": {
     "Search...": "Търсене..."
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": ""
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": ""
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "Третичен контейнер"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": ""
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": ""
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "Работно пространство"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": ""
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": ""

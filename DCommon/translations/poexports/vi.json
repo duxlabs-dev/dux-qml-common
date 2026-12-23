@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "Liên kết hỏng"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "Hủy"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "Đóng"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "Màu sắc"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "Dạng lưới"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "Ngủ đông"
+  },
+  "Hidden": {
+    "Hidden": "Đã ẩn"
   },
   "Hide details": {
     "Hide details": ""
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "Tăng"
   },
+  "Inline": {
+    "Inline": "Nội tuyến"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": "Inverse Surface"
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": ""
+  },
+  "Layout": {
+    "Layout": "Bố cục"
   },
   "List view": {
     "List view": "Dạng danh sách"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "Khối lồng nhau"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "Thư mục mới"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "Không có kết quả phù hợp"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": ""
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": ""
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": ""
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "Tìm vị trí..."
   },
+  "Search settings": {
+    "Search settings": "Cài đặt tìm kiếm"
+  },
   "Search...": {
     "Search...": "Tìm kiếm..."
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "Chọn thời gian"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Shift"
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "Thùng chứa Thứ cấp"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": "Không thể mở thư mục này"
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": ""
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "Không gian làm việc"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "Bạn không có quyền xem thư mục này"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "kB"

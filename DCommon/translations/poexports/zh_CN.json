@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "失效链接"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "取消"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "关闭"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "颜色"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "网格视图"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "休眠"
+  },
+  "Hidden": {
+    "Hidden": "已隐藏"
   },
   "Hide details": {
     "Hide details": ""
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "增大"
   },
+  "Inline": {
+    "Inline": "内嵌"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": ""
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": ""
+  },
+  "Layout": {
+    "Layout": "布局"
   },
   "List view": {
     "List view": "列表视图"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "嵌套标签块"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "新建文件夹"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "未找到匹配项"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": ""
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": ""
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": ""
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "搜索位置…"
   },
+  "Search settings": {
+    "Search settings": "搜索设置"
+  },
   "Search...": {
     "Search...": "搜索…"
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "选择时间"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Shift"
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "三级容器"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": "无法打开此文件夹"
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": ""
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "工作区"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "你没有查看此文件夹的权限"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "kB"

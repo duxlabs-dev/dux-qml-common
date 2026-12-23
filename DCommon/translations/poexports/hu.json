@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "Törött hivatkozás"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "Mégse"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "Bezárás"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "Szín"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "Rácsnézet"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "Hibernálás"
+  },
+  "Hidden": {
+    "Hidden": "Rejtett"
   },
   "Hide details": {
     "Hide details": "Részletek elrejtése"
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "Növelés"
   },
+  "Inline": {
+    "Inline": "Beágyazott"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": "Inverz felület"
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": "Legutóbb használt"
+  },
+  "Layout": {
+    "Layout": "Elrendezés"
   },
   "List view": {
     "List view": "Listanézet"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "Beágyazott chip"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "Új mappa"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "Nincs találat"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": "Ezen a helyen semmi sincs"
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": "Megnyitás nagy nézetben"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": "Eredeti hely"
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "Hely keresése…"
   },
+  "Search settings": {
+    "Search settings": "Beállítások keresése"
+  },
   "Search...": {
     "Search...": "Keresés…"
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "Idő kiválasztása"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Shift"
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "Harmadlagos tároló"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": "A mappa nem nyitható meg"
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": "Használd a „~” jelet a saját mappádhoz, vagy írd be a teljes útvonalat"
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "Munkaterület"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "Nincs jogosultságod a mappa megtekintéséhez"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "kB"
