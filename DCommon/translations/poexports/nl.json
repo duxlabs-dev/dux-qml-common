@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "Verbroken koppeling"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "Annuleren"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "Sluiten"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "Kleur"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "Rasterweergave"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "Sluimerstand"
+  },
+  "Hidden": {
+    "Hidden": "Verborgen"
   },
   "Hide details": {
     "Hide details": "Details verbergen"
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "Verhogen"
   },
+  "Inline": {
+    "Inline": "Inline"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": "Omgekeerd oppervlak"
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": "Laatst gebruikt"
+  },
+  "Layout": {
+    "Layout": "Indeling"
   },
   "List view": {
     "List view": "Lijstweergave"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "Geneste chip"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "Nieuwe map"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "Geen overeenkomsten"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": "Er is niets op deze locatie"
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": "Openen in grote weergave"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": "Oorspronkelijke locatie"
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "Zoek een locatie..."
   },
+  "Search settings": {
+    "Search settings": "Instellingen doorzoeken"
+  },
   "Search...": {
     "Search...": "Zoeken..."
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "Tijd selecteren"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Shift"
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "Tertiaire container"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": "Deze map kon niet worden geopend"
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": "Gebruik ~ voor je eigen persoonlijke map of typ het volledige pad"
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "Werkblad"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "Je hebt geen toestemming om deze map te bekijken"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "kB"

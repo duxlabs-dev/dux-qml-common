@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "リンク切れ"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "キャンセル"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "閉じる"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "色"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "グリッド表示"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "休止状態"
+  },
+  "Hidden": {
+    "Hidden": "非表示"
   },
   "Hide details": {
     "Hide details": "詳細を非表示"
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "増やす"
   },
+  "Inline": {
+    "Inline": "インライン"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": "反転サーフェス"
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": "最終使用日時"
+  },
+  "Layout": {
+    "Layout": "レイアウト"
   },
   "List view": {
     "List view": "リスト表示"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "入れ子のチップ"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "新しいフォルダー"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "一致する項目がありません"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": "この場所は存在しません"
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": "拡大表示で開く"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": "元の場所"
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "場所を検索…"
   },
+  "Search settings": {
+    "Search settings": "設定を検索"
+  },
   "Search...": {
     "Search...": "検索…"
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "時刻を選択"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Shift"
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "ターシャリコンテナ"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": "このフォルダーを開けませんでした"
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": "自分のホームフォルダーは ~ で指定するか、完全なパスを入力してください"
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "ワークスペース"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "このフォルダーを表示する権限がありません"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "kB"

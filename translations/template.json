@@ -119,6 +119,13 @@
     "comment": ""
   },
   {
+    "term": "Buttons share the title row",
+    "translation": "",
+    "context": "window layout description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Cancel",
     "translation": "",
     "context": "file browser overwrite dialog cancel button",
@@ -163,7 +170,14 @@
   {
     "term": "Close",
     "translation": "",
-    "context": "",
+    "context": "window handle menu item that closes the window",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Close Tab",
+    "translation": "",
+    "context": "tooltip on the button closing a tab",
     "reference": "",
     "comment": ""
   },
@@ -385,9 +399,23 @@
     "comment": ""
   },
   {
+    "term": "Handle",
+    "translation": "",
+    "context": "window layout: a thin drag handle replaces the title row",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Hibernate",
     "translation": "",
     "context": "",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Hidden",
+    "translation": "",
+    "context": "window layout: no title area at all",
     "reference": "",
     "comment": ""
   },
@@ -469,6 +497,20 @@
     "comment": ""
   },
   {
+    "term": "Inline",
+    "translation": "",
+    "context": "settings location option showing settings inside the app window",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Integrated",
+    "translation": "",
+    "context": "window layout: window buttons sit in the top row",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Inverse Surface",
     "translation": "",
     "context": "surface color option",
@@ -486,6 +528,13 @@
     "term": "Last used",
     "translation": "",
     "context": "recent files list column header, when a file was last opened",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Layout",
+    "translation": "",
+    "context": "noun, settings section title for arrangement options",
     "reference": "",
     "comment": ""
   },
@@ -527,7 +576,7 @@
   {
     "term": "Maximize",
     "translation": "",
-    "context": "",
+    "context": "window handle menu item",
     "reference": "",
     "comment": ""
   },
@@ -588,6 +637,13 @@
     "comment": ""
   },
   {
+    "term": "New Tab",
+    "translation": "",
+    "context": "tooltip on the button opening a new tab",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "New folder",
     "translation": "",
     "context": "file browser toolbar button creating a folder",
@@ -605,6 +661,13 @@
     "term": "No matches",
     "translation": "",
     "context": "",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "No title area, close with Esc",
+    "translation": "",
+    "context": "window layout description",
     "reference": "",
     "comment": ""
   },
@@ -640,6 +703,13 @@
     "term": "Open in large view",
     "translation": "",
     "context": "tooltip on button opening the preview in an expanded overlay",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Open settings in",
+    "translation": "",
+    "context": "setting label choosing whether settings open inside the app window or in their own window",
     "reference": "",
     "comment": ""
   },
@@ -737,7 +807,7 @@
   {
     "term": "Restore",
     "translation": "",
-    "context": "",
+    "context": "window handle menu item",
     "reference": "",
     "comment": ""
   },
@@ -766,6 +836,13 @@
     "term": "Search for a location...",
     "translation": "",
     "context": "",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Search settings",
+    "translation": "",
+    "context": "placeholder in the settings search field",
     "reference": "",
     "comment": ""
   },
@@ -808,6 +885,13 @@
     "term": "Select time",
     "translation": "",
     "context": "",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Separate window",
+    "translation": "",
+    "context": "settings location option opening settings in their own window",
     "reference": "",
     "comment": ""
   },
@@ -945,6 +1029,13 @@
     "comment": ""
   },
   {
+    "term": "Thin drag handle, right-click for actions",
+    "translation": "",
+    "context": "window layout description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "This folder could not be opened",
     "translation": "",
     "context": "directory listing error",
@@ -1057,6 +1148,13 @@
     "comment": ""
   },
   {
+    "term": "Window handle",
+    "translation": "",
+    "context": "accessible name of the bar that moves the window and opens its menu",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Workspace",
     "translation": "",
     "context": "",
@@ -1081,6 +1179,13 @@
     "term": "You do not have permission to view this folder",
     "translation": "",
     "context": "directory listing error",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "inline popout separate window",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
     "reference": "",
     "comment": ""
   },
