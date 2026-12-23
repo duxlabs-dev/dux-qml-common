@@ -72,6 +72,25 @@ function withDateFormats(instances, format, lockScreen) {
     });
 }
 
+// Files from before version 54, and hand-written or nix-generated ones without a version, may set useFahrenheit instead.
+function adoptTemperatureUnit(settings) {
+    if (settings.temperatureUnit !== undefined || settings.configVersion >= 54)
+        return;
+    if (settings.configVersion === undefined && typeof settings.useFahrenheit !== "boolean")
+        return;
+    settings.temperatureUnit = settings.useFahrenheit === true ? "f" : "c";
+    delete settings.useFahrenheit;
+}
+
+// QLocale::ImperialUSSystem; Locale is not reachable from a library script.
+var IMPERIAL_US = 1;
+
+function fahrenheit(unit, measurementSystem) {
+    if (unit === "f" || unit === "c")
+        return unit === "f";
+    return measurementSystem === IMPERIAL_US;
+}
+
 var GREETER_WIDGET_TYPES = ["desktopClock", "lockDate", "lockAuth", "lockStatus", "lockPower", "greeterSession"];
 
 function greeterSessionDefault() {
@@ -152,8 +171,9 @@ var SPEC = {
     showAmPm: {
         def: true
     },
-    useFahrenheit: {
-        def: false
+    temperatureUnit: {
+        def: "auto",
+        coerce: value => ["auto", "c", "f"].includes(value) ? value : undefined
     },
     motionDuration: {
         def: 2

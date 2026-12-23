@@ -16,6 +16,13 @@ function coerceLocation(value) {
     };
 }
 
+var SEEDED_KEYS = ["regionLocation", "regionLocationAuto", "weatherLocationOverride", "nightModeLocationOverride", "themeModeLocationOverride", "themeModeUseIPLocation", "themeModeLocation"];
+
+// A versionless session, like one Home Manager writes, migrates on every load; once it holds the new keys, seeding would overwrite them.
+function keepsSeededLocation(session) {
+    return !!session && !session.configVersion && SEEDED_KEYS.some(key => session[key] !== undefined);
+}
+
 var SPEC = {
     isLightMode: {
         def: false
