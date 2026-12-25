@@ -44,7 +44,7 @@ Item {
         y: background.y
         width: background.width
         height: background.height
-        z: 2
+        z: background.view.renamingPath !== "" ? -1 : 2
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         preventStealing: true
 

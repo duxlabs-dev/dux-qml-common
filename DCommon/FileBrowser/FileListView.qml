@@ -72,6 +72,7 @@ DListView {
     clip: true
     contentWidth: rowWidth
     sidewaysTarget: list
+    interactive: renamingPath === ""
     flickableDirection: rowWidth > width ? Flickable.HorizontalAndVerticalFlick : Flickable.VerticalFlick
     keyNavigationEnabled: false
     activeFocusOnTab: false
