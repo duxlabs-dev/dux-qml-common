@@ -86,6 +86,16 @@ DListView {
         view: list
     }
 
+    WheelHandler {
+        enabled: list.wheelEnabled && !list.interactive && list.sidewaysTarget === list
+        orientation: Qt.Horizontal
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        onWheel: event => {
+            if (event.angleDelta.y === 0 && event.pixelDelta.y === 0)
+                list.scrollSideways(event);
+        }
+    }
+
     ScrollBar.horizontal: DHorizontalScrollbar {
         targetFlickable: list
     }
