@@ -99,10 +99,8 @@ Item {
         parent: root._backingWindow?.contentItem ?? null
         enabled: area.moving && !!root._backingWindow?.contentItem
         onHoveredChanged: {
-            if (!hovered)
-                area.leftSurface = true;
-            else if (area.leftSurface)
-                area.clearMoving();
+            if (hovered)
+                area.moving = false;
         }
     }
 
@@ -110,7 +108,7 @@ Item {
         target: root._backingWindow
         function onActiveChanged() {
             if (!root._backingWindow?.active && area.moving)
-                area.clearMoving();
+                area.moving = false;
         }
     }
 
@@ -120,12 +118,6 @@ Item {
         property point origin
         // A system move takes the pointer, so start it on the first drag, leaving the press free for a hold.
         property bool moving: false
-        property bool leftSurface: false
-
-        function clearMoving() {
-            moving = false;
-            leftSurface = false;
-        }
 
         anchors.fill: parent
         hoverEnabled: true
@@ -134,7 +126,7 @@ Item {
 
         onPressed: mouse => {
             origin = Qt.point(mouse.x, mouse.y);
-            clearMoving();
+            moving = false;
         }
         onPositionChanged: mouse => {
             if (moving || !(pressedButtons & Qt.LeftButton))
@@ -142,13 +134,12 @@ Item {
             if (Math.abs(mouse.x - origin.x) < Qt.styleHints.startDragDistance && Math.abs(mouse.y - origin.y) < Qt.styleHints.startDragDistance)
                 return;
             moving = true;
-            leftSurface = false;
             root.controls.tryStartMove();
         }
-        onReleased: clearMoving()
+        onReleased: moving = false
         onContainsMouseChanged: {
             if (containsMouse && moving)
-                clearMoving();
+                moving = false;
         }
         onPressAndHold: mouse => {
             if (moving || mouse.button !== Qt.LeftButton)
