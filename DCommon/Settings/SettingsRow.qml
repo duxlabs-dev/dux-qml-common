@@ -359,12 +359,13 @@ T.Control {
                     readonly property real chipTrailing: Style.spacingXS + Style.iconSizeSmall + SettingsMetrics.resetChipPaddingH
                     readonly property real firstLineHeight: lineCount > 0 ? contentHeight / lineCount : height
 
+                    anchors.left: parent.left
                     width: parent.width - (resettable ? chipTrailing : 0)
                     text: root.title
                     font.pixelSize: Style.fontSizeMedium
                     font.weight: Style.fontWeightMedium
                     color: root.titleColor
-                    wrapMode: root.singleLineTitle ? Text.NoWrap : Text.WordWrap
+                    wrapMode: root.singleLineTitle ? Text.NoWrap : Text.Wrap
                     elide: root.singleLineTitle ? Text.ElideRight : Text.ElideNone
                     visible: root.title !== ""
                     horizontalAlignment: Text.AlignLeft
