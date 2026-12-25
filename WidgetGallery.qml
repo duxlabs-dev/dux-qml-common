@@ -10,6 +10,16 @@ Column {
     property var flickable: null
     spacing: Theme.spacingL
 
+    // deterministic 0-6 sample events per day for the month grid demos
+    function sampleEventColors(date) {
+        const palette = [Theme.primary, Theme.secondary, Theme.tertiary, Theme.error];
+        const count = (date.getDate() * 5) % 7;
+        const colors = [];
+        for (let i = 0; i < count; i++)
+            colors.push(palette[(date.getDate() + i) % palette.length]);
+        return colors;
+    }
+
     component Section: StyledText {
         font.pixelSize: Theme.fontSizeLarge
         font.weight: Font.Medium
@@ -303,6 +313,17 @@ Column {
         DMonthGrid {
             width: Math.min(Theme.clockFaceSize, root.width)
             height: width
+            dotColorsFor: root.sampleEventColors
+            // forced, since Auto may pick the bar at this size
+            eventIndicator: DMonthGrid.EventIndicator.Dots
+            onDayClicked: date => selectedDate = date
+        }
+
+        // short cells, like the dash overview card; Auto falls back to the bar
+        DMonthGrid {
+            width: Math.min(Theme.clockFaceSize, root.width)
+            height: width * 0.75
+            dotColorsFor: root.sampleEventColors
             onDayClicked: date => selectedDate = date
         }
 

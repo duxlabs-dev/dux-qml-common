@@ -46,7 +46,7 @@ function lockWidgetDefaults() {
 
 var DEFAULT_DATE_FORMAT = "ddd d";
 
-// Before settings version 54 a lock screen took its date format from lockDateFormat and a desktop clock from the bar clock's;
+// Before settings version 55 a lock screen took its date format from lockDateFormat and a desktop clock from the bar clock's;
 // unset, a date widget showed the long format and a clock "ddd, MMM d". Each instance keeps what it showed.
 function withDateFormats(instances, format, lockScreen) {
     if (!Array.isArray(instances))
@@ -72,9 +72,9 @@ function withDateFormats(instances, format, lockScreen) {
     });
 }
 
-// Files from before version 54, and hand-written or nix-generated ones without a version, may set useFahrenheit instead.
+// Files from before version 55, and hand-written or nix-generated ones without a version, may set useFahrenheit instead.
 function adoptTemperatureUnit(settings) {
-    if (settings.temperatureUnit !== undefined || settings.configVersion >= 54)
+    if (settings.temperatureUnit !== undefined || settings.configVersion >= 55)
         return;
     if (settings.configVersion === undefined && typeof settings.useFahrenheit !== "boolean")
         return;

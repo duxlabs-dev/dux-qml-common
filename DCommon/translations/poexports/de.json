@@ -21,7 +21,7 @@
     "1 selected": "1 ausgewählt"
   },
   "A file with this name already exists. Do you want to overwrite it?": {
-    "A file with this name already exists. Do you want to overwrite it?": "Eine Datei mit diesem Name existiert bereits. Möchten Sie sie überschreiben?"
+    "A file with this name already exists. Do you want to overwrite it?": "Eine Datei mit diesem Namen existiert bereits. Möchten Sie sie überschreiben?"
   },
   "A name cannot be empty or contain a slash": {
     "A name cannot be empty or contain a slash": "Ein Name darf nicht leer sein oder einen Schrägstrich enthalten"
@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "Defekter Link"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "Abbrechen"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "Schließen"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "Farbe"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "Rasteransicht"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "Ruhezustand"
+  },
+  "Hidden": {
+    "Hidden": "Ausgeblendet"
   },
   "Hide details": {
     "Hide details": "Details ausblenden"
@@ -200,14 +212,23 @@
   "Increase": {
     "Increase": "Erhöhen"
   },
+  "Inline": {
+    "Inline": "Inline"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
-    "Inverse Surface": "Inverse Oberfläche"
+    "Inverse Surface": "Inverse Fläche"
   },
   "Jump to a folder you visited": {
     "Jump to a folder you visited": "Zu einem von Ihnen besuchten Ordner springen"
   },
   "Last used": {
     "Last used": "Zuletzt verwendet"
+  },
+  "Layout": {
+    "Layout": "Layout"
   },
   "List view": {
     "List view": "Listenansicht"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "Verschachtelter Chip"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "Neuer Ordner"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "Keine Übereinstimmungen"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": "An diesem Ort befindet sich nichts"
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": "In großer Ansicht öffnen"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": "Ursprünglicher Ort"
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "Nach einem Ort suchen ..."
   },
+  "Search settings": {
+    "Search settings": "Einstellungen suchen"
+  },
   "Search...": {
     "Search...": "Suchen ..."
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "Zeit auswählen"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Umschalt"
@@ -372,16 +408,16 @@
     "Status": "Status"
   },
   "Surface": {
-    "Surface": "Oberfläche"
+    "Surface": "Fläche"
   },
   "Surface Container": {
-    "Surface Container": "Oberflächencontainer"
+    "Surface Container": "Flächencontainer"
   },
   "Surface High": {
-    "Surface High": "Oberfläche hoch"
+    "Surface High": "Fläche hoch"
   },
   "Surface Highest": {
-    "Surface Highest": "Oberfläche Am höchsten"
+    "Surface Highest": "Fläche Am höchsten"
   },
   "Suspend": {
     "Suspend": "Bereitschaft"
@@ -403,6 +439,9 @@
   },
   "Tertiary Container": {
     "Tertiary Container": "Tertiärer Container"
+  },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Dieser Ordner konnte nicht geöffnet werden"
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": "Verwenden Sie ~ für Ihren Home-Ordner oder tippen Sie den vollständigen Pfad ein"
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "Arbeitsbereich"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "Sie haben keine Berechtigung, diesen Ordner anzusehen"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "kB"

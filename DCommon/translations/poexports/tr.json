@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "Bozuk bağlantı"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "İptal"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "Kapat"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "Renk"
@@ -126,7 +132,7 @@
     "Enter filename...": "Dosya adı gir..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "Saat girin"
   },
   "File": {
     "File": "Dosya"
@@ -164,11 +170,17 @@
   "Grid view": {
     "Grid view": "Izgara görünümü"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "Hazırda Beklet"
   },
+  "Hidden": {
+    "Hidden": "Gizli"
+  },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "Ayrıntıları gizle"
   },
   "Hide keyboard": {
     "Hide keyboard": "Klavyeyi gizle"
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "Artır"
   },
+  "Inline": {
+    "Inline": "Satır içi"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": "Ters Yüzey"
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": "Son kullanım"
+  },
+  "Layout": {
+    "Layout": "Düzen"
   },
   "List view": {
     "List view": "Liste görünümü"
@@ -222,7 +243,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "Eşleştir"
   },
   "Maximize": {
     "Maximize": "Maksimize et"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "İç içe çip"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "Yeni klasör"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "Eşleşme yok"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": "Bu konumda bir şey yok"
@@ -273,7 +300,10 @@
     "Open": "Aç"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "Büyük görünümde aç"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": "Özgün konum"
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "Konum ara..."
   },
+  "Search settings": {
+    "Search settings": "Ayarlarda ara"
+  },
   "Search...": {
     "Search...": "Ara..."
   },
@@ -342,16 +375,19 @@
     "Select File": "Dosya Seç"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "Tümünü seç"
   },
   "Select time": {
     "Select time": "Saat seç"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "Ayrıntıları göster"
   },
   "Show hidden files": {
     "Show hidden files": "Gizli dosyaları göster"
@@ -390,10 +426,10 @@
     "Switch User": "Kullanıcı Değiştir"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "Saate geç"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "Metin girişine geç"
   },
   "System": {
     "System": "Sistem"
@@ -403,6 +439,9 @@
   },
   "Tertiary Container": {
     "Tertiary Container": "Üçüncül Kapsayıcı"
+  },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Bu klasör açılamadı"
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": "Kendi ev klasörün için ~ kullan veya tam yolu yaz"
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "Çalışma Alanı"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "Bu klasörü görüntüleme iznin yok"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "kB"

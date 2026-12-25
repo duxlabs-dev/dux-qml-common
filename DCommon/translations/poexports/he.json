@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "קישור שבור"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "ביטול"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "סגירה"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "צבע"
@@ -164,8 +170,14 @@
   "Grid view": {
     "Grid view": "תצוגת רשת"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "שינה עמוקה"
+  },
+  "Hidden": {
+    "Hidden": "מוסתר"
   },
   "Hide details": {
     "Hide details": "הסתרת פרטים"
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "הגדל/י"
   },
+  "Inline": {
+    "Inline": "מוטמע"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": "משטח הפוך"
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": "נפתח לאחרונה"
+  },
+  "Layout": {
+    "Layout": "פריסה"
   },
   "List view": {
     "List view": "תצוגת רשימה"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "לחצן מקונן"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "תיקייה חדשה"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "אין התאמות"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": "המיקום המבוקש לא נמצא"
@@ -274,6 +301,9 @@
   },
   "Open in large view": {
     "Open in large view": "פתיחה בתצוגה מוגדלת"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": "המיקום המקורי"
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "חפש/י מיקום..."
   },
+  "Search settings": {
+    "Search settings": "חיפוש בהגדרות"
+  },
   "Search...": {
     "Search...": "חיפוש..."
   },
@@ -346,6 +379,9 @@
   },
   "Select time": {
     "Select time": "בחירת שעה"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Shift"
@@ -404,6 +440,9 @@
   "Tertiary Container": {
     "Tertiary Container": "מיכל בעדיפות שלישית"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
     "This folder could not be opened": "לא ניתן לפתוח את התיקייה הזו"
   },
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": "השתמש/י ב~ עבור תיקיית הבית שלך או הקלד/י את הנתיב המלא"
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "סביבת עבודה"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "אין לך הרשאה לצפות בתיקייה הזו"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "kB"

@@ -17,6 +17,7 @@ Item {
     property real viewMinimum: FileBrowserMetrics.previewViewMinWidth
     property color rowColor: Style.chipSurfaceNested
     property bool closable: true
+    property var mountRoots: []
     property var resolved: []
     property var strip: []
     property string focusPath: ""
@@ -30,7 +31,8 @@ Item {
     readonly property real gap: FileBrowserMetrics.contentSpacing
     readonly property real targetWidth: widthFor(available)
     readonly property bool shown: open && targetWidth > 0
-    readonly property string folderName: FilePaths.baseName(body.directory.path) || body.directory.path
+    readonly property string mountName: (Array.isArray(mountRoots) ? mountRoots : []).find(mount => mount?.path?.replace(/\/+$/, "") === body.directory.path)?.name ?? ""
+    readonly property string folderName: mountName || FilePaths.baseName(body.directory.path) || body.directory.path
     readonly property real devicePixelRatio: Window.window?.devicePixelRatio ?? Screen.devicePixelRatio
     readonly property real stripRaster: FileBrowserMetrics.previewStripHeight * devicePixelRatio
     property real reveal: shown ? 1 : 0
@@ -101,7 +103,12 @@ Item {
 
     function showFocus() {
         focusIndex = strip.findIndex(item => item.path === focusPath);
-        const entry = body.selection.count === 0 ? currentFolder() : body.entryAt(body.directory.indexOfPath(focusPath));
+        let entry = body.selection.count === 0 ? currentFolder() : body.entryAt(body.directory.indexOfPath(focusPath));
+        // A mount root's own entry is named after its mount folder.
+        if (entry && body.selection.count === 0 && mountName !== "")
+            entry = Object.assign({}, entry, {
+                "name": mountName
+            });
         resolved = entry ? [entry] : [];
         if (focusIndex >= 0)
             stripView.positionViewAtIndex(focusIndex, ListView.Contain);
@@ -169,6 +176,10 @@ Item {
     width: shown || reveal > 0 ? Math.round(targetWidth) : 0
     clip: true
     onBodyChanged: resolveLater.restart()
+    onMountNameChanged: {
+        if (currentFolder())
+            showFocus();
+    }
 
     Behavior on reveal {
         enabled: FileBrowserMetrics.animationsEnabled && drawer.visible

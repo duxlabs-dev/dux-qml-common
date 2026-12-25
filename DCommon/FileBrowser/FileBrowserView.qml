@@ -72,6 +72,7 @@ FocusScope {
     readonly property bool renaming: viewBody.renamingPath !== ""
     property int sidebarBreakpoint: FileBrowserMetrics.sidebarBreakpoint
     readonly property bool sidebarShown: showSidebar && width >= sidebarBreakpoint
+    property var mountRoots: []
     readonly property string homePath: backend?.userDirs?.find(dir => dir.key === "home")?.path ?? FilePaths.home
     readonly property alias selection: selectionModel
     readonly property var directory: pool.active ?? pool.empty
@@ -427,6 +428,7 @@ FocusScope {
                 visible: root.showPathBar
                 path: root.path
                 homePath: root.homePath
+                mountRoots: root.mountRoots
                 chipColor: root.pathBarHosted ? root.pathBarColor : root.chipColor
                 pill: root.pathBarHosted
                 folderJump: root.folderJump
@@ -572,6 +574,7 @@ FocusScope {
                 anchors.right: parent.right
                 anchors.rightMargin: root.paneMarginHorizontal
                 body: viewBody
+                mountRoots: root.mountRoots
                 visible: root.previewDrawer
                 open: root.previewDrawer && root.previewOpen && !viewBody.columnsMode
                 available: pane.width - root.paneMarginHorizontal * 2

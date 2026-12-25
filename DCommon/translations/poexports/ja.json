@@ -1,81 +1,87 @@
 {
   "%1 items": {
-    "%1 items": ""
+    "%1 items": "%1 件の項目"
   },
   "%1 of %2": {
-    "%1 of %2": ""
+    "%1 of %2": "%2 件中 %1 件目"
   },
   "%1 selected": {
-    "%1 selected": ""
+    "%1 selected": "%1 件を選択中"
   },
   "%1 × %2": {
-    "%1 × %2": ""
+    "%1 × %2": "%1 × %2"
   },
   "%1, %2": {
-    "%1, %2": ""
+    "%1, %2": "%1、%2"
   },
   "1 item": {
-    "1 item": ""
+    "1 item": "1 件の項目"
   },
   "1 selected": {
-    "1 selected": ""
+    "1 selected": "1 件を選択中"
   },
   "A file with this name already exists. Do you want to overwrite it?": {
-    "A file with this name already exists. Do you want to overwrite it?": ""
+    "A file with this name already exists. Do you want to overwrite it?": "同じ名前のファイルが既に存在します。上書きしますか？"
   },
   "A name cannot be empty or contain a slash": {
-    "A name cannot be empty or contain a slash": ""
+    "A name cannot be empty or contain a slash": "名前を空にしたり、スラッシュを含めたりすることはできません"
   },
   "AM": {
-    "AM": ""
+    "AM": "午前"
   },
   "Actions": {
     "Actions": "アクション"
   },
   "Ascending": {
-    "Ascending": ""
+    "Ascending": "昇順"
   },
   "B": {
-    "B": ""
+    "B": "B"
   },
   "Back": {
     "Back": "戻る"
   },
   "Backspace": {
-    "Backspace": ""
+    "Backspace": "Backspace"
   },
   "Binary file": {
-    "Binary file": ""
+    "Binary file": "バイナリファイル"
   },
   "Broken link": {
-    "Broken link": ""
+    "Broken link": "リンク切れ"
+  },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
   },
   "Cancel": {
     "Cancel": "キャンセル"
   },
   "Cards": {
-    "Cards": ""
+    "Cards": "カード"
   },
   "Chip": {
-    "Chip": ""
+    "Chip": "チップ"
   },
   "Choose icon": {
-    "Choose icon": ""
+    "Choose icon": "アイコンを選択"
   },
   "Clear": {
     "Clear": "クリア"
   },
   "Clear the selection": {
-    "Clear the selection": ""
+    "Clear the selection": "選択を解除"
   },
   "Close": {
     "Close": "閉じる"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "色"
   },
   "Communication": {
-    "Communication": ""
+    "Communication": "コミュニケーション"
   },
   "Confirm": {
     "Confirm": "確認"
@@ -90,94 +96,100 @@
     "Create": "作成"
   },
   "Created": {
-    "Created": ""
+    "Created": "作成日時"
   },
   "Custom": {
     "Custom": "カスタム"
   },
   "Decrease": {
-    "Decrease": ""
+    "Decrease": "減らす"
   },
   "Default": {
-    "Default": "デフォルト"
+    "Default": "既定"
   },
   "Deleted": {
-    "Deleted": ""
+    "Deleted": "削除日時"
   },
   "Descending": {
-    "Descending": ""
+    "Descending": "降順"
   },
   "Development": {
     "Development": "開発"
   },
   "Dimensions": {
-    "Dimensions": ""
+    "Dimensions": "寸法"
   },
   "Drag to reorder": {
-    "Drag to reorder": ""
+    "Drag to reorder": "ドラッグして並べ替え"
   },
   "Edit": {
     "Edit": "編集"
   },
   "Enter": {
-    "Enter": ""
+    "Enter": "Enter"
   },
   "Enter filename...": {
-    "Enter filename...": ""
+    "Enter filename...": "ファイル名を入力…"
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "時刻を入力"
   },
   "File": {
     "File": "ファイル"
   },
   "File Already Exists": {
-    "File Already Exists": ""
+    "File Already Exists": "ファイルが既に存在します"
   },
   "File System": {
-    "File System": ""
+    "File System": "ファイルシステム"
   },
   "Files - %1": {
-    "Files - %1": ""
+    "Files - %1": "ファイル - %1"
   },
   "Files are unavailable because the file service is not running": {
-    "Files are unavailable because the file service is not running": ""
+    "Files are unavailable because the file service is not running": "ファイルサービスが実行されていないため、ファイルを利用できません"
   },
   "First %1 of %2": {
-    "First %1 of %2": ""
+    "First %1 of %2": "全 %2 のうち先頭 %1 を表示"
   },
   "Folder": {
     "Folder": "フォルダー"
   },
   "Folder name": {
-    "Folder name": ""
+    "Folder name": "フォルダー名"
   },
   "Forward": {
-    "Forward": ""
+    "Forward": "進む"
   },
   "Fun": {
-    "Fun": ""
+    "Fun": "娯楽"
   },
   "GB": {
-    "GB": ""
+    "GB": "GB"
   },
   "Grid view": {
-    "Grid view": ""
+    "Grid view": "グリッド表示"
+  },
+  "Handle": {
+    "Handle": ""
   },
   "Hibernate": {
     "Hibernate": "休止状態"
   },
+  "Hidden": {
+    "Hidden": "非表示"
+  },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "詳細を非表示"
   },
   "Hide keyboard": {
-    "Hide keyboard": ""
+    "Hide keyboard": "キーボードを非表示"
   },
   "Hide password": {
-    "Hide password": ""
+    "Hide password": "パスワードを非表示"
   },
   "Hide preview": {
-    "Hide preview": ""
+    "Hide preview": "プレビューを非表示"
   },
   "Hold longer to confirm": {
     "Hold longer to confirm": "確認するにはさらに長く押してください"
@@ -186,43 +198,52 @@
     "Hold to confirm (%1 ms)": "長押しで確認（%1 ms）"
   },
   "Hold to confirm (%1s)": {
-    "Hold to confirm (%1s)": "長押しで確認（%1秒）"
+    "Hold to confirm (%1s)": "長押しで確認（%1 秒）"
   },
   "Home": {
-    "Home": ""
+    "Home": "ホーム"
   },
   "Host": {
     "Host": "ホスト"
   },
   "Hour": {
-    "Hour": ""
+    "Hour": "時"
   },
   "Increase": {
-    "Increase": ""
+    "Increase": "増やす"
+  },
+  "Inline": {
+    "Inline": "インライン"
+  },
+  "Integrated": {
+    "Integrated": ""
   },
   "Inverse Surface": {
-    "Inverse Surface": ""
+    "Inverse Surface": "反転サーフェス"
   },
   "Jump to a folder you visited": {
-    "Jump to a folder you visited": ""
+    "Jump to a folder you visited": "以前開いたフォルダーへ移動"
   },
   "Last used": {
-    "Last used": ""
+    "Last used": "最終使用日時"
+  },
+  "Layout": {
+    "Layout": "レイアウト"
   },
   "List view": {
-    "List view": ""
+    "List view": "リスト表示"
   },
   "Location": {
-    "Location": "位置"
+    "Location": "場所"
   },
   "Log Out": {
     "Log Out": "ログアウト"
   },
   "MB": {
-    "MB": ""
+    "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "一致した内容"
   },
   "Maximize": {
     "Maximize": "最大化"
@@ -231,76 +252,85 @@
     "Media": "メディア"
   },
   "Minimize": {
-    "Minimize": ""
+    "Minimize": "最小化"
   },
   "Minute": {
-    "Minute": ""
+    "Minute": "分"
   },
   "Modified": {
-    "Modified": "変更済み"
+    "Modified": "更新日時"
   },
   "Move to Trash": {
-    "Move to Trash": ""
+    "Move to Trash": "ゴミ箱に移動"
   },
   "Name": {
-    "Name": "名称"
+    "Name": "名前"
   },
   "Navigation": {
-    "Navigation": ""
+    "Navigation": "ナビゲーション"
   },
   "Nested chip": {
-    "Nested chip": ""
+    "Nested chip": "入れ子のチップ"
+  },
+  "New Tab": {
+    "New Tab": ""
   },
   "New folder": {
-    "New folder": ""
+    "New folder": "新しいフォルダー"
   },
   "No locations found": {
-    "No locations found": ""
+    "No locations found": "場所が見つかりません"
   },
   "No matches": {
-    "No matches": "一致するものはありません"
+    "No matches": "一致する項目がありません"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
-    "Nothing is at this location": ""
+    "Nothing is at this location": "この場所は存在しません"
   },
   "Numbers": {
-    "Numbers": ""
+    "Numbers": "数字"
   },
   "OK": {
     "OK": "OK"
   },
   "Open": {
-    "Open": "開ける"
+    "Open": "開く"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "拡大表示で開く"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
-    "Original location": ""
+    "Original location": "元の場所"
   },
   "Overwrite": {
-    "Overwrite": ""
+    "Overwrite": "上書き"
   },
   "Owner": {
-    "Owner": ""
+    "Owner": "所有者"
   },
   "PM": {
-    "PM": ""
+    "PM": "午後"
   },
   "Permissions": {
-    "Permissions": ""
+    "Permissions": "アクセス権限"
   },
   "Power Off": {
-    "Power Off": "電源オフ"
+    "Power Off": "電源を切る"
   },
   "Power Options": {
-    "Power Options": ""
+    "Power Options": "電源オプション"
   },
   "Primary Container": {
-    "Primary Container": "プライマリーコンテナー"
+    "Primary Container": "プライマリコンテナ"
   },
   "Quick Access": {
-    "Quick Access": ""
+    "Quick Access": "クイックアクセス"
   },
   "Reboot": {
     "Reboot": "再起動"
@@ -315,73 +345,79 @@
     "Reset to default": "既定に戻す"
   },
   "Restore": {
-    "Restore": ""
+    "Restore": "元に戻す"
   },
   "Review changes": {
-    "Review changes": ""
+    "Review changes": "変更内容を確認"
   },
   "Saturation %1%, brightness %2%": {
-    "Saturation %1%, brightness %2%": ""
+    "Saturation %1%, brightness %2%": "彩度 %1%、明るさ %2%"
   },
   "Save": {
     "Save": "保存"
   },
   "Search for a location...": {
-    "Search for a location...": ""
+    "Search for a location...": "場所を検索…"
+  },
+  "Search settings": {
+    "Search settings": "設定を検索"
   },
   "Search...": {
-    "Search...": "検索..."
+    "Search...": "検索…"
   },
   "Searching...": {
-    "Searching...": ""
+    "Searching...": "検索中…"
   },
   "Secondary Container": {
     "Secondary Container": "セカンダリコンテナ"
   },
   "Select File": {
-    "Select File": ""
+    "Select File": "ファイルを選択"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "すべて選択"
   },
   "Select time": {
-    "Select time": ""
+    "Select time": "時刻を選択"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
-    "Shift": ""
+    "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "詳細を表示"
   },
   "Show hidden files": {
-    "Show hidden files": ""
+    "Show hidden files": "隠しファイルを表示"
   },
   "Show password": {
-    "Show password": ""
+    "Show password": "パスワードを表示"
   },
   "Size": {
-    "Size": "サイズ"
+    "Size": "大きさ"
   },
   "Sort By": {
-    "Sort By": "並べ替え方法"
+    "Sort By": "並べ替えの基準"
   },
   "Space": {
-    "Space": ""
+    "Space": "Space"
   },
   "Status": {
     "Status": "状態"
   },
   "Surface": {
-    "Surface": "表面"
+    "Surface": "サーフェス"
   },
   "Surface Container": {
-    "Surface Container": "Surface コンテナ"
+    "Surface Container": "サーフェスコンテナ"
   },
   "Surface High": {
-    "Surface High": "Surface High"
+    "Surface High": "サーフェス（高）"
   },
   "Surface Highest": {
-    "Surface Highest": "Surface Highest"
+    "Surface Highest": "サーフェス（最高）"
   },
   "Suspend": {
     "Suspend": "スリープ"
@@ -390,81 +426,90 @@
     "Switch User": "ユーザーを切り替える"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "時計表示に切り替え"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "テキスト入力に切り替え"
   },
   "System": {
     "System": "システム"
   },
   "TB": {
-    "TB": ""
+    "TB": "TB"
   },
   "Tertiary Container": {
     "Tertiary Container": "ターシャリコンテナ"
   },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
+  },
   "This folder could not be opened": {
-    "This folder could not be opened": ""
+    "This folder could not be opened": "このフォルダーを開けませんでした"
   },
   "This folder is empty": {
-    "This folder is empty": ""
+    "This folder is empty": "このフォルダーは空です"
   },
   "This folder no longer exists": {
-    "This folder no longer exists": ""
+    "This folder no longer exists": "このフォルダーは存在しなくなりました"
   },
   "This item already exists": {
-    "This item already exists": ""
+    "This item already exists": "この項目は既に存在します"
   },
   "This item cannot be moved here directly": {
-    "This item cannot be moved here directly": ""
+    "This item cannot be moved here directly": "この項目をここに直接移動できません"
   },
   "This item could not be handled": {
-    "This item could not be handled": ""
+    "This item could not be handled": "この項目を処理できませんでした"
   },
   "This item is in use": {
-    "This item is in use": ""
+    "This item is in use": "この項目は使用中です"
   },
   "This item no longer exists": {
-    "This item no longer exists": ""
+    "This item no longer exists": "この項目は存在しなくなりました"
   },
   "This kind of location is not supported": {
-    "This kind of location is not supported": ""
+    "This kind of location is not supported": "この種類の場所には対応していません"
   },
   "Today, %1": {
-    "Today, %1": ""
+    "Today, %1": "今日、%1"
   },
   "Tooltip": {
-    "Tooltip": ""
+    "Tooltip": "ツールチップ"
   },
   "Type": {
     "Type": "種類"
   },
   "Type a path, ~ or an address such as sftp://host": {
-    "Type a path, ~ or an address such as sftp://host": ""
+    "Type a path, ~ or an address such as sftp://host": "パス、~、または sftp://host などのアドレスを入力してください"
   },
   "Unknown": {
     "Unknown": "不明"
   },
   "Use this folder": {
-    "Use this folder": ""
+    "Use this folder": "このフォルダーを使用"
   },
   "Use ~ for your own home folder or type the full path": {
-    "Use ~ for your own home folder or type the full path": ""
+    "Use ~ for your own home folder or type the full path": "自分のホームフォルダーは ~ で指定するか、完全なパスを入力してください"
+  },
+  "Window handle": {
+    "Window handle": ""
   },
   "Workspace": {
     "Workspace": "ワークスペース"
   },
   "Yesterday, %1": {
-    "Yesterday, %1": ""
+    "Yesterday, %1": "昨日、%1"
   },
   "You do not have permission to do this": {
-    "You do not have permission to do this": ""
+    "You do not have permission to do this": "この操作を実行する権限がありません"
   },
   "You do not have permission to view this folder": {
-    "You do not have permission to view this folder": ""
+    "You do not have permission to view this folder": "このフォルダーを表示する権限がありません"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
-    "kB": ""
+    "kB": "kB"
   }
 }

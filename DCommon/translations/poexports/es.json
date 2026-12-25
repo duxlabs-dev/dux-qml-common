@@ -6,7 +6,7 @@
     "%1 of %2": "%1 de %2"
   },
   "%1 selected": {
-    "%1 selected": "%1 seleccionado(s)"
+    "%1 selected": "%1 seleccionados"
   },
   "%1 × %2": {
     "%1 × %2": "%1 × %2"
@@ -50,6 +50,9 @@
   "Broken link": {
     "Broken link": "Enlace roto"
   },
+  "Buttons share the title row": {
+    "Buttons share the title row": ""
+  },
   "Cancel": {
     "Cancel": "Cancelar"
   },
@@ -70,6 +73,9 @@
   },
   "Close": {
     "Close": "Cerrar"
+  },
+  "Close Tab": {
+    "Close Tab": ""
   },
   "Color": {
     "Color": "Color"
@@ -126,7 +132,7 @@
     "Enter filename...": "Introducir nombre de archivo..."
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "Introducir hora"
   },
   "File": {
     "File": "Archivo"
@@ -164,11 +170,17 @@
   "Grid view": {
     "Grid view": "Vista de cuadrícula"
   },
+  "Handle": {
+    "Handle": ""
+  },
   "Hibernate": {
     "Hibernate": "Hibernar"
   },
+  "Hidden": {
+    "Hidden": "Oculto"
+  },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "Ocultar detalles"
   },
   "Hide keyboard": {
     "Hide keyboard": "Ocultar teclado"
@@ -200,6 +212,12 @@
   "Increase": {
     "Increase": "Incrementar"
   },
+  "Inline": {
+    "Inline": "En línea"
+  },
+  "Integrated": {
+    "Integrated": ""
+  },
   "Inverse Surface": {
     "Inverse Surface": "Superficie inversa"
   },
@@ -208,6 +226,9 @@
   },
   "Last used": {
     "Last used": "Usado por última vez"
+  },
+  "Layout": {
+    "Layout": "Diseño"
   },
   "List view": {
     "List view": "Vista de lista"
@@ -222,7 +243,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "Coincidencia"
   },
   "Maximize": {
     "Maximize": "Maximizar"
@@ -251,6 +272,9 @@
   "Nested chip": {
     "Nested chip": "Chip anidado"
   },
+  "New Tab": {
+    "New Tab": ""
+  },
   "New folder": {
     "New folder": "Nueva carpeta"
   },
@@ -259,6 +283,9 @@
   },
   "No matches": {
     "No matches": "Sin coincidencias"
+  },
+  "No title area, close with Esc": {
+    "No title area, close with Esc": ""
   },
   "Nothing is at this location": {
     "Nothing is at this location": "No hay nada en esta ubicación"
@@ -273,7 +300,10 @@
     "Open": "Abrir"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "Abrir en vista grande"
+  },
+  "Open settings in": {
+    "Open settings in": ""
   },
   "Original location": {
     "Original location": "Ubicación original"
@@ -329,6 +359,9 @@
   "Search for a location...": {
     "Search for a location...": "Buscar una ubicación..."
   },
+  "Search settings": {
+    "Search settings": "Opciones de búsqueda"
+  },
   "Search...": {
     "Search...": "Buscar..."
   },
@@ -342,16 +375,19 @@
     "Select File": "Seleccionar archivo"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "Seleccionar todo"
   },
   "Select time": {
     "Select time": "Seleccionar hora"
+  },
+  "Separate window": {
+    "Separate window": ""
   },
   "Shift": {
     "Shift": "Mayús"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "Mostrar detalles"
   },
   "Show hidden files": {
     "Show hidden files": "Mostrar archivos ocultos"
@@ -390,10 +426,10 @@
     "Switch User": "Cambiar usuario"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "Cambiar a reloj"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "Cambiar a entrada de texto"
   },
   "System": {
     "System": "Sistema"
@@ -403,6 +439,9 @@
   },
   "Tertiary Container": {
     "Tertiary Container": "Contenedor terciario"
+  },
+  "Thin drag handle, right-click for actions": {
+    "Thin drag handle, right-click for actions": ""
   },
   "This folder could not be opened": {
     "This folder could not be opened": "No se pudo abrir esta carpeta"
@@ -452,6 +491,9 @@
   "Use ~ for your own home folder or type the full path": {
     "Use ~ for your own home folder or type the full path": "Use ~ para su propia carpeta personal o escriba la ruta completa"
   },
+  "Window handle": {
+    "Window handle": ""
+  },
   "Workspace": {
     "Workspace": "Espacio de trabajo"
   },
@@ -463,6 +505,9 @@
   },
   "You do not have permission to view this folder": {
     "You do not have permission to view this folder": "No tienes permiso para ver esta carpeta"
+  },
+  "inline popout separate window": {
+    "inline popout separate window": ""
   },
   "kB": {
     "kB": "kB"
