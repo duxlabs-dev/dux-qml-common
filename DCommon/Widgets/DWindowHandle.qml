@@ -11,7 +11,7 @@ Item {
     property bool doubleClickMaximizes: true
     // Off when the app opens its own menu from menuRequested.
     property bool defaultMenu: true
-    readonly property bool hot: area.containsMouse || area.pressed
+    readonly property bool hot: area.containsMouse || area.pressed || area.moving
     readonly property bool motion: !Style.reduceMotion && !Style.motionOff
     readonly property bool maximized: controls?.targetWindow?.maximized ?? false
 
@@ -103,7 +103,7 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton
-        cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+        cursorShape: pressed || moving ? Qt.ClosedHandCursor : Qt.OpenHandCursor
 
         onPressed: mouse => {
             origin = Qt.point(mouse.x, mouse.y);
@@ -116,6 +116,11 @@ Item {
                 return;
             moving = true;
             root.controls.tryStartMove();
+        }
+        onReleased: moving = false
+        onContainsMouseChanged: {
+            if (containsMouse && moving)
+                moving = false;
         }
         onPressAndHold: mouse => {
             if (moving || mouse.button !== Qt.LeftButton)
