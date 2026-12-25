@@ -8,7 +8,7 @@ Item {
     property alias size: icon.font.pixelSize
     property alias color: icon.color
     property bool filled: false
-    property real fill: filled ? 1.0 : 0.0
+    property real fill: filled || name === "battery_charging_full" ? 1.0 : 0.0
     property int grade: Style.isLightMode ? 0 : -25
     property int weight: filled ? 500 : 400
     property bool smoothTransform: false
