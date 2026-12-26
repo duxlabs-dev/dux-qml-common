@@ -233,8 +233,9 @@ Item {
         const item = tabRepeater.itemAt(index);
         if (!item)
             return;
-        const leftEdge = Math.max(0, item.x - filletSize);
-        const rightEdge = Math.min(strapline.width, item.x + item.width + filletSize);
+        const inset = filletSize + strip.fadeInset;
+        const leftEdge = Math.max(0, item.x - inset);
+        const rightEdge = Math.min(strapline.width, item.x + item.width + inset);
         if (leftEdge < strip.contentX) {
             scrollTarget = leftEdge;
             strip.contentX = leftEdge;
@@ -311,11 +312,19 @@ Item {
         flickableDirection: Flickable.HorizontalFlick
         contentWidth: strapline.width
         contentHeight: height
+        // Narrow strips fade less, so the current tab fits between the fades.
+        fadeLength: Math.max(0, Math.min(Style.spacingXL, Math.floor((width - row.tabMinWidth) / 2 - row.filletSize)))
+        layer.enabled: contentWidth > width && fadeInset > 0 && GraphicsInfo.api !== GraphicsInfo.Software
+        layer.effect: DSideFade {
+            view: strip
+            pixelAligned: true
+        }
         onWidthChanged: {
             const max = Math.max(0, contentWidth - width);
             if (max === 0 || contentX > max)
                 row.snapContentX(max);
-            row.revealCurrent();
+            // fadeLength follows the new width only after this handler.
+            Qt.callLater(row.revealCurrent);
         }
 
         Behavior on contentX {
