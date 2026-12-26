@@ -44,6 +44,65 @@ function lockWidgetDefaults() {
         })];
 }
 
+var DEFAULT_DATE_FORMAT = "ddd d";
+
+// Before settings version 55 a lock screen took its date format from lockDateFormat and a desktop clock from the bar clock's;
+// unset, a date widget showed the long format and a clock "ddd, MMM d". Each instance keeps what it showed.
+function withDateFormats(instances, format, lockScreen) {
+    if (!Array.isArray(instances))
+        return instances;
+    return instances.map(inst => {
+        const config = inst?.config && typeof inst.config === "object" ? inst.config : {};
+        if (lockScreen && inst?.widgetType === "lockDate")
+            return Object.assign({}, inst, {
+                config: Object.assign({}, config, format ? {
+                    format: "custom",
+                    customFormat: format
+                } : {
+                    format: config.format ?? "long"
+                })
+            });
+        if (inst?.widgetType === "desktopClock" && (config.showDate ?? !lockScreen) && config.dateFormat === undefined)
+            return Object.assign({}, inst, {
+                config: Object.assign({}, config, {
+                    dateFormat: format || "ddd, MMM d"
+                })
+            });
+        return inst;
+    });
+}
+
+// Files from before version 55, and hand-written or nix-generated ones without a version, may set useFahrenheit instead.
+function adoptTemperatureUnit(settings) {
+    if (settings.temperatureUnit !== undefined || settings.configVersion >= 55)
+        return;
+    if (settings.configVersion === undefined && typeof settings.useFahrenheit !== "boolean")
+        return;
+    settings.temperatureUnit = settings.useFahrenheit === true ? "f" : "c";
+    delete settings.useFahrenheit;
+}
+
+// Versionless files are read as current on every load, so lockDateFormat only counts while it is there, and a custom format wins.
+// Without a stored list the widgets are the defaults, which still need the format.
+function adoptLockDateFormat(settings) {
+    if (settings.configVersion !== undefined || !settings.lockDateFormat)
+        return;
+    const adopt = instances => instances.map(inst => inst?.widgetType === "lockDate" && inst.config?.format === "custom" ? inst : withDateFormats([inst], settings.lockDateFormat, true)[0]);
+    settings.lockScreenWidgetInstances = adopt(Array.isArray(settings.lockScreenWidgetInstances) ? settings.lockScreenWidgetInstances : lockWidgetDefaults());
+    if (Array.isArray(settings.greeterWidgetInstances))
+        settings.greeterWidgetInstances = adopt(settings.greeterWidgetInstances);
+    delete settings.lockDateFormat;
+}
+
+// QLocale::ImperialUSSystem; Locale is not reachable from a library script.
+var IMPERIAL_US = 1;
+
+function fahrenheit(unit, measurementSystem) {
+    if (unit === "f" || unit === "c")
+        return unit === "f";
+    return measurementSystem === IMPERIAL_US;
+}
+
 var GREETER_WIDGET_TYPES = ["desktopClock", "lockDate", "lockAuth", "lockStatus", "lockPower", "greeterSession"];
 
 function greeterSessionDefault() {
@@ -124,8 +183,9 @@ var SPEC = {
     showAmPm: {
         def: true
     },
-    useFahrenheit: {
-        def: false
+    temperatureUnit: {
+        def: "auto",
+        coerce: value => ["auto", "c", "f"].includes(value) ? value : undefined
     },
     motionDuration: {
         def: 2
@@ -173,7 +233,7 @@ var SPEC = {
     wallpaperBackgroundCustomColor: {
         def: "#000000"
     },
-    lockDateFormat: {
+    regionDateFormat: {
         def: ""
     },
     greeterRememberLastSession: {
