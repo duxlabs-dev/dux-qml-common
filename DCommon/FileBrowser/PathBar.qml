@@ -418,7 +418,7 @@ FocusScope {
             flickableDirection: Flickable.HorizontalFlick
             contentWidth: Math.max(width, pills.width + (inset + lead) * 2)
             contentHeight: height
-            layer.enabled: contentWidth > width
+            layer.enabled: contentWidth > width && GraphicsInfo.api !== GraphicsInfo.Software
             layer.effect: DSideFade {
                 view: strip
                 radius: frame.radius
