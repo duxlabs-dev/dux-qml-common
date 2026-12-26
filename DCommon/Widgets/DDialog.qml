@@ -63,6 +63,14 @@ FocusScope {
             root.accepted();
             event.accepted = true;
             return;
+        case Qt.Key_Tab:
+        case Qt.Key_Backtab:
+            // only stops handle Tab themselves; from anywhere else it could start behind the dialog
+            if (!root.overlayOpen || event.modifiers & (Qt.ControlModifier | Qt.AltModifier))
+                return;
+            root.focusEnd(event.key === Qt.Key_Backtab);
+            event.accepted = true;
+            return;
         }
     }
 
@@ -86,31 +94,32 @@ FocusScope {
     readonly property Item windowActiveFocusItem: root.Window.window?.activeFocusItem ?? null
     onWindowActiveFocusItemChanged: {
         revealFocus();
-        if (!overlayOpen)
-            return;
-        if (FocusNavigation.keepsFocus(root, windowActiveFocusItem))
-            lastFocused = windowActiveFocusItem;
-        else
+        if (overlayOpen && !FocusNavigation.keepsFocus(root, windowActiveFocusItem))
             Qt.callLater(reclaimFocus);
     }
 
     // An overlay shares its window with the app and a FocusScope doesn't fence Tab, so focus would walk out behind
-    // the scrim, where Escape no longer reaches the dialog. Past either end it wraps instead.
+    // the scrim, where Escape no longer reaches the dialog. The empty items around surface catch Tab at either end
+    // and wrap it, so focus that still gets out was taken by something else and goes back to where it was.
     readonly property bool overlayOpen: !embedded && opened && visible
     property real overlayOpenedAt: 0
-    property Item lastFocused: null
-    onOverlayOpenChanged: {
-        overlayOpenedAt = overlayOpen ? Date.now() : 0;
-        lastFocused = null;
+    onOverlayOpenChanged: overlayOpenedAt = overlayOpen ? Date.now() : 0
+
+    function focusEnd(last) {
+        const stops = FocusNavigation.tabStops(surface);
+        (stops[last ? stops.length - 1 : 0] ?? root).forceActiveFocus(Qt.TabFocusReason);
     }
 
     function reclaimFocus() {
         const item = windowActiveFocusItem;
         if (!overlayOpen || !item || FocusNavigation.keepsFocus(root, item))
             return;
-        const stops = FocusNavigation.tabStops(surface);
-        const target = lastFocused === stops[0] ? stops[stops.length - 1] : stops[0];
-        (target ?? root).forceActiveFocus(Qt.TabFocusReason);
+        root.forceActiveFocus(Qt.TabFocusReason);
+        // the scope skips a disabled item by itself, but not a hidden one
+        if (!windowActiveFocusItem.visible) {
+            surface.forceActiveFocus();
+            surface.focus = false;
+        }
     }
 
     data: [
@@ -135,6 +144,13 @@ FocusScope {
                     duration: Style.expressiveDurations.expressiveEffects
                     easing.bezierCurve: Style.expressiveCurves.expressiveEffects
                 }
+            }
+        },
+        Item {
+            activeFocusOnTab: root.overlayOpen
+            onActiveFocusChanged: {
+                if (activeFocus)
+                    root.focusEnd(true);
             }
         },
         Item {
@@ -246,6 +262,13 @@ FocusScope {
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: root.padding
                 spacing: Style.spacingS
+            }
+        },
+        Item {
+            activeFocusOnTab: root.overlayOpen
+            onActiveFocusChanged: {
+                if (activeFocus)
+                    root.focusEnd(false);
             }
         }
     ]
