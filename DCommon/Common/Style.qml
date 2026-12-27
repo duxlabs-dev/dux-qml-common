@@ -489,6 +489,9 @@ Singleton {
             "expressiveSlowEffects": [0.34, 0.88, 0.34, 1, 1, 1]
         })
 
+    readonly property var emphasizedDecel: expressiveCurves.emphasizedDecel ?? [0.05, 0.7, 0.1, 1, 1, 1]
+    readonly property var emphasizedAccel: expressiveCurves.emphasizedAccel ?? [0.3, 0, 0.8, 0.15, 1, 1]
+
     readonly property var expressiveDurations: theme?.expressiveDurations ?? ({
             "expressiveFastSpatial": 350,
             "expressiveDefaultSpatial": 500,
