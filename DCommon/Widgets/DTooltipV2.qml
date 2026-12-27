@@ -214,7 +214,7 @@ Item {
             font.pixelSize: Style.fontSizeSmall
             font.family: Style.fontFamily
             color: Style.tooltipText
-            textFormat: root.multiline ? Text.PlainText : Text.AutoText
+            textFormat: Text.PlainText
             wrapMode: root.multiline ? Text.WrapAnywhere : Text.NoWrap
             maximumLineCount: root.multiline ? 2147483647 : 1
             elide: root.multiline ? Text.ElideNone : Text.ElideRight
