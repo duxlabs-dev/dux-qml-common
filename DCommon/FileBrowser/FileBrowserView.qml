@@ -389,6 +389,7 @@ FocusScope {
 
                 TapHandler {
                     acceptedButtons: Qt.RightButton
+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                     onTapped: point => {
                         root.focusRequested();
                         const pos = paneBackground.mapToItem(root, point.position.x, point.position.y);
