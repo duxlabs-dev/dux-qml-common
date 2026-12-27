@@ -87,21 +87,30 @@ function polarPoints(radii, scale) {
     });
 }
 
+var polarBoxes = new Map();
+
+// Every loading indicator asks for the same few outlines, so each one is measured only once.
 function polarBounds(radii) {
+    const known = polarBoxes.get(radii);
+    if (known)
+        return known;
     const points = polarPoints(radii, 1);
     const xs = points.map(point => point[0]);
     const ys = points.map(point => point[1]);
-    return {
+    const box = {
         x: Math.min(...xs),
         y: Math.min(...ys),
         width: Math.max(...xs) - Math.min(...xs),
-        height: Math.max(...ys) - Math.min(...ys)
+        height: Math.max(...ys) - Math.min(...ys),
+        maxRadius: Math.max(...radii)
     };
+    polarBoxes.set(radii, box);
+    return box;
 }
 
 // Compose divides by the control-point box, which is the unit square for these normalized shapes.
 function morphScale(profiles) {
-    return Math.min(1, ...profiles.map(radii => 1 / (2 * Math.max(...radii))));
+    return Math.min(1, ...profiles.map(radii => 1 / (2 * polarBounds(radii).maxRadius)));
 }
 
 function buildPath(kind, width, height, square) {

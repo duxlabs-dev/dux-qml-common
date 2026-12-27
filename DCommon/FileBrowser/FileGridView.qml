@@ -95,6 +95,7 @@ DGridView {
     }
 
     clip: true
+    interactive: renamingPath === ""
     keyNavigationEnabled: false
     activeFocusOnTab: false
     cellWidth: {
