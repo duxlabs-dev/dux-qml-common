@@ -477,8 +477,8 @@ Popup {
             property: "opacity"
             from: 1
             to: 0
-            duration: Style.expressiveDurations.expressiveEffects
-            easing.bezierCurve: Style.emphasizedAccel
+            duration: Style.menuGrow ? Style.expressiveDurations.expressiveEffects : Style.expressiveDurations.expressiveFastEffects
+            easing.bezierCurve: Style.menuGrow ? Style.emphasizedAccel : Style.expressiveCurves.expressiveFastEffects
         }
     }
 }
