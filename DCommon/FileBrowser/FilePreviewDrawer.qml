@@ -291,7 +291,8 @@ Item {
             smallItemWidth: FileBrowserMetrics.previewStripSmallWidth
             itemRadius: Style.cornerRadiusM
             onContentXChanged: stripSettle.restart()
-            onCountChanged: {
+            // During onCountChanged the view is still at the first tile, and scrolling builds every tile in between.
+            onModelChanged: {
                 if (drawer.focusIndex >= 0)
                     positionViewAtIndex(drawer.focusIndex, ListView.Contain);
             }

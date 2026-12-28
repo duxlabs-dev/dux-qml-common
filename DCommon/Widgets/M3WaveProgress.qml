@@ -37,6 +37,11 @@ Item {
     property color stopDotColor: fillColor
     property bool mirrored: false
 
+    // Qt premultiplies `color` uniforms, but the shader expects straight alpha.
+    function straightAlpha(c: color): vector4d {
+        return Qt.vector4d(c.r, c.g, c.b, c.a);
+    }
+
     Behavior on currentAmp {
         enabled: !Style.reduceMotion
         NumberAnimation {
@@ -59,25 +64,25 @@ Item {
         readonly property real wavelengthPx: root.wavelength
         readonly property real lineWidthPx: root.lineWidth
         readonly property real showActual: root.showActualPlaybackState ? 1.0 : 0.0
-        readonly property color fillColor: root.fillColor
-        readonly property color trackColor: root.trackColor
-        readonly property color playheadColor: root.playheadColor
-        readonly property color actualColor: root.actualProgressColor
+        readonly property vector4d fillColor: root.straightAlpha(root.fillColor)
+        readonly property vector4d trackColor: root.straightAlpha(root.trackColor)
+        readonly property vector4d playheadColor: root.straightAlpha(root.playheadColor)
+        readonly property vector4d actualColor: root.straightAlpha(root.actualProgressColor)
         readonly property real showHandle: root.showHandle ? 1.0 : 0.0
         readonly property real handleWidthPx: root.handleWidth
         readonly property real handleHeightPx: root.handleHeight
-        readonly property color handleColor: root.handleColor
+        readonly property vector4d handleColor: root.straightAlpha(root.handleColor)
         readonly property real handleGapPx: root.handleGap
         readonly property real limit: root.value >= root.limit ? 1 : Math.max(0, Math.min(1, root.limit))
         readonly property real pastHatch: root.pastLimit === "hatch" ? 1.0 : 0.0
         readonly property real dimOpacity: 0.5
-        readonly property vector4d hatchColor: Qt.vector4d(root.hatchColor.r, root.hatchColor.g, root.hatchColor.b, root.hatchColor.a)
+        readonly property vector4d hatchColor: root.straightAlpha(root.hatchColor)
         readonly property real hatchPeriodPx: root.hatchPeriod > 0 ? root.hatchPeriod : 2 * root.lineWidth
         readonly property real trackGapPx: root.trackGap
         readonly property real roundEnds: root.roundEnds ? 1.0 : 0.0
         readonly property real showPlayhead: root.showPlayhead ? 1.0 : 0.0
         readonly property real showStopDot: root.showStopDot ? 1.0 : 0.0
-        readonly property vector4d stopDotColor: Qt.vector4d(root.stopDotColor.r, root.stopDotColor.g, root.stopDotColor.b, root.stopDotColor.a)
+        readonly property vector4d stopDotColor: root.straightAlpha(root.stopDotColor)
         readonly property real mirrored: root.mirrored ? 1.0 : 0.0
 
         fragmentShader: Qt.resolvedUrl("../Shaders/qsb/wave_progress.frag.qsb")

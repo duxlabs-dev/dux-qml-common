@@ -35,6 +35,8 @@ QtObject {
     readonly property bool available: backend?.connected === true
     readonly property ListModel entries: ListModel {}
     readonly property int count: entries.count
+    // More than count while a name filter hides some.
+    readonly property int loaded: _all.length
     readonly property bool hasMore: cursor !== ""
 
     property var _all: []
@@ -50,11 +52,16 @@ QtObject {
     property string _matcherQuery: ""
     property var _matcher: null
     property int _resumeAt: 0
+    // Inside an object, so that bindings calling indexOfPath() don't depend on it.
+    readonly property var _lastFound: ({
+            "index": 0
+        })
 
     signal gone
     signal listed
     signal entriesAdded
     signal entriesRemoved
+    signal filesDeleted(var names)
     signal pathReset
 
     readonly property ThumbnailRequests _thumbnails: ThumbnailRequests {
@@ -133,7 +140,7 @@ QtObject {
         });
     }
 
-    function loadMore() {
+    function loadMore(limit) {
         if (cursor === "" || watchId === "" || loading)
             return;
         _requestPage(cursor, result => {
@@ -148,7 +155,7 @@ QtObject {
             _all = _all.concat(more);
             entries.append(more.filter(entry => _passes(entry)));
             listed();
-        });
+        }, limit);
     }
 
     function _passes(entry) {
@@ -169,19 +176,23 @@ QtObject {
         listed();
     }
 
-    function _eachListed(wanted, visit) {
+    function _eachListed(items, visit) {
+        const wanted = ({});
+        for (const item of items)
+            wanted[item.path] = item;
         const filtering = nameFilter !== "";
         const count = _all.length;
         const start = filtering || _resumeAt >= count ? 0 : _resumeAt;
         let shown = 0;
-        let left = wanted.size;
+        let left = Object.keys(wanted).length;
         for (let step = 0; step < count && left > 0; step++) {
             const raw = (start + step) % count;
             const current = _all[raw];
             const visible = !filtering || _passes(current);
-            if (wanted.has(current.path)) {
+            const item = wanted[current.path];
+            if (item !== undefined) {
                 const index = filtering ? shown : raw;
-                visit(raw, visible ? index : -1, wanted.get(current.path));
+                visit(raw, visible ? index : -1, item);
                 left--;
                 _resumeAt = raw + 1;
             }
@@ -230,23 +241,32 @@ QtObject {
                 paths.push(entry.path);
         }
         _thumbnails.request(paths, watchId, items => {
-            _eachListed(new Map(items.map(item => [item.path, item.thumbnail])), (raw, shown, thumbnail) => {
-                _all[raw].thumbnail = thumbnail;
+            _eachListed(items, (raw, shown, item) => {
+                _all[raw].thumbnail = item.thumbnail;
                 if (shown >= 0)
-                    entries.setProperty(shown, "thumbnail", thumbnail);
+                    entries.setProperty(shown, "thumbnail", item.thumbnail);
             });
         });
     }
 
     function indexOfPath(target) {
-        for (let i = 0; i < entries.count; i++) {
+        const last = _lastFound.index;
+        const near = _findBetween(target, Math.max(0, last - 1), Math.min(entries.count, last + 2));
+        const index = near >= 0 ? near : _findBetween(target, 0, entries.count);
+        if (index >= 0)
+            _lastFound.index = index;
+        return index;
+    }
+
+    function _findBetween(target, first, end) {
+        for (let i = first; i < end; i++) {
             if (entries.get(i).path === target)
                 return i;
         }
         return -1;
     }
 
-    function _options(cursorValue) {
+    function _options(cursorValue, limit) {
         return {
             "includeHidden": includeHidden,
             "filters": filters ?? [],
@@ -254,7 +274,7 @@ QtObject {
             "sortDesc": sortDesc,
             "dirsFirst": dirsFirst,
             "hiddenLast": hiddenLast,
-            "limit": pageSize,
+            "limit": Math.max(limit || 0, pageSize),
             "thumbnailSize": thumbnailSize,
             "cursor": cursorValue || ""
         };
@@ -319,13 +339,13 @@ QtObject {
         };
     }
 
-    function _requestPage(cursorValue, apply) {
+    function _requestPage(cursorValue, apply, limit) {
         if (_pageToken)
             _pageToken.stale = true;
         const token = _token();
         _pageToken = token;
         loading = true;
-        backend.page(watchId, _options(cursorValue), result => {
+        backend.page(watchId, _options(cursorValue, limit), result => {
             if (token.stale)
                 return;
             _pageToken = null;
@@ -409,7 +429,15 @@ QtObject {
     function _applyBatch(data) {
         if (data.hidden !== undefined)
             hiddenCount = data.hidden;
-        _removeNamed(data.removed || []);
+        const removed = data.removed || [];
+        _removeNamed(removed);
+        // A file that only moves in the order is removed and added in one batch.
+        const added = Object.create(null);
+        for (const entry of data.added || [])
+            added[entry.name] = true;
+        const deleted = removed.filter(name => !added[name]);
+        if (deleted.length > 0)
+            filesDeleted(deleted);
         _applyChanged(data.changed || []);
         _insertAt(data.added || [], data.addedAt || []);
     }
@@ -419,14 +447,16 @@ QtObject {
             return;
         total = Math.max(0, total - names.length);
 
-        const gone = new Set(names);
+        const gone = Object.create(null);
+        for (const name of names)
+            gone[name] = true;
         const filtering = nameFilter !== "";
         const kept = [];
         const dropped = [];
         let shown = 0;
         for (const entry of _all) {
             const visible = !filtering || _passes(entry);
-            if (!gone.has(entry.name))
+            if (!gone[entry.name])
                 kept.push(entry);
             else if (visible)
                 dropped.push(shown);
@@ -502,7 +532,7 @@ QtObject {
         if (changed.length === 0)
             return;
         let awaitsThumbnail = false;
-        _eachListed(new Map(changed.map(entry => [entry.path, entry])), (raw, shown, entry) => {
+        _eachListed(changed, (raw, shown, entry) => {
             _all[raw] = entry;
             if (shown >= 0)
                 entries.set(shown, entry);
