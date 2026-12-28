@@ -9,6 +9,7 @@ T.Control {
 
     property alias model: tabRepeater.model
     property int currentIndex: 0
+    property color accentColor: Style.primary
     spacing: Style.spacingL
     property int tabHeight: Style.buttonHeightM
     property bool showIcons: true
@@ -95,7 +96,7 @@ T.Control {
                         name: modelData.icon || ""
                         anchors.horizontalCenter: parent.horizontalCenter
                         size: Style.iconSize
-                        color: tabItem.isActive ? Style.primary : Style.onSurfaceVariant
+                        color: tabItem.isActive ? tabBar.accentColor : Style.onSurfaceVariant
                         filled: tabItem.isActive
                         visible: hasIcon
 
@@ -112,7 +113,7 @@ T.Control {
                         text: modelData.text || ""
                         anchors.horizontalCenter: parent.horizontalCenter
                         font.pixelSize: Style.fontSizeMedium
-                        color: tabItem.isActive ? Style.primary : Style.onSurfaceVariant
+                        color: tabItem.isActive ? tabBar.accentColor : Style.onSurfaceVariant
                         font.weight: Style.fontWeightMedium
                         visible: hasText
 
@@ -129,7 +130,7 @@ T.Control {
                 StateLayer {
                     control: tabItem
                     disabled: !tabBar.enabled
-                    stateColor: Style.primary
+                    stateColor: tabBar.accentColor
                     transitionDuration: Style.expressiveDurations.expressiveEffects
                     transitionCurve: Style.expressiveCurves.expressiveEffects
                 }
@@ -169,7 +170,7 @@ T.Control {
 
         ShapePath {
             strokeWidth: 0
-            fillColor: Style.primary
+            fillColor: tabBar.accentColor
             startX: 0
             startY: indicator.height
 
