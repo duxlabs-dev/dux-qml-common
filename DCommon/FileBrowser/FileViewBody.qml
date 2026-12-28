@@ -264,8 +264,11 @@ FocusScope {
         if (_enteringPath === "" || (directory.count === 0 && directory.loading))
             return;
         _enteringPath = "";
-        if (directory.count > 0 && selection.empty)
-            jumpTo(0, Qt.NoModifier);
+        if (directory.count === 0 || !selection.empty)
+            return;
+        view?.revealIndex(0);
+        selection.keyboardCursor = true;
+        selection.show(directory.entries.get(0).path);
     }
 
     function leaveColumn() {
@@ -319,21 +322,31 @@ FocusScope {
         zoomRequested(viewMode, level);
     }
 
-    function reveal(targets, extend) {
-        const present = [].concat(targets).filter(path => directory.indexOfPath(path) >= 0);
-        if (present.length === 0)
-            return [];
+    function listedOf(targets) {
+        const listed = ({});
+        for (const path of targets)
+            listed[path] = false;
+        let left = Object.keys(listed).length;
+        for (let i = 0; i < directory.count && left > 0; i++) {
+            const path = directory.entries.get(i).path;
+            if (listed[path] !== false)
+                continue;
+            listed[path] = true;
+            left--;
+        }
+        return listed;
+    }
+
+    function reveal(present, extend) {
         if (!extend) {
-            selection.select(present[0]);
+            selection.show(present[0]);
             const index = directory.indexOfPath(present[0]);
             if (columnsMode)
                 view?.revealIndex(index);
             else
                 view?.positionViewAtIndex(index, ListView.Center);
         }
-        for (const path of present)
-            selection.add(path);
-        return present;
+        selection.addAll(present);
     }
 
     function activate(index) {
@@ -518,7 +531,7 @@ FocusScope {
     onViewModeChanged: renamingPath = ""
     onThumbnailSizeChanged: settle.restart()
     onDirectoryChanged: {
-        selection.clear();
+        selection.reset();
         renamingPath = "";
         _enteringPath = "";
         typeAheadTimer.prefix = "";
@@ -546,7 +559,7 @@ FocusScope {
         ignoreUnknownSignals: true
 
         function onPathReset() {
-            body.selection.clear();
+            body.selection.reset();
             body.renamingPath = "";
             body._enteringPath = "";
             typeAheadTimer.prefix = "";
@@ -708,8 +721,13 @@ FocusScope {
             toggleAtCursor();
             break;
         case Qt.Key_Escape:
-            if (!escapeClearsSelection || selection.empty)
+            if (!escapeClearsSelection)
                 return;
+            if (selection.empty) {
+                // Also ends the waiting for new files. The key is still free for the app.
+                selection.picked();
+                return;
+            }
             selection.clear();
             break;
         case Qt.Key_Backspace:

@@ -22,6 +22,9 @@ QtObject {
         return set;
     }
 
+    // The user chose. Not for show(), reset() and addAll(), which the app calls by itself.
+    signal picked
+
     function contains(path) {
         return _set[path] === true;
     }
@@ -30,7 +33,7 @@ QtObject {
         return keyboardCursor && cursorPath === path && !(paths.length === 1 && _set[path] === true);
     }
 
-    function clear() {
+    function reset() {
         paths = [];
         anchorPath = "";
         cursorPath = "";
@@ -38,11 +41,21 @@ QtObject {
         _base = [];
     }
 
-    function select(path) {
+    function show(path) {
         paths = [path];
         anchorPath = path;
         cursorPath = path;
         _base = [];
+    }
+
+    function clear() {
+        reset();
+        picked();
+    }
+
+    function select(path) {
+        show(path);
+        picked();
     }
 
     function replace(next, cursor) {
@@ -50,6 +63,7 @@ QtObject {
         anchorPath = cursor;
         cursorPath = cursor;
         _base = next.slice();
+        picked();
     }
 
     function toggle(path) {
@@ -57,12 +71,19 @@ QtObject {
         anchorPath = path;
         cursorPath = path;
         _base = paths.slice();
+        picked();
     }
 
-    function add(path) {
-        if (contains(path))
-            return;
-        paths = paths.concat([path]);
+    function addAll(added) {
+        const seen = ({});
+        const fresh = added.filter(path => {
+            if (contains(path) || seen[path] === true)
+                return false;
+            seen[path] = true;
+            return true;
+        });
+        if (fresh.length > 0)
+            paths = paths.concat(fresh);
     }
 
     function selectAll(model) {
@@ -73,6 +94,7 @@ QtObject {
         _base = [];
         if (all.length > 0 && cursorPath === "")
             cursorPath = all[0];
+        picked();
     }
 
     function invert(model) {
@@ -86,6 +108,7 @@ QtObject {
         _base = [];
         anchorPath = "";
         cursorPath = kept.length > 0 ? kept[0] : "";
+        picked();
     }
 
     function extendTo(model, index) {
@@ -110,6 +133,7 @@ QtObject {
         paths = _base.filter(path => inRange[path] !== true).concat(range);
         anchorPath = anchor;
         cursorPath = target;
+        picked();
     }
 
     function indexOf(model, path) {

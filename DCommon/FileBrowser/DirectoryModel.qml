@@ -35,6 +35,8 @@ QtObject {
     readonly property bool available: backend?.connected === true
     readonly property ListModel entries: ListModel {}
     readonly property int count: entries.count
+    // More than count while a name filter hides some.
+    readonly property int loaded: _all.length
     readonly property bool hasMore: cursor !== ""
 
     property var _all: []
@@ -59,6 +61,7 @@ QtObject {
     signal listed
     signal entriesAdded
     signal entriesRemoved
+    signal filesDeleted(var names)
     signal pathReset
 
     readonly property ThumbnailRequests _thumbnails: ThumbnailRequests {
@@ -137,7 +140,7 @@ QtObject {
         });
     }
 
-    function loadMore() {
+    function loadMore(limit) {
         if (cursor === "" || watchId === "" || loading)
             return;
         _requestPage(cursor, result => {
@@ -152,7 +155,7 @@ QtObject {
             _all = _all.concat(more);
             entries.append(more.filter(entry => _passes(entry)));
             listed();
-        });
+        }, limit);
     }
 
     function _passes(entry) {
@@ -263,7 +266,7 @@ QtObject {
         return -1;
     }
 
-    function _options(cursorValue) {
+    function _options(cursorValue, limit) {
         return {
             "includeHidden": includeHidden,
             "filters": filters ?? [],
@@ -271,7 +274,7 @@ QtObject {
             "sortDesc": sortDesc,
             "dirsFirst": dirsFirst,
             "hiddenLast": hiddenLast,
-            "limit": pageSize,
+            "limit": Math.max(limit || 0, pageSize),
             "thumbnailSize": thumbnailSize,
             "cursor": cursorValue || ""
         };
@@ -336,13 +339,13 @@ QtObject {
         };
     }
 
-    function _requestPage(cursorValue, apply) {
+    function _requestPage(cursorValue, apply, limit) {
         if (_pageToken)
             _pageToken.stale = true;
         const token = _token();
         _pageToken = token;
         loading = true;
-        backend.page(watchId, _options(cursorValue), result => {
+        backend.page(watchId, _options(cursorValue, limit), result => {
             if (token.stale)
                 return;
             _pageToken = null;
@@ -426,7 +429,15 @@ QtObject {
     function _applyBatch(data) {
         if (data.hidden !== undefined)
             hiddenCount = data.hidden;
-        _removeNamed(data.removed || []);
+        const removed = data.removed || [];
+        _removeNamed(removed);
+        // A file that only moves in the order is removed and added in one batch.
+        const added = Object.create(null);
+        for (const entry of data.added || [])
+            added[entry.name] = true;
+        const deleted = removed.filter(name => !added[name]);
+        if (deleted.length > 0)
+            filesDeleted(deleted);
         _applyChanged(data.changed || []);
         _insertAt(data.added || [], data.addedAt || []);
     }

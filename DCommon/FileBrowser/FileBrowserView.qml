@@ -81,6 +81,7 @@ FocusScope {
     readonly property var selectedEntries: viewBody.selected
 
     property var _pendingReveal: []
+    property var _revealed: []
     property bool _revealStarted: false
     property string _pendingRename: ""
 
@@ -108,51 +109,62 @@ FocusScope {
     signal navigating(string target)
 
     function navigate(target) {
-        _pendingReveal = [];
-        _pendingRename = "";
+        _stopReveal();
         _stamp();
         history.go(target);
     }
 
     function back() {
-        _pendingReveal = [];
-        _pendingRename = "";
+        _stopReveal();
         _stamp();
         history.back();
     }
 
     function forward() {
-        _pendingReveal = [];
-        _pendingRename = "";
+        _stopReveal();
         _stamp();
         history.forward();
     }
 
     function up() {
-        _pendingReveal = [];
-        _pendingRename = "";
+        _stopReveal();
         _stamp();
         history.up();
     }
 
     function reveal(targets) {
-        _pendingRename = "";
-        _reveal(targets);
+        _reveal(targets, "");
     }
 
     function revealAndRename(target) {
-        _pendingRename = target;
-        _reveal([target]);
+        _reveal([target], target);
     }
 
-    function _reveal(targets) {
+    function _stopReveal() {
+        _pendingReveal = [];
+        _revealed = [];
+        _revealStarted = false;
+        _pendingRename = "";
+    }
+
+    function _forgetDeleted(names) {
+        const gone = Object.create(null);
+        for (const name of names)
+            gone[name] = true;
+        const stays = path => !gone[FilePaths.baseName(path)];
+        _pendingReveal = _pendingReveal.filter(stays);
+        _revealed = _revealed.filter(stays);
+    }
+
+    function _reveal(targets, rename) {
         const paths = [].concat(targets);
         const parent = FilePaths.parentOf(paths[0] ?? "");
         if (parent === "")
             return;
         _stamp();
-        selectionModel.clear();
-        _revealStarted = false;
+        selectionModel.reset();
+        _stopReveal();
+        _pendingRename = rename;
         _pendingReveal = paths.filter(path => FilePaths.parentOf(path) === parent);
         if (parent === history.path) {
             _applyPendingReveal();
@@ -200,8 +212,7 @@ FocusScope {
     }
 
     function restoreState(state) {
-        _pendingReveal = [];
-        _pendingRename = "";
+        _stopReveal();
         history.restore(state);
     }
 
@@ -217,17 +228,29 @@ FocusScope {
     }
 
     function _applyPendingReveal() {
-        if (_pendingReveal.length === 0)
+        if (_pendingReveal.length + _revealed.length === 0)
             return;
-        const found = viewBody.reveal(_pendingReveal, _revealStarted);
-        _revealStarted = _revealStarted || found.length > 0;
-        _pendingReveal = _pendingReveal.filter(path => !found.includes(path));
-        if (found.includes(_pendingRename)) {
+        const listed = viewBody.listedOf(_pendingReveal.concat(_revealed));
+        const found = _pendingReveal.filter(path => listed[path]);
+        // Listing the folder again starts at its first page and deselects what is further down.
+        const back = _revealed.filter(path => listed[path] && !selectionModel.contains(path));
+        if (found.length + back.length > 0) {
+            viewBody.reveal(back.concat(found), _revealStarted && !selectionModel.empty);
+            _revealStarted = true;
+        }
+        if (listed[_pendingRename]) {
             viewBody.beginRename(_pendingRename);
             _pendingRename = "";
         }
-        if (_pendingReveal.length > 0)
-            directory.loadMore();
+        const further = directory.hasMore && nameFilter === "";
+        _pendingReveal = _pendingReveal.filter(path => !listed[path]);
+        _revealed = _revealed.filter(path => listed[path] || further).concat(found);
+        if (_pendingReveal.length === 0 && _revealed.every(path => listed[path])) {
+            _stopReveal();
+            return;
+        }
+        // Page by page, the end of a long folder would take hundreds of steps.
+        directory.loadMore(Math.min(directory.loaded, 10000));
     }
 
     onShowHiddenChanged: optionsSettle.restart()
@@ -266,6 +289,7 @@ FocusScope {
         target: root.directory
 
         function onGone() {
+            root._stopReveal();
             history.up();
         }
 
@@ -276,10 +300,16 @@ FocusScope {
         function onEntriesAdded() {
             root._applyPendingReveal();
         }
+
+        function onFilesDeleted(names) {
+            root._forgetDeleted(names);
+        }
     }
 
     SelectionModel {
         id: selectionModel
+
+        onPicked: root._stopReveal()
     }
 
     NavigationHistory {
@@ -290,7 +320,7 @@ FocusScope {
             if (!saved)
                 return;
             if (saved.cursor)
-                selectionModel.select(saved.cursor);
+                selectionModel.show(saved.cursor);
             viewBody.restoreScroll(saved.contentY ?? 0);
         }
     }
@@ -547,8 +577,7 @@ FocusScope {
                         drawer.handleKey(action, step);
                 }
                 onFocusRequested: {
-                    root._pendingReveal = [];
-                    root._pendingRename = "";
+                    root._stopReveal();
                     root.focusRequested();
                 }
                 onTabRequested: target => root.tabRequested(target)
