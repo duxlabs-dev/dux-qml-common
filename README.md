@@ -56,6 +56,8 @@ A `Paths` backend builds the URL of a theme icon with `DC.Paths.themeIconUrl(nam
 
 The theme's `shapeMorph` and `pillControls` bools are false in the shell's Classic interface style; a theme without them reads as true. `Style.buttonRadius` follows both: no press morph, and one `cornerRadiusL` for every control instead of pills. `DButtonGroup` without pills spaces its segments by `spacingXS` and rounds every corner, so they read as separate buttons. `DButtonGroupSegment` is one of those segments on its own, for connected rows with custom content.
 
+Menus grow out of the edge they open from. An app whose theme sets `menuGrow` to false gets menus that only fade in.
+
 ## Development
 
 The repo root is a runnable quickshell config with the stubs and a widget gallery:

@@ -240,6 +240,7 @@ Singleton {
     readonly property bool shapeMorph: theme?.shapeMorph ?? true
     readonly property bool buttonPressExpand: theme?.buttonPressExpand ?? true
     readonly property bool pillControls: theme?.pillControls ?? true
+    readonly property bool menuGrow: theme?.menuGrow ?? true
     readonly property bool classicStyle: theme?.classicStyle ?? false
 
     function iconRasterSize(size) {

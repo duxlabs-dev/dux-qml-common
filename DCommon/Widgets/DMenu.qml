@@ -463,9 +463,9 @@ Popup {
         DAnim {
             target: root
             property: "reveal"
-            from: 0
+            from: Style.menuGrow ? 0 : 1
             to: 1
-            duration: Style.expressiveDurations.normal ?? Style.expressiveDurations.expressiveDefaultSpatial
+            duration: Style.menuGrow ? Style.expressiveDurations.normal ?? Style.expressiveDurations.expressiveDefaultSpatial : 0
             easing.bezierCurve: Style.emphasizedDecel
         }
     }
