@@ -163,13 +163,13 @@ FocusScope {
             selected = entry ? [entry] : [];
             return;
         }
-        const found = new Map();
+        const found = ({});
         for (let i = 0; i < directory.count; i++) {
             const entry = directory.entries.get(i);
             if (selection.contains(entry.path))
-                found.set(entry.path, entry);
+                found[entry.path] = entry;
         }
-        selected = selection.paths.map(path => found.get(path)).filter(entry => entry !== undefined);
+        selected = selection.paths.map(path => found[path]).filter(entry => entry !== undefined);
     }
 
     function _syncEntries() {
