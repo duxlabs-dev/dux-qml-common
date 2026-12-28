@@ -43,7 +43,7 @@ QtObject {
     property var _token: null
     property var _pending: []
     property var _rows: []
-    property var _byPath: new Map()
+    property var _byPath: ({})
     property int _seq: 0
 
     signal listed
@@ -148,7 +148,7 @@ QtObject {
     }
 
     function indexOfPath(target) {
-        const row = _byPath.get(target);
+        const row = _byPath[target];
         return row ? _position(row) : -1;
     }
 
@@ -193,7 +193,7 @@ QtObject {
         _thumbnails.reset();
         entries.clear();
         _rows = [];
-        _byPath = new Map();
+        _byPath = ({});
         _seq = 0;
         total = 0;
         truncated = false;
@@ -255,7 +255,7 @@ QtObject {
                 high = mid;
         }
         _rows.splice(low, 0, entry);
-        _byPath.set(entry.path, entry);
+        _byPath[entry.path] = entry;
         entries.insert(low, entry);
     }
 
