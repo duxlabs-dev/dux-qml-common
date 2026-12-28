@@ -40,11 +40,13 @@ StyledButton {
 
     TapHandler {
         acceptedButtons: Qt.MiddleButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         onTapped: pill.middleClicked()
     }
 
     TapHandler {
         acceptedButtons: Qt.RightButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         onTapped: point => pill.menuRequested(point.position.x, point.position.y)
     }
 

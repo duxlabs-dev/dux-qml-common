@@ -107,6 +107,7 @@ StyledButton {
 
     TapHandler {
         acceptedButtons: Qt.MiddleButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         onTapped: row.middleClicked()
     }
 

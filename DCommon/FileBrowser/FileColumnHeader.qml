@@ -166,6 +166,7 @@ Item {
 
     TapHandler {
         acceptedButtons: Qt.RightButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         gesturePolicy: TapHandler.ReleaseWithinBounds
         onTapped: point => header.columnsMenuRequested(point.position.x, point.position.y)
     }
