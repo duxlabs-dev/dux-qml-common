@@ -188,8 +188,10 @@ ListView {
         id: orphanSweep
 
         property int frames: 0
+        property bool originUnchecked: false
 
         function arm() {
+            originUnchecked = true;
             frames = 0;
             running = true;
         }
@@ -201,6 +203,16 @@ ListView {
             }
             if (++frames >= 3)
                 running = false;
+        }
+    }
+
+    // Qt can move the origin during layout without emitting originYChanged.
+    // afterAnimating comes after layout and before painting.
+    Connections {
+        target: orphanSweep.originUnchecked ? listView.Window.window : null
+        function onAfterAnimating() {
+            orphanSweep.originUnchecked = false;
+            listView.followOrigin();
         }
     }
 
@@ -224,7 +236,11 @@ ListView {
     property real _lastOriginY: 0
 
     // A header that grows after the first layout extends upward past the viewport; a view resting at the top follows the new origin.
-    onOriginYChanged: {
+    onOriginYChanged: followOrigin()
+
+    function followOrigin() {
+        if (originY === _lastOriginY)
+            return;
         const wasAtTop = contentY <= _lastOriginY + 0.5;
         _lastOriginY = originY;
         if (!wasAtTop || isUserScrolling || isMomentumActive)
