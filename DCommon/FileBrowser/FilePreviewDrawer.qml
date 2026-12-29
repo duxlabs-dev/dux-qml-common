@@ -173,8 +173,7 @@ Item {
         });
     }
 
-    width: shown || reveal > 0 ? Math.round(targetWidth) : 0
-    clip: true
+    width: shown ? Math.round(targetWidth) : 0
     onBodyChanged: resolveLater.restart()
     onMountNameChanged: {
         if (currentFolder())
@@ -196,6 +195,7 @@ Item {
         anchors.bottom: parent.bottom
         anchors.right: parent.right
         width: Math.max(0, drawer.targetWidth - drawer.gap)
+        visible: drawer.shown || drawer.reveal > 0
         transform: Translate {
             x: (1 - drawer.reveal) * (sheet.width + drawer.gap) * (drawer.LayoutMirroring.enabled ? -1 : 1)
         }
