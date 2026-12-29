@@ -31,7 +31,10 @@ Item {
         layoutReady = true;
         layout();
     }
-    Component.onDestruction: layoutReady = false
+    Component.onDestruction: {
+        layoutReady = false;
+        layoutQueued = false;
+    }
 
     function isRowContainer(c) {
         const kids = c.visibleChildren;
