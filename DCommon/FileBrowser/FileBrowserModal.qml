@@ -44,7 +44,7 @@ FloatingWindow {
 
     property bool _settled: false
 
-    signal accepted(var paths)
+    signal accepted(var paths, bool folder)
     signal rejected
     signal fileSelected(string path)
     signal dialogClosed
@@ -124,9 +124,9 @@ FloatingWindow {
                 defaultShowHidden: modal.showHiddenFiles
                 defaultViewMode: modal.defaultViewMode
                 backend: modal.backend
-                onAccepted: paths => {
+                onAccepted: (paths, folder) => {
                     modal._settled = true;
-                    modal.accepted(paths);
+                    modal.accepted(paths, folder);
                     if (paths.length > 0)
                         modal.fileSelected(paths[0]);
                     modal.close();
