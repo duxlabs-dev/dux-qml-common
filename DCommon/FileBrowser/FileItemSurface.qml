@@ -98,6 +98,7 @@ StyledButton {
 
     TapHandler {
         acceptedButtons: Qt.MiddleButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         enabled: !surface.renaming
         onTapped: surface.view.itemMiddleClicked(surface.index)
     }

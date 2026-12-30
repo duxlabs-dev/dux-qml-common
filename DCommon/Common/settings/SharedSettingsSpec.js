@@ -72,9 +72,9 @@ function withDateFormats(instances, format, lockScreen) {
     });
 }
 
-// Files from before version 55, and hand-written or nix-generated ones without a version, may set useFahrenheit instead.
+// Files from before version 56, and hand-written or nix-generated ones without a version, may set useFahrenheit instead.
 function adoptTemperatureUnit(settings) {
-    if (settings.temperatureUnit !== undefined || settings.configVersion >= 55)
+    if (settings.temperatureUnit !== undefined || settings.configVersion >= 56)
         return;
     if (settings.configVersion === undefined && typeof settings.useFahrenheit !== "boolean")
         return;

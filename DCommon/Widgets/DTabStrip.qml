@@ -617,11 +617,13 @@ Item {
 
                     TapHandler {
                         acceptedButtons: Qt.MiddleButton
+                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                         onTapped: row.closeRequested(tab.index)
                     }
 
                     TapHandler {
                         acceptedButtons: Qt.RightButton
+                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                         onTapped: eventPoint => tab.requestMenu(eventPoint.position)
                     }
 
