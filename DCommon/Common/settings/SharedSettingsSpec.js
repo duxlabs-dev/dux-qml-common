@@ -190,6 +190,18 @@ var SPEC = {
         def: false,
         onChange: "markGreeterSyncPending"
     },
+    acMonitorTimeout: {
+        def: 0
+    },
+    acPostLockMonitorTimeout: {
+        def: 0
+    },
+    batteryMonitorTimeout: {
+        def: 0
+    },
+    batteryPostLockMonitorTimeout: {
+        def: 0
+    },
     useAutoLocation: {
         def: false
     },
