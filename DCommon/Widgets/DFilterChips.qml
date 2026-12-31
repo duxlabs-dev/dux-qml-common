@@ -67,10 +67,10 @@ Flow {
             property var value: typeof modelData === "string" ? modelData : (modelData.value !== undefined ? modelData.value : (modelData.label || ""))
             enabled: typeof modelData !== "object" || modelData.enabled !== false
             focusPolicy: activeFocus || root.multiSelect || index === root.focusIndex ? Qt.StrongFocus : Qt.ClickFocus
-            Accessible.role: root.multiSelect ? Accessible.CheckBox : Accessible.RadioButton
-            Accessible.name: label
+            Accessible.role: opensMenu ? Accessible.ButtonMenu : root.multiSelect ? Accessible.CheckBox : Accessible.RadioButton
+            Accessible.name: caption
             Accessible.description: tooltip
-            checkable: true
+            checkable: !opensMenu
             checked: selected
             onClicked: activate()
 
@@ -91,6 +91,8 @@ Flow {
             property string tooltip: typeof modelData === "object" ? (modelData.tooltip || "") : ""
             property string leadingIcon: typeof modelData === "object" ? (modelData.icon || "") : ""
             property bool showCount: root.showCounts && count > 0
+            readonly property bool opensMenu: modelData.opensMenu === true
+            readonly property string caption: showCount ? `${label} (${count})` : label
             readonly property color contentColor: !enabled ? Style.onSurface_38 : selected ? Style.onSecondaryContainer : Style.onSurfaceVariant
 
             readonly property bool hasCheck: root.showCheck && selected
@@ -150,7 +152,7 @@ Flow {
                 }
 
                 StyledText {
-                    text: chip.label + (chip.showCount ? " (" + chip.count + ")" : "")
+                    text: chip.caption
                     font.pixelSize: Style.fontSizeSmall
                     font.weight: Style.fontWeightMedium
                     color: chip.contentColor

@@ -184,23 +184,29 @@ Popup {
             flick.contentY = bottom - flick.height;
     }
 
+    // A clicked row keeps the focus and would take Enter from the highlighted one.
+    function highlightByKey(item) {
+        flick.forceActiveFocus();
+        highlight(item);
+    }
+
     function moveHighlight(step) {
         const items = navigableItems();
         if (items.length === 0)
             return;
         const current = items.indexOf(highlightedItem);
         if (current < 0) {
-            highlight(step > 0 ? items[0] : items[items.length - 1]);
+            highlightByKey(step > 0 ? items[0] : items[items.length - 1]);
             return;
         }
-        highlight(items[(current + step + items.length) % items.length]);
+        highlightByKey(items[(current + step + items.length) % items.length]);
     }
 
     function highlightEdge(last) {
         const items = navigableItems();
         if (items.length === 0)
             return;
-        highlight(last ? items[items.length - 1] : items[0]);
+        highlightByKey(last ? items[items.length - 1] : items[0]);
     }
 
     width: Math.max(Style.menuWidth, Math.min(column.rowsWidth + leftPadding + rightPadding, flick.Window.width - Style.menuScreenMargin * 2))
@@ -300,6 +306,8 @@ Popup {
         focus: true
 
         Keys.onPressed: event => {
+            const forwardKey = I18n.isRtl ? Qt.Key_Left : Qt.Key_Right;
+            const backwardKey = I18n.isRtl ? Qt.Key_Right : Qt.Key_Left;
             switch (event.key) {
             case Qt.Key_Down:
             case Qt.Key_J:
@@ -309,14 +317,14 @@ Popup {
             case Qt.Key_K:
                 root.moveHighlight(-1);
                 break;
-            case Qt.Key_Left:
+            case backwardKey:
             case Qt.Key_Backspace:
             case Qt.Key_Escape:
                 if (!root.parentMenu)
                     return;
                 root.back();
                 break;
-            case Qt.Key_Right:
+            case forwardKey:
                 if (!root.highlightedItem?.submenu)
                     return;
                 root.highlightedItem.click();
@@ -387,7 +395,7 @@ Popup {
 
             DMenuItem {
                 visible: root.coversParent
-                iconName: "arrow_back"
+                iconName: I18n.isRtl ? "arrow_forward" : "arrow_back"
                 text: root.backText
                 onClicked: root.back()
             }

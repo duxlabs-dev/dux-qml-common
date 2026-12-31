@@ -131,7 +131,7 @@ StyledButton {
         anchors.rightMargin: Style.spacingM
         anchors.verticalCenter: parent.verticalCenter
         visible: root.hasTrailingIcon
-        name: root.trailingIconName || (root.submenu ? "chevron_right" : "check")
+        name: root.trailingIconName || (root.submenu ? (I18n.isRtl ? "chevron_left" : "chevron_right") : "check")
         size: Style.menuItemIconSize
         color: root.submenu || root.trailingIconName !== "" ? root.iconColor : Style.primary
     }
