@@ -256,9 +256,20 @@ Popup {
                         anchors.left: parent.left
                         anchors.leftMargin: Style.spacingM
                         anchors.verticalCenter: parent.verticalCenter
-                        name: entry.modelData.kind === "visited" ? "history" : "folder"
+                        visible: !entry.modelData.iconName
+                        name: entry.modelData.icon ?? (entry.modelData.kind === "visited" ? "history" : "folder")
                         size: Style.menuItemIconSize
                         color: Style.surfaceVariantText
+                    }
+
+                    Loader {
+                        anchors.fill: entryIcon
+                        active: !!entry.modelData.iconName
+                        sourceComponent: FileIcon {
+                            size: Style.menuItemIconSize
+                            iconName: entry.modelData.iconName ?? ""
+                            color: entry.modelData.isDir ? Style.primary : Style.surfaceVariantText
+                        }
                     }
 
                     StyledText {
@@ -267,7 +278,7 @@ Popup {
                         anchors.right: parent.right
                         anchors.rightMargin: Style.spacingM
                         anchors.verticalCenter: parent.verticalCenter
-                        width: Math.min(implicitWidth, Math.max(parent.width * FileBrowserMetrics.suggestionHintRatio, parent.width - entryName.x - nameMetrics.advanceWidth - Style.spacingM * 2))
+                        width: Math.min(implicitWidth, Math.max(parent.width * FileBrowserMetrics.suggestionHintRatio, parent.width - entryIcon.width - nameMetrics.advanceWidth - Style.spacingM * 4))
                         visible: entry.modelData.hint !== ""
                         text: FileFormat.markRanges(entry.modelData.hint, entry.modelData.hintMarks, Style.primary)
                         textFormat: Text.StyledText

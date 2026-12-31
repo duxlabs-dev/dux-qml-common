@@ -15,6 +15,7 @@ Singleton {
     readonly property real contentSpacing: Style.spacingM
     readonly property real controlSize: Style.buttonHeightS + densityStepS
     readonly property real controlSpacing: Style.spacingS
+    readonly property real toolbarInset: Style.spacingL
     readonly property real navPairSegmentWidth: controlSize + Style.spacingS
     readonly property real navPairInnerRadius: Style.cornerRadiusS
     readonly property real navPairGap: Style.spacingXXS
@@ -24,7 +25,14 @@ Singleton {
     readonly property real pathPillRadius: Style.cornerRadiusS
     readonly property real pathPillPadding: Style.spacingS
     readonly property real pathPillSpacing: Style.spacingXS
+    readonly property real pathInset: Style.spacingXS
+    readonly property real pathControlSize: controlSize - pathInset * 2
+    readonly property real pathTextInset: Style.spacingL + Style.spacingXXS
     readonly property real pathIconSize: Style.iconSizeSmall
+    readonly property real pathMinWidth: Style.sidebarWidth * 0.3
+    readonly property real pathStatusShare: 0.35
+    readonly property real pathReservedWidth: Style.sidebarWidth * 0.75
+    readonly property real toolbarFoldBelow: Style.sidebarWidth * 1.4
 
     readonly property var gridIconSizes: [Style.iconSizeLarge * 1.5, Style.iconSizeLarge * 2, Style.iconSizeLarge * 3, Style.iconSizeLarge * 4, Style.iconSizeLarge * 5, Style.iconSizeLarge * 6, Style.iconSizeLarge * 8]
     readonly property var listIconSizes: [Style.iconSizeMedium, Style.iconSize, Style.iconSizeLarge, Style.iconSizeLarge * 1.25, Style.iconSizeLarge * 1.5, Style.iconSizeLarge * 2]
@@ -71,7 +79,27 @@ Singleton {
     }
 
     function defaultZoom(viewMode) {
-        return viewMode === "grid" ? defaultGridZoom : defaultListZoom;
+        switch (viewMode) {
+        case "grid":
+            return defaultGridZoom;
+        case "columns":
+            return defaultColumnZoom;
+        default:
+            return defaultListZoom;
+        }
+    }
+
+    function zoomScale(viewMode) {
+        return viewMode === "columns" ? columnZoomFactors : iconSizesFor(viewMode);
+    }
+
+    function zoomLevels(viewMode) {
+        return zoomScale(viewMode).length;
+    }
+
+    function zoomPercent(viewMode, level) {
+        const scale = zoomScale(viewMode);
+        return Math.round(scale[Math.max(0, Math.min(scale.length - 1, level))] / scale[defaultZoom(viewMode)] * 100);
     }
 
     function listRowHeightFor(iconSize, compact) {
@@ -132,10 +160,6 @@ Singleton {
     readonly property real pickerMinHeight: Style.smallBreakpoint
     readonly property real pickerScreenFraction: 0.9
     readonly property real pickerCardPadding: Style.spacingS
-    readonly property real pickerSearchMinWidth: Style.sidebarWidth * 0.75
-    readonly property real pickerSearchMaxWidth: Style.sidebarWidth * 1.6
-    readonly property real pickerSearchShare: 0.36
-    readonly property real pickerSearchCollapseBelow: Style.sidebarWidth * 1.8
     readonly property int settleInterval: 150
     readonly property int countPrefetchScreens: 3
     readonly property int skeletonDelay: 150

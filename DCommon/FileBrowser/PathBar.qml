@@ -16,6 +16,7 @@ FocusScope {
     property bool editable: true
     property bool flat: false
     property bool pill: false
+    property bool framed: true
     signal editRequested
     property bool jumpMode: false
     property bool connecting: false
@@ -392,7 +393,7 @@ FocusScope {
         anchors.fill: parent
         visible: !bar.editing && !bar.connecting
         radius: bar.frameRadius
-        color: Style.foregroundColor(bar.chipColor, Style.isFloatingWindow(bar))
+        color: bar.framed ? Style.foregroundColor(bar.chipColor, Style.isFloatingWindow(bar)) : "transparent"
 
         Rectangle {
             anchors.fill: parent
@@ -405,8 +406,8 @@ FocusScope {
             id: strip
 
             readonly property bool mirrored: LayoutMirroring.enabled
-            readonly property real inset: Style.spacingXXS
-            readonly property real lead: bar.pill ? Style.spacingS : 0
+            readonly property real inset: bar.pill ? FileBrowserMetrics.pathInset : Style.spacingXXS
+            readonly property real lead: bar.pill ? FileBrowserMetrics.pathTextInset - FileBrowserMetrics.pathPillPadding - inset : 0
 
             function scrollToCurrent() {
                 contentX = mirrored ? 0 : Math.max(0, contentWidth - width);
@@ -462,11 +463,11 @@ FocusScope {
                         required property int index
                         required property var modelData
 
-                        anchors.verticalCenter: pills.verticalCenter
+                        anchors.verticalCenter: parent?.verticalCenter
                         spacing: FileBrowserMetrics.pathBarSpacing
 
                         StyledText {
-                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.verticalCenter: parent?.verticalCenter
                             visible: segment.index > 0
                             text: "/"
                             color: Style.outline

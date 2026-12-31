@@ -18,6 +18,7 @@ Item {
     property color rowColor: Style.chipSurfaceNested
     property bool closable: true
     property var mountRoots: []
+    property bool animated: true
     property var resolved: []
     property var strip: []
     property string focusPath: ""
@@ -181,7 +182,7 @@ Item {
     }
 
     Behavior on reveal {
-        enabled: FileBrowserMetrics.animationsEnabled && drawer.visible
+        enabled: FileBrowserMetrics.animationsEnabled && drawer.animated && drawer.visible
         DAnim {
             duration: Style.expressiveDurations.expressiveSlowEffects
             easing.bezierCurve: Style.expressiveCurves.expressiveSlowEffects

@@ -462,6 +462,7 @@ FocusScope {
                 mountRoots: root.mountRoots
                 chipColor: root.pathBarHosted ? root.pathBarColor : root.chipColor
                 pill: root.pathBarHosted
+                framed: !root.pathBarHosted
                 folderJump: root.folderJump
                 backend: root.backend
                 dropEnabled: root.dropEnabled

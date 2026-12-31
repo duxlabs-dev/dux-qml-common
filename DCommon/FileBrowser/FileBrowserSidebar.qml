@@ -8,6 +8,7 @@ DFlickable {
     id: sidebar
 
     property var places: []
+    property real topInset: FileBrowserMetrics.sidebarPadding
     property string currentPath: ""
 
     readonly property var rows: places.concat([
@@ -33,13 +34,13 @@ DFlickable {
     }
 
     clip: true
-    contentHeight: section.implicitHeight + FileBrowserMetrics.sidebarPadding * 2
+    contentHeight: section.implicitHeight + topInset + FileBrowserMetrics.sidebarPadding
 
     FilePlaceSection {
         id: section
 
         x: FileBrowserMetrics.sidebarPadding
-        y: FileBrowserMetrics.sidebarPadding
+        y: sidebar.topInset
         width: sidebar.width - FileBrowserMetrics.sidebarPadding * 2
         title: I18n.tr("Quick Access", "file browser sidebar section header")
 

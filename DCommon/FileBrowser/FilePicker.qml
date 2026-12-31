@@ -41,21 +41,6 @@ FocusScope {
     readonly property var capabilities: backend?.capabilities ?? ({})
     readonly property bool compact: width < FileBrowserMetrics.sidebarBreakpoint
     readonly property bool sidebarDocked: showSidebar && !compact
-    readonly property bool floating: Style.isFloatingWindow(root)
-    readonly property color cardColor: Style.foregroundColor(Style.cardSurface, floating)
-    readonly property color selectedLayer: Style.selectedColor(floating)
-    readonly property var viewModes: [
-        {
-            "value": "grid",
-            "icon": "grid_view",
-            "label": I18n.tr("Grid view", "file browser toolbar button switching to the grid")
-        },
-        {
-            "value": "list",
-            "icon": "view_list",
-            "label": I18n.tr("List view", "file browser toolbar button switching to the list")
-        }
-    ]
     readonly property string typedTarget: {
         const typed = nameField.text.trim();
         if (typed.startsWith("/") || typed.startsWith("~"))
@@ -73,20 +58,11 @@ FocusScope {
             return browser.selectedEntries.length > 0;
         }
     }
-    readonly property string statusText: {
-        const entries = browser.selectedEntries;
-        if (entries.length !== 1)
-            return browser.directory.total > 0 ? FileFormat.count(browser.directory.total) : "";
-        const entry = entries[0];
-        const name = FileFormat.shownName(entry.displayName ?? "", entry.name, entry.isDir ?? false);
-        const detail = FileColumns.value("size", entry, -1);
-        return detail === "" ? name : `${name} · ${detail}`;
-    }
-
     property string _error: ""
     property string _overwriteTarget: ""
     property string _rememberedPath: ""
     property bool _restoring: false
+    property bool _motionReady: false
     property var _replyToken: ({
             "stale": false
         })
@@ -112,7 +88,7 @@ FocusScope {
         _overwriteTarget = "";
         _rememberedPath = "";
         nameField.text = defaultName;
-        searchField.text = "";
+        browser.nameFilter = "";
         browser.restoreState({
             "path": ""
         });
@@ -126,6 +102,15 @@ FocusScope {
         _persist({
             "viewMode": value
         });
+    }
+
+    function openMatch(entry) {
+        browser.focusBody();
+        if (entry.isDir) {
+            browser.navigate(entry.path);
+            return;
+        }
+        browser.reveal([entry.path]);
     }
 
     function setSort(key, descending) {
@@ -250,13 +235,7 @@ FocusScope {
     }
 
     function focusSearch() {
-        searchField.forceActiveFocus();
-        searchField.cursorPosition = searchField.text.length;
-    }
-
-    function _typeIntoSearch(text) {
-        searchField.text += text;
-        focusSearch();
+        topbar.focusSearch();
     }
 
     function _focusFirstMatch() {
@@ -354,8 +333,8 @@ FocusScope {
         const alt = (event.modifiers & Qt.AltModifier) !== 0;
         switch (event.key) {
         case Qt.Key_Escape:
-            if (searchField.text !== "") {
-                searchField.clear();
+            if (browser.nameFilter !== "") {
+                topbar.clearSearch();
                 break;
             }
             root.rejected();
@@ -425,6 +404,7 @@ FocusScope {
     Component.onCompleted: {
         if (autoReset)
             reset();
+        Qt.callLater(() => root._motionReady = true);
     }
     Component.onDestruction: {
         _replyToken.stale = true;
@@ -444,30 +424,6 @@ FocusScope {
         }
     }
 
-    component CardSegment: Rectangle {
-        property bool first: false
-        property bool last: false
-
-        readonly property real topRadius: first ? FileBrowserMetrics.paneRadius : Style.groupedListInnerRadius
-        readonly property real bottomRadius: last ? FileBrowserMetrics.paneRadius : Style.groupedListInnerRadius
-
-        anchors.left: parent.left
-        anchors.right: parent.right
-        color: root.cardColor
-        topLeftRadius: topRadius
-        topRightRadius: topRadius
-        bottomLeftRadius: bottomRadius
-        bottomRightRadius: bottomRadius
-    }
-
-    component FlatButton: DActionButton {
-        anchors.verticalCenter: parent.verticalCenter
-        focusPolicy: Qt.TabFocus
-        buttonSize: FileBrowserMetrics.controlSize
-        iconSize: Style.iconSizeMedium
-        iconColor: Style.surfaceText
-    }
-
     DWindowHeader {
         id: header
 
@@ -476,15 +432,62 @@ FocusScope {
         anchors.right: parent.right
         visible: root.showHeader
         height: !visible ? 0 : collapsed ? implicitHeight : Math.max(implicitHeight, FileBrowserMetrics.headerHeight)
+        bottomPadding: FileBrowserMetrics.pickerCardPadding
         controls: root.windowControls
         title: root.title
         onCloseRequested: root.rejected()
     }
 
+    FileToolbar {
+        id: topbar
+
+        anchors.top: header.bottom
+        anchors.topMargin: header.height > 0 ? 0 : FileBrowserMetrics.pickerCardPadding
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: FileBrowserMetrics.toolbarInset
+        anchors.rightMargin: FileBrowserMetrics.toolbarInset
+        backend: root.backend
+        showSidebarToggle: !root.compact
+        sidebarShown: root.sidebarDocked
+        showNewFolder: root.capabilities.mkdir === true
+        newFolderEnabled: browser.path !== ""
+        allowColumns: false
+        showsResults: false
+        backEnabled: browser.canGoBack
+        forwardEnabled: browser.canGoForward
+        upEnabled: browser.canGoUp
+        hiddenShown: root.showHidden
+        viewMode: root.viewMode
+        zoomLevel: root.viewMode === "grid" ? root.gridZoom : root.listZoom
+        sortKey: root.sortKey
+        sortDescending: root.sortDescending
+        currentPath: browser.path
+        pathEditing: browser.editingPath
+        filterText: browser.nameFilter
+        status: browser.directory.total > 0 ? FileFormat.count(browser.directory.total) : ""
+        onSidebarToggled: root.setShowSidebar(!root.showSidebar)
+        onBackRequested: browser.back()
+        onForwardRequested: browser.forward()
+        onUpRequested: browser.up()
+        onNewFolderRequested: newFolderDialog.show()
+        onHiddenToggled: root.setShowHidden(!root.showHidden)
+        onViewModeSelected: mode => root.setViewMode(mode)
+        onZoomRequested: level => root.setZoom(root.viewMode, level)
+        onSortKeySelected: key => root.setSort(key, root.sortDescending)
+        onSortDirectionSelected: descending => root.setSort(root.sortKey, descending)
+        onFilterChanged: text => browser.nameFilter = text
+        onSearchRequested: root._focusFirstMatch()
+        onResultsRequested: root._focusFirstMatch()
+        onSearchCleared: browser.focusBody()
+        onMatchRequested: entry => root.openMatch(entry)
+    }
+
     Item {
         id: sidebarSlot
 
-        anchors.top: header.bottom
+        anchors.top: topbar.bottom
+        anchors.topMargin: FileBrowserMetrics.pickerCardPadding
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         property real openness: root.sidebarDocked ? 1 : 0
@@ -493,6 +496,8 @@ FocusScope {
         clip: true
 
         Behavior on openness {
+            enabled: FileBrowserMetrics.animationsEnabled && root._motionReady
+
             DAnim {
                 id: sidebarSlide
 
@@ -506,6 +511,7 @@ FocusScope {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             width: sidebarSplitter.sidebarWidth
+            topInset: 0
             visible: parent.width > 0
             places: root.backend?.userDirs ?? []
             currentPath: browser.path
@@ -519,145 +525,20 @@ FocusScope {
     Item {
         id: content
 
-        anchors.top: header.bottom
+        anchors.top: sidebarSlot.top
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.topMargin: root.showHeader ? 0 : FileBrowserMetrics.contentMargin
         anchors.bottomMargin: FileBrowserMetrics.contentMargin
         anchors.leftMargin: Math.max(FileBrowserMetrics.contentMargin, sidebarSlot.width)
         anchors.rightMargin: FileBrowserMetrics.contentMargin
 
         CardSegment {
-            id: topSegment
+            id: listSegment
 
             first: true
             anchors.top: parent.top
-            height: topbar.height + FileBrowserMetrics.pickerCardPadding * 2
-        }
-
-        Item {
-            id: topbar
-
-            readonly property real centerWidth: width - leftActions.width - rightActions.width - FileBrowserMetrics.controlSpacing * 2
-            readonly property bool searchNarrow: centerWidth < FileBrowserMetrics.pickerSearchCollapseBelow
-            readonly property bool searchTakesAll: searchNarrow && (searchField.activeFocus || searchField.text !== "")
-            readonly property bool searchCollapsed: searchNarrow && !searchTakesAll
-
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.margins: FileBrowserMetrics.pickerCardPadding
-            height: FileBrowserMetrics.controlSize
-
-            Row {
-                id: leftActions
-
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: Style.spacingXS
-
-                FlatButton {
-                    visible: !root.compact
-                    iconName: "menu"
-                    tooltipText: I18n.tr("Quick Access", "file browser sidebar section header")
-                    onClicked: root.setShowSidebar(!root.showSidebar)
-                }
-
-                FlatButton {
-                    enabled: browser.canGoBack
-                    iconName: I18n.isRtl ? "arrow_forward" : "arrow_back"
-                    tooltipText: I18n.tr("Back", "tooltip on the button going to the previous location")
-                    onClicked: browser.back()
-                }
-
-                FlatButton {
-                    enabled: browser.canGoForward
-                    iconName: I18n.isRtl ? "arrow_back" : "arrow_forward"
-                    tooltipText: I18n.tr("Forward", "tooltip on the button going to the next location")
-                    onClicked: browser.forward()
-                }
-
-                FlatButton {
-                    visible: root.capabilities.mkdir === true
-                    enabled: browser.path !== ""
-                    iconName: "create_new_folder"
-                    tooltipText: I18n.tr("New folder", "file browser toolbar button creating a folder")
-                    onClicked: newFolderDialog.show()
-                }
-            }
-
-            Item {
-                id: pathSlot
-
-                anchors.left: leftActions.right
-                anchors.right: searchField.visible ? searchField.left : rightActions.left
-                anchors.leftMargin: FileBrowserMetrics.controlSpacing
-                anchors.rightMargin: FileBrowserMetrics.controlSpacing
-                anchors.top: parent.top
-                anchors.bottom: parent.bottom
-                visible: !topbar.searchTakesAll
-            }
-
-            DSearchField {
-                id: searchField
-
-                anchors.right: rightActions.left
-                anchors.rightMargin: FileBrowserMetrics.controlSpacing
-                anchors.verticalCenter: parent.verticalCenter
-                visible: !topbar.searchCollapsed
-                width: topbar.searchTakesAll ? topbar.centerWidth : Math.max(FileBrowserMetrics.pickerSearchMinWidth, Math.min(FileBrowserMetrics.pickerSearchMaxWidth, topbar.centerWidth * FileBrowserMetrics.pickerSearchShare))
-                fieldHeight: FileBrowserMetrics.controlSize
-                leftIconSize: Style.iconSizeMedium
-                backgroundColor: Style.surfaceContainerLowest
-                borderWidth: 0
-                focusedBorderWidth: Math.max(Style.outlineWidthFocused, Style.focusRingWidth)
-                placeholderText: I18n.tr("Search...")
-                onAccepted: root._focusFirstMatch()
-                Keys.onReturnPressed: event => event.accepted = true
-                Keys.onEnterPressed: event => event.accepted = true
-                Keys.onDownPressed: root._focusFirstMatch()
-                Keys.onEscapePressed: event => {
-                    if (text === "") {
-                        event.accepted = false;
-                        return;
-                    }
-                    clear();
-                    browser.focusBody();
-                }
-            }
-
-            Row {
-                id: rightActions
-
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: FileBrowserMetrics.controlSpacing
-
-                FlatButton {
-                    visible: topbar.searchCollapsed
-                    iconName: "search"
-                    tooltipText: I18n.tr("Search...")
-                    onClicked: root.focusSearch()
-                }
-
-                FlatButton {
-                    iconName: root.showHidden ? "visibility" : "visibility_off"
-                    iconColor: root.showHidden ? Style.onSelectedContainer : Style.surfaceText
-                    backgroundColor: root.showHidden ? root.selectedLayer : "transparent"
-                    tooltipText: I18n.tr("Show hidden files", "file browser toolbar toggle")
-                    Accessible.checked: root.showHidden
-                    onClicked: root.setShowHidden(!root.showHidden)
-                }
-            }
-        }
-
-        CardSegment {
-            id: listSegment
-
-            anchors.top: topSegment.bottom
-            anchors.bottom: statusSegment.top
-            anchors.topMargin: Style.groupedListGap
+            anchors.bottom: actionSegment.top
             anchors.bottomMargin: Style.groupedListGap
 
             FileBrowserView {
@@ -668,8 +549,7 @@ FocusScope {
                 backend: root.backend
                 showSidebar: false
                 showNavigation: false
-                pathBarHost: pathSlot
-                pathBarColor: Style.surfaceContainerLowest
+                pathBarHost: topbar.pathSlot
                 showHidden: root.showHidden
                 filters: root.filters
                 sortKey: root.sortKey
@@ -679,18 +559,17 @@ FocusScope {
                 listZoom: root.listZoom
                 listColumns: ["size", "modified"]
                 multiSelect: root.multiple
-                nameFilter: searchField.text
                 typeAheadMode: "filter"
                 emptyText: nameFilter !== "" ? I18n.tr("No matches") : I18n.tr("This folder is empty", "empty directory placeholder")
                 escapeClearsSelection: false
                 onPathChanged: {
                     root._error = "";
-                    searchField.text = "";
+                    browser.nameFilter = "";
                 }
                 onActivateRequested: entry => root.activate(entry)
                 onFocusRequested: browser.focusBody()
-                onFilterRequested: text => root._typeIntoSearch(text)
-                onFilterFocusRequested: root.focusSearch()
+                onFilterRequested: text => topbar.openFilter(text)
+                onFilterFocusRequested: topbar.focusFilter()
                 onSortRequested: key => root.setSort(key, key === root.sortKey ? !root.sortDescending : false)
                 onZoomRequested: (forMode, level) => root.setZoom(forMode, level)
                 onRenameRequested: (target, name) => root.renameItem(target, name)
@@ -705,78 +584,6 @@ FocusScope {
                 onBackgroundMenuRequested: (pointX, pointY) => {
                     const point = browser.mapToItem(root, pointX, pointY);
                     backgroundMenu.openAt(point.x, point.y);
-                }
-            }
-        }
-
-        CardSegment {
-            id: statusSegment
-
-            anchors.bottom: actionSegment.top
-            anchors.bottomMargin: Style.groupedListGap
-            height: FileBrowserMetrics.controlSize + FileBrowserMetrics.pickerCardPadding * 2
-        }
-
-        Item {
-            id: statusBar
-
-            anchors.fill: statusSegment
-            anchors.margins: FileBrowserMetrics.pickerCardPadding
-
-            StyledText {
-                anchors.left: parent.left
-                anchors.right: statusControls.left
-                anchors.leftMargin: Style.spacingS
-                anchors.rightMargin: Style.spacingS
-                anchors.verticalCenter: parent.verticalCenter
-                text: root.statusText
-                color: Style.surfaceVariantText
-                font.pixelSize: Style.fontSizeSmall
-                wrapMode: Text.NoWrap
-                elide: Text.ElideMiddle
-            }
-
-            Row {
-                id: statusControls
-
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: FileBrowserMetrics.controlSpacing
-
-                FileSortButton {
-                    anchors.verticalCenter: parent.verticalCenter
-                    sortKey: root.sortKey
-                    descending: root.sortDescending
-                    showLabel: statusBar.width >= Style.smallBreakpoint
-                    tooltipSide: "top"
-                    onSortKeySelected: key => root.setSort(key, root.sortDescending)
-                    onDirectionToggled: root.setSort(root.sortKey, !root.sortDescending)
-                }
-
-                Row {
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: FileBrowserMetrics.navPairGap
-
-                    Repeater {
-                        model: root.viewModes
-
-                        ControlSegment {
-                            required property var modelData
-                            required property int index
-
-                            readonly property bool active: root.viewMode === modelData.value
-
-                            joinStart: !active && index > 0
-                            joinEnd: !active && index < root.viewModes.length - 1
-                            color: active ? root.selectedLayer : Style.foregroundColor(Style.chipSurface, root.floating)
-                            iconName: modelData.icon
-                            iconColor: active ? Style.onSelectedContainer : Style.surfaceText
-                            tooltipText: modelData.label
-                            tooltipSide: "top"
-                            Accessible.checked: active
-                            onClicked: root.setViewMode(modelData.value)
-                        }
-                    }
                 }
             }
         }
@@ -821,7 +628,7 @@ FocusScope {
                     visible: root.saving
                     fieldHeight: FileBrowserMetrics.controlSize
                     cornerRadius: Style.fullRadius(width, height)
-                    backgroundColor: Style.surfaceContainerLowest
+                    backgroundColor: Style.chipSurface
                     borderWidth: 0
                     focusedBorderWidth: Math.max(Style.outlineWidthFocused, Style.focusRingWidth)
                     placeholderText: I18n.tr("Enter filename...", "file browser save filename input placeholder")
