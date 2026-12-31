@@ -173,8 +173,7 @@ Item {
         });
     }
 
-    width: shown || reveal > 0 ? Math.round(targetWidth) : 0
-    clip: true
+    width: shown ? Math.round(targetWidth) : 0
     onBodyChanged: resolveLater.restart()
     onMountNameChanged: {
         if (currentFolder())
@@ -190,155 +189,164 @@ Item {
     }
 
     Item {
-        id: sheet
-
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.right: parent.right
-        width: Math.max(0, drawer.targetWidth - drawer.gap)
-        transform: Translate {
-            x: (1 - drawer.reveal) * (sheet.width + drawer.gap) * (drawer.LayoutMirroring.enabled ? -1 : 1)
-        }
+        width: Math.round(drawer.targetWidth)
+        visible: drawer.shown || drawer.reveal > 0
+        clip: true
 
-        Loader {
-            id: content
+        Item {
+            id: sheet
 
             anchors.top: parent.top
-            anchors.bottom: stripView.visible ? stripView.top : parent.bottom
-            anchors.bottomMargin: stripView.visible ? drawer.gap : 0
-            anchors.left: parent.left
-            anchors.right: parent.right
-            active: drawer.visible && (drawer.open || drawer.reveal > 0)
-            onLoaded: drawer.resolve()
-            sourceComponent: FilePreviewPane {
-                visible: drawer.resolved.length > 0
-                entries: drawer.resolved
-                backend: drawer.body.directory.backend ?? null
-                imageSizeLimit: drawer.body.directory.thumbnailSizeLimit ?? -1
-                includeHidden: drawer.body.showHidden
-                readsAllowed: FilePreview.readsAllowed(drawer.body.directory)
-                thumbnailsEnabled: drawer.body.directory.thumbnailsEnabled ?? true
-                chipColor: drawer.chipColor
-                rowColor: drawer.rowColor
-                closable: drawer.closable
-                onCloseRequested: drawer.body.previewKeyRequested("toggle", 0)
-                caption: drawer.strip.length > 1 && drawer.focusIndex >= 0 ? I18n.tr("%1 of %2", "position of the previewed item among the selected items").arg(drawer.focusIndex + 1).arg(drawer.strip.length) : ""
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                visible: content.active && drawer.resolved.length === 0
-                radius: FileBrowserMetrics.previewCardRadius
-                color: Style.foregroundColor(drawer.chipColor, Style.isFloatingWindow(drawer))
-            }
-
-            Column {
-                anchors.centerIn: parent
-                width: parent.width - FileBrowserMetrics.previewCardPadding * 2
-                visible: content.active && drawer.resolved.length === 0
-                spacing: Style.spacingS
-
-                FileIcon {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    size: FileBrowserMetrics.previewIconSize
-                    iconName: "folder"
-                    color: Style.primary
-                }
-
-                StyledText {
-                    width: parent.width
-                    text: drawer.folderName
-                    color: Style.surfaceText
-                    font.pixelSize: Style.fontSizeLarge
-                    font.weight: Style.fontWeightMedium
-                    horizontalAlignment: Text.AlignHCenter
-                    elide: Text.ElideMiddle
-                }
-
-                StyledText {
-                    width: parent.width
-                    opacity: drawer.body.directory.loading ? 0 : 1
-                    text: FileFormat.count(drawer.body.directory.total)
-                    color: Style.surfaceVariantText
-                    font.pixelSize: Style.fontSizeMedium
-                    horizontalAlignment: Text.AlignHCenter
-                }
-            }
-
-            TapHandler {
-                onTapped: {
-                    let focused = Window.activeFocusItem;
-                    const editing = focused instanceof TextInput || focused instanceof TextEdit;
-                    while (editing && focused && focused !== content)
-                        focused = focused.parent;
-                    if (editing && focused === content)
-                        return;
-                    drawer.focusRequested();
-                    drawer.body.focusBody();
-                }
-            }
-        }
-
-        DCarousel {
-            id: stripView
-
             anchors.bottom: parent.bottom
-            anchors.left: parent.left
             anchors.right: parent.right
-            height: FileBrowserMetrics.previewStripHeight
-            visible: content.active && drawer.strip.length > 1
-            model: visible ? drawer.strip.length : 0
-            smallItemWidth: FileBrowserMetrics.previewStripSmallWidth
-            itemRadius: Style.cornerRadiusM
-            onContentXChanged: stripSettle.restart()
-            // During onCountChanged the view is still at the first tile, and scrolling builds every tile in between.
-            onModelChanged: {
-                if (drawer.focusIndex >= 0)
-                    positionViewAtIndex(drawer.focusIndex, ListView.Contain);
+            width: Math.max(0, drawer.targetWidth - drawer.gap)
+            transform: Translate {
+                x: (1 - drawer.reveal) * (sheet.width + drawer.gap) * (drawer.LayoutMirroring.enabled ? -1 : 1)
             }
 
-            delegate: DCarouselItem {
-                id: tile
+            Loader {
+                id: content
 
-                required property int index
-
-                readonly property var item: drawer.strip[index] ?? null
-                readonly property string thumbnail: item ? (item.thumbnail || drawer.stripThumbs[item.path] || "") : ""
-
-                tooltipText: item?.name ?? ""
-                onClicked: {
-                    drawer.preview(item.path);
-                    drawer.focusRequested();
-                    drawer.body.focusBody();
-                }
-
-                Image {
-                    anchors.fill: parent
-                    visible: status === Image.Ready
-                    source: tile.thumbnail === "" ? "" : FilePaths.toFileUrl(tile.thumbnail)
-                    sourceSize.width: drawer.stripRaster
-                    sourceSize.height: drawer.stripRaster
-                    fillMode: Image.PreserveAspectCrop
-                    asynchronous: true
-                }
-
-                FileIcon {
-                    anchors.centerIn: parent
-                    visible: tile.thumbnail === ""
-                    size: Style.iconSizeLarge
-                    iconName: tile.item?.iconName ?? ""
-                    color: tile.item?.isDir ? Style.primary : Style.surfaceText
+                anchors.top: parent.top
+                anchors.bottom: stripView.visible ? stripView.top : parent.bottom
+                anchors.bottomMargin: stripView.visible ? drawer.gap : 0
+                anchors.left: parent.left
+                anchors.right: parent.right
+                active: drawer.visible && (drawer.open || drawer.reveal > 0)
+                onLoaded: drawer.resolve()
+                sourceComponent: FilePreviewPane {
+                    visible: drawer.resolved.length > 0
+                    entries: drawer.resolved
+                    backend: drawer.body.directory.backend ?? null
+                    imageSizeLimit: drawer.body.directory.thumbnailSizeLimit ?? -1
+                    includeHidden: drawer.body.showHidden
+                    readsAllowed: FilePreview.readsAllowed(drawer.body.directory)
+                    thumbnailsEnabled: drawer.body.directory.thumbnailsEnabled ?? true
+                    chipColor: drawer.chipColor
+                    rowColor: drawer.rowColor
+                    closable: drawer.closable
+                    onCloseRequested: drawer.body.previewKeyRequested("toggle", 0)
+                    caption: drawer.strip.length > 1 && drawer.focusIndex >= 0 ? I18n.tr("%1 of %2", "position of the previewed item among the selected items").arg(drawer.focusIndex + 1).arg(drawer.strip.length) : ""
                 }
 
                 Rectangle {
+                    anchors.fill: parent
+                    visible: content.active && drawer.resolved.length === 0
+                    radius: FileBrowserMetrics.previewCardRadius
+                    color: Style.foregroundColor(drawer.chipColor, Style.isFloatingWindow(drawer))
+                }
+
+                Column {
                     anchors.centerIn: parent
-                    width: tile.maskWidth
-                    height: parent.height
-                    radius: Math.min(stripView.itemRadius, width / 2)
-                    visible: tile.item?.path === drawer.focusPath
-                    color: "transparent"
-                    border.width: Style.outlineWidthFocused
-                    border.color: Style.primary
+                    width: parent.width - FileBrowserMetrics.previewCardPadding * 2
+                    visible: content.active && drawer.resolved.length === 0
+                    spacing: Style.spacingS
+
+                    FileIcon {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        size: FileBrowserMetrics.previewIconSize
+                        iconName: "folder"
+                        color: Style.primary
+                    }
+
+                    StyledText {
+                        width: parent.width
+                        text: drawer.folderName
+                        color: Style.surfaceText
+                        font.pixelSize: Style.fontSizeLarge
+                        font.weight: Style.fontWeightMedium
+                        horizontalAlignment: Text.AlignHCenter
+                        elide: Text.ElideMiddle
+                    }
+
+                    StyledText {
+                        width: parent.width
+                        opacity: drawer.body.directory.loading ? 0 : 1
+                        text: FileFormat.count(drawer.body.directory.total)
+                        color: Style.surfaceVariantText
+                        font.pixelSize: Style.fontSizeMedium
+                        horizontalAlignment: Text.AlignHCenter
+                    }
+                }
+
+                TapHandler {
+                    onTapped: {
+                        let focused = Window.activeFocusItem;
+                        const editing = focused instanceof TextInput || focused instanceof TextEdit;
+                        while (editing && focused && focused !== content)
+                            focused = focused.parent;
+                        if (editing && focused === content)
+                            return;
+                        drawer.focusRequested();
+                        drawer.body.focusBody();
+                    }
+                }
+            }
+
+            DCarousel {
+                id: stripView
+
+                anchors.bottom: parent.bottom
+                anchors.left: parent.left
+                anchors.right: parent.right
+                height: FileBrowserMetrics.previewStripHeight
+                visible: content.active && drawer.strip.length > 1
+                model: visible ? drawer.strip.length : 0
+                smallItemWidth: FileBrowserMetrics.previewStripSmallWidth
+                itemRadius: Style.cornerRadiusM
+                onContentXChanged: stripSettle.restart()
+                // During onCountChanged the view is still at the first tile, and scrolling builds every tile in between.
+                onModelChanged: {
+                    if (drawer.focusIndex >= 0)
+                        positionViewAtIndex(drawer.focusIndex, ListView.Contain);
+                }
+
+                delegate: DCarouselItem {
+                    id: tile
+
+                    required property int index
+
+                    readonly property var item: drawer.strip[index] ?? null
+                    readonly property string thumbnail: item ? (item.thumbnail || drawer.stripThumbs[item.path] || "") : ""
+
+                    tooltipText: item?.name ?? ""
+                    onClicked: {
+                        drawer.preview(item.path);
+                        drawer.focusRequested();
+                        drawer.body.focusBody();
+                    }
+
+                    Image {
+                        anchors.fill: parent
+                        visible: status === Image.Ready
+                        source: tile.thumbnail === "" ? "" : FilePaths.toFileUrl(tile.thumbnail)
+                        sourceSize.width: drawer.stripRaster
+                        sourceSize.height: drawer.stripRaster
+                        fillMode: Image.PreserveAspectCrop
+                        asynchronous: true
+                    }
+
+                    FileIcon {
+                        anchors.centerIn: parent
+                        visible: tile.thumbnail === ""
+                        size: Style.iconSizeLarge
+                        iconName: tile.item?.iconName ?? ""
+                        color: tile.item?.isDir ? Style.primary : Style.surfaceText
+                    }
+
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: tile.maskWidth
+                        height: parent.height
+                        radius: Math.min(stripView.itemRadius, width / 2)
+                        visible: tile.item?.path === drawer.focusPath
+                        color: "transparent"
+                        border.width: Style.outlineWidthFocused
+                        border.color: Style.primary
+                    }
                 }
             }
         }
@@ -418,7 +426,8 @@ Item {
     Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        anchors.right: sheet.left
+        anchors.right: parent.right
+        anchors.rightMargin: sheet.width
         width: drawer.gap
         visible: drawer.shown && drawer.reveal === 1
 
