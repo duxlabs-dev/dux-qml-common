@@ -10,6 +10,7 @@ FocusScope {
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
 
+    // "openFileOrFolder" takes the selected file, else the selected or open folder; accepted() says which.
     property string mode: "open"
     property var filters: []
     property bool multiple: false
@@ -33,6 +34,7 @@ FocusScope {
     property bool showHidden: defaultShowHidden
 
     readonly property bool saving: mode === "save"
+    readonly property var selectedFiles: browser.selectedEntries.filter(entry => !entry.isDir)
     readonly property string currentPath: browser.path
     readonly property alias browser: browser
     property alias fileName: nameField.text
@@ -65,6 +67,7 @@ FocusScope {
         case "save":
             return typedTarget !== "" && FileFormat.validName(FilePaths.baseName(typedTarget));
         case "openFolder":
+        case "openFileOrFolder":
             return browser.path !== "";
         default:
             return browser.selectedEntries.length > 0;
@@ -88,7 +91,7 @@ FocusScope {
             "stale": false
         })
 
-    signal accepted(var paths)
+    signal accepted(var paths, bool folder)
     signal rejected
 
     function reset() {
@@ -189,10 +192,15 @@ FocusScope {
         case "save":
             _save(typedTarget);
             return;
+        case "openFileOrFolder":
         case "openFolder":
             {
+                if (mode === "openFileOrFolder" && selectedFiles.length > 0) {
+                    _finishFiles(selectedFiles);
+                    return;
+                }
                 const dirs = selected.filter(entry => entry.isDir);
-                _finish([dirs.length === 1 ? dirs[0].path : browser.path]);
+                _finish([dirs.length === 1 ? dirs[0].path : browser.path], true);
                 return;
             }
         default:
@@ -201,12 +209,15 @@ FocusScope {
                     browser.navigate(selected[0].path);
                     return;
                 }
-                const files = selected.filter(entry => !entry.isDir).map(entry => entry.path);
-                if (files.length === 0)
-                    return;
-                _finish(multiple ? files : [files[0]]);
+                if (selectedFiles.length > 0)
+                    _finishFiles(selectedFiles);
             }
         }
+    }
+
+    function _finishFiles(entries) {
+        const paths = entries.map(entry => entry.path);
+        _finish(multiple ? paths : [paths[0]]);
     }
 
     function createFolder(name) {
@@ -277,9 +288,9 @@ FocusScope {
         }));
     }
 
-    function _finish(paths) {
+    function _finish(paths, folder = false) {
         _rememberPath();
-        accepted(paths);
+        accepted(paths, folder);
     }
 
     function _rememberPath() {
@@ -846,6 +857,8 @@ FocusScope {
                                 return I18n.tr("Save", "file browser save button");
                             case "openFolder":
                                 return I18n.tr("Use this folder", "file browser folder selection confirm button");
+                            case "openFileOrFolder":
+                                return root.selectedFiles.length > 0 ? I18n.tr("Open", "file browser open button") : I18n.tr("Use this folder", "file browser folder selection confirm button");
                             default:
                                 return I18n.tr("Open", "file browser open button");
                             }
