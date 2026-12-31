@@ -18,7 +18,8 @@ Item {
     property real floatingTabHeight: Style.buttonHeightXS
     property bool dropEnabled: false
     property int dropHoverDelay: 700
-    // (index, model roles) => {title, tooltip, icon, marked}; bindings follow whatever it reads.
+    // (index, model roles) => {title, tooltip, icon, marked, closable}; bindings follow whatever it reads.
+    // Without closable, every tab but the only one has a close button.
     property var tabInfo: (index, model) => model
 
     property int draggingIndex: -1
@@ -429,7 +430,7 @@ Item {
                     readonly property bool current: index === row.currentIndex
                     readonly property bool joined: row.connected && current
                     readonly property bool dragging: row.draggingIndex === index
-                    readonly property bool closable: tabRepeater.count > 1
+                    readonly property bool closable: info.closable ?? tabRepeater.count > 1
                     readonly property bool dropTarget: row.dropIndex === index
                     property real entry: 1
                     property bool ready: false
