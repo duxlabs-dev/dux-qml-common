@@ -35,7 +35,7 @@ Item {
     readonly property bool searching: forced || searchFocused || flyout.visible || (filterText !== "" && !resultsActive)
     readonly property bool engaged: searching || pathEditing
     readonly property bool canSearch: searchable && searchRoot !== "" && typeof backend?.search === "function"
-    readonly property string typed: search.text.trim()
+    readonly property string typed: search.displayText.trim()
     readonly property real statusRoom: Math.min(width * FileBrowserMetrics.pathStatusShare, width - FileBrowserMetrics.pathReservedWidth)
     readonly property string shownStatus: {
         if (Math.ceil(statusMetrics.advanceWidth) <= statusRoom)
@@ -76,7 +76,7 @@ Item {
     }
 
     function clearSearch() {
-        search.text = "";
+        search.clear();
         searchCleared();
     }
 
@@ -131,8 +131,11 @@ Item {
     }
 
     onFilterTextChanged: {
-        if (search.text !== filterText)
-            search.text = filterText;
+        if (search.displayText === filterText)
+            return;
+        if (search.composing)
+            Qt.inputMethod.reset();
+        search.text = filterText;
     }
     onRowsChanged: {
         const visited = rows.filter(row => row.kind === "visited").map(row => row.path);
@@ -293,21 +296,23 @@ Item {
             bar.forced = false;
             bar.suggesting = false;
         }
-        onTextChanged: {
+        onDisplayTextChanged: {
             flyout.highlightIndex = -1;
             if (matcher.active)
                 matchSettle.restart();
-            if (text !== bar.filterText)
-                bar.filterChanged(text);
+            if (displayText !== bar.filterText)
+                bar.filterChanged(displayText);
         }
         onAccepted: {
             const picked = flyout.highlightedRow();
+            const query = bar.typed;
+            commitInputMethod();
             if (picked) {
                 bar.choose(picked);
                 return;
             }
-            if (bar.typed !== "")
-                bar.searchRequested(bar.typed);
+            if (query !== "")
+                bar.searchRequested(query);
         }
     }
 
