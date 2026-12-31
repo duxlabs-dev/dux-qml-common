@@ -13,6 +13,7 @@ Flow {
     property real chipRadius: Style.cornerRadiusS
     property bool showCheck: true
     property bool showCounts: true
+    property int chipFocusPolicy: -1
     readonly property int focusIndex: Math.max(0, Math.min(currentIndex, (model?.length ?? 0) - 1))
 
     readonly property real singleRowWidth: {
@@ -66,7 +67,7 @@ Flow {
 
             property var value: typeof modelData === "string" ? modelData : (modelData.value !== undefined ? modelData.value : (modelData.label || ""))
             enabled: typeof modelData !== "object" || modelData.enabled !== false
-            focusPolicy: activeFocus || root.multiSelect || index === root.focusIndex ? Qt.StrongFocus : Qt.ClickFocus
+            focusPolicy: root.chipFocusPolicy >= 0 ? root.chipFocusPolicy : (activeFocus || root.multiSelect || index === root.focusIndex ? Qt.StrongFocus : Qt.ClickFocus)
             Accessible.role: opensMenu ? Accessible.ButtonMenu : root.multiSelect ? Accessible.CheckBox : Accessible.RadioButton
             Accessible.name: caption
             Accessible.description: tooltip
