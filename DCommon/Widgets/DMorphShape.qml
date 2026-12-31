@@ -30,6 +30,11 @@ Item {
     implicitWidth: Style.iconButtonSize
     implicitHeight: Style.iconButtonSize
 
+    // Qt premultiplies `color` uniforms, but the shader expects straight alpha.
+    function straightAlpha(c: color): vector4d {
+        return Qt.vector4d(c.r, c.g, c.b, c.a);
+    }
+
     Canvas {
         id: profileTexture
 
@@ -66,7 +71,7 @@ Item {
         readonly property point toCenter: root.centers[toShape] ?? Qt.point(0, 0)
 
         property var profiles: profileTexture
-        property color color: root.color
+        property vector4d color: root.straightAlpha(root.color)
         property point offset: Qt.point((fromCenter.x + (toCenter.x - fromCenter.x) * progress) * unitPx, (fromCenter.y + (toCenter.y - fromCenter.y) * progress) * unitPx)
         property real sizePx: width
         property real unitPx: width * root.shapeScale
