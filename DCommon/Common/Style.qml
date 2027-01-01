@@ -240,6 +240,7 @@ Singleton {
     readonly property bool shapeMorph: theme?.shapeMorph ?? true
     readonly property bool buttonPressExpand: theme?.buttonPressExpand ?? true
     readonly property bool pillControls: theme?.pillControls ?? true
+    readonly property bool menuGrow: theme?.menuGrow ?? true
     readonly property bool classicStyle: theme?.classicStyle ?? false
 
     function iconRasterSize(size) {
@@ -488,6 +489,9 @@ Singleton {
             "expressiveEffects": [0.34, 0.8, 0.34, 1, 1, 1],
             "expressiveSlowEffects": [0.34, 0.88, 0.34, 1, 1, 1]
         })
+
+    readonly property var emphasizedDecel: expressiveCurves.emphasizedDecel ?? [0.05, 0.7, 0.1, 1, 1, 1]
+    readonly property var emphasizedAccel: expressiveCurves.emphasizedAccel ?? [0.3, 0, 0.8, 0.15, 1, 1]
 
     readonly property var expressiveDurations: theme?.expressiveDurations ?? ({
             "expressiveFastSpatial": 350,
