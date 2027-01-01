@@ -52,6 +52,7 @@ FocusScope {
         }
         savedFocusItem = root.Window.window?.activeFocusItem ?? null;
         dragOffset = 0;
+        revealedItem = null;
         scroll.contentY = 0;
         focusTimer.restart();
     }
@@ -101,11 +102,16 @@ FocusScope {
     }
 
     readonly property Item windowFocusItem: root.Window.window?.activeFocusItem ?? null
+    // A window that loses and regains the focus hands it back to the same item, which is no reason to scroll.
+    property Item revealedItem: null
     onWindowFocusItemChanged: {
         if (!opened || !visible || !enabled || !windowFocusItem)
             return;
+        const moved = windowFocusItem !== revealedItem;
+        revealedItem = windowFocusItem;
         if (containsItem(windowFocusItem)) {
-            revealFocus();
+            if (moved)
+                revealFocus();
             return;
         }
         if (windowFocusItem.focusReason === Qt.MouseFocusReason)
@@ -184,6 +190,9 @@ FocusScope {
                     return;
                 const target = root.focusTarget;
                 (target?.visible && target.enabled ? target : root).forceActiveFocus(Qt.PopupFocusReason);
+                // no change is reported when the item already had the focus
+                root.revealedItem = root.windowFocusItem;
+                root.revealFocus();
             }
         },
         Rectangle {
