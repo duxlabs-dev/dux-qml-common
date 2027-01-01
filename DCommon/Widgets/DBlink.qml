@@ -1,4 +1,5 @@
 import QtQuick
+import qs.DCommon.Common
 
 SequentialAnimation {
     id: root
@@ -6,6 +7,13 @@ SequentialAnimation {
     property Item target
     property real minOpacity: 0.3
     property int pulseDuration: 600
+
+    readonly property NumberAnimation _settle: NumberAnimation {
+        target: root.target
+        property: "opacity"
+        to: 1.0
+        duration: Style.shortDuration
+    }
 
     loops: Animation.Infinite
 
@@ -24,6 +32,7 @@ SequentialAnimation {
         easing.type: Easing.InOutQuad
     }
 
+    onStarted: _settle.stop()
     onStopped: if (root.target)
-        root.target.opacity = 1.0
+        _settle.restart()
 }
