@@ -3,16 +3,16 @@
     "%1 items": "%1 项"
   },
   "%1 of %2": {
-    "%1 of %2": ""
+    "%1 of %2": "%2 中的第 %1 个"
   },
   "%1 selected": {
     "%1 selected": "已选择 %1 项"
   },
   "%1 × %2": {
-    "%1 × %2": ""
+    "%1 × %2": "%1 × %2"
   },
   "%1, %2": {
-    "%1, %2": ""
+    "%1, %2": "%1，%2"
   },
   "1 item": {
     "1 item": "1 项"
@@ -51,7 +51,7 @@
     "Broken link": "失效链接"
   },
   "Buttons share the title row": {
-    "Buttons share the title row": ""
+    "Buttons share the title row": "按钮与标题行同排"
   },
   "Cancel": {
     "Cancel": "取消"
@@ -69,13 +69,13 @@
     "Clear": "清除"
   },
   "Clear the selection": {
-    "Clear the selection": "清除选择"
+    "Clear the selection": "取消选择"
   },
   "Close": {
     "Close": "关闭"
   },
   "Close Tab": {
-    "Close Tab": ""
+    "Close Tab": "关闭标签页"
   },
   "Color": {
     "Color": "颜色"
@@ -108,7 +108,7 @@
     "Default": "默认"
   },
   "Deleted": {
-    "Deleted": ""
+    "Deleted": "删除时间"
   },
   "Descending": {
     "Descending": "降序"
@@ -117,7 +117,7 @@
     "Development": "开发"
   },
   "Dimensions": {
-    "Dimensions": ""
+    "Dimensions": "尺寸"
   },
   "Drag to reorder": {
     "Drag to reorder": "拖动以重新排序"
@@ -132,7 +132,7 @@
     "Enter filename...": "输入文件名…"
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "输入时间"
   },
   "File": {
     "File": "文件"
@@ -171,7 +171,7 @@
     "Grid view": "网格视图"
   },
   "Handle": {
-    "Handle": ""
+    "Handle": "把手"
   },
   "Hibernate": {
     "Hibernate": "休眠"
@@ -180,7 +180,7 @@
     "Hidden": "已隐藏"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "隐藏详情"
   },
   "Hide keyboard": {
     "Hide keyboard": "隐藏键盘"
@@ -189,7 +189,7 @@
     "Hide password": "隐藏密码"
   },
   "Hide preview": {
-    "Hide preview": ""
+    "Hide preview": "隐藏预览"
   },
   "Hold longer to confirm": {
     "Hold longer to confirm": "按住更长时间以确认"
@@ -201,7 +201,7 @@
     "Hold to confirm (%1s)": "按住以确认（%1s）"
   },
   "Home": {
-    "Home": "主目录"
+    "Home": "主文件夹"
   },
   "Host": {
     "Host": "主机"
@@ -216,16 +216,16 @@
     "Inline": "内嵌"
   },
   "Integrated": {
-    "Integrated": ""
+    "Integrated": "集成"
   },
   "Inverse Surface": {
-    "Inverse Surface": ""
+    "Inverse Surface": "反转表面"
   },
   "Jump to a folder you visited": {
-    "Jump to a folder you visited": ""
+    "Jump to a folder you visited": "跳转到访问过的文件夹"
   },
   "Last used": {
-    "Last used": ""
+    "Last used": "上次使用"
   },
   "Layout": {
     "Layout": "布局"
@@ -243,7 +243,7 @@
     "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "匹配"
   },
   "Maximize": {
     "Maximize": "最大化"
@@ -258,7 +258,7 @@
     "Minute": "分钟"
   },
   "Modified": {
-    "Modified": "已修改"
+    "Modified": "修改时间"
   },
   "Move to Trash": {
     "Move to Trash": "移到回收站"
@@ -273,7 +273,7 @@
     "Nested chip": "嵌套标签块"
   },
   "New Tab": {
-    "New Tab": ""
+    "New Tab": "新建标签页"
   },
   "New folder": {
     "New folder": "新建文件夹"
@@ -285,28 +285,28 @@
     "No matches": "未找到匹配项"
   },
   "No title area, close with Esc": {
-    "No title area, close with Esc": ""
+    "No title area, close with Esc": "无标题栏区域，按 Esc 关闭"
   },
   "Nothing is at this location": {
-    "Nothing is at this location": ""
+    "Nothing is at this location": "此位置没有任何内容"
   },
   "Numbers": {
     "Numbers": "数字"
   },
   "OK": {
-    "OK": "OK"
+    "OK": "正常"
   },
   "Open": {
     "Open": "打开"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "在大视图中打开"
   },
   "Open settings in": {
-    "Open settings in": ""
+    "Open settings in": "设置打开位置"
   },
   "Original location": {
-    "Original location": ""
+    "Original location": "原始位置"
   },
   "Overwrite": {
     "Overwrite": "覆盖"
@@ -375,19 +375,19 @@
     "Select File": "选择文件"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "全选"
   },
   "Select time": {
     "Select time": "选择时间"
   },
   "Separate window": {
-    "Separate window": ""
+    "Separate window": "独立窗口"
   },
   "Shift": {
     "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "显示详情"
   },
   "Show hidden files": {
     "Show hidden files": "显示隐藏文件"
@@ -408,16 +408,16 @@
     "Status": "状态"
   },
   "Surface": {
-    "Surface": "平面"
+    "Surface": "表面"
   },
   "Surface Container": {
-    "Surface Container": "平面容器"
+    "Surface Container": "表面容器"
   },
   "Surface High": {
-    "Surface High": "平面增亮"
+    "Surface High": "表面增亮"
   },
   "Surface Highest": {
-    "Surface Highest": "平面极亮"
+    "Surface Highest": "表面极亮"
   },
   "Suspend": {
     "Suspend": "挂起"
@@ -426,10 +426,10 @@
     "Switch User": "切换用户"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "切换到时钟"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "切换到文本输入"
   },
   "System": {
     "System": "系统"
@@ -441,7 +441,7 @@
     "Tertiary Container": "三级容器"
   },
   "Thin drag handle, right-click for actions": {
-    "Thin drag handle, right-click for actions": ""
+    "Thin drag handle, right-click for actions": "细拖动手柄，右键查看操作"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "无法打开此文件夹"
@@ -453,34 +453,34 @@
     "This folder no longer exists": "此文件夹已不存在"
   },
   "This item already exists": {
-    "This item already exists": "此项目已存在"
+    "This item already exists": "此项已存在"
   },
   "This item cannot be moved here directly": {
-    "This item cannot be moved here directly": "无法将此项目直接移动到这里"
+    "This item cannot be moved here directly": "无法将此项直接移动到这里"
   },
   "This item could not be handled": {
-    "This item could not be handled": "无法处理此项目"
+    "This item could not be handled": "无法处理此项"
   },
   "This item is in use": {
-    "This item is in use": "此项目正在使用中"
+    "This item is in use": "此项正在使用中"
   },
   "This item no longer exists": {
-    "This item no longer exists": "此项目已不存在"
+    "This item no longer exists": "此项已不存在"
   },
   "This kind of location is not supported": {
-    "This kind of location is not supported": ""
+    "This kind of location is not supported": "不支持此类位置"
   },
   "Today, %1": {
-    "Today, %1": ""
+    "Today, %1": "今天，%1"
   },
   "Tooltip": {
-    "Tooltip": ""
+    "Tooltip": "工具提示"
   },
   "Type": {
     "Type": "类型"
   },
   "Type a path, ~ or an address such as sftp://host": {
-    "Type a path, ~ or an address such as sftp://host": ""
+    "Type a path, ~ or an address such as sftp://host": "输入路径、~ 或 sftp://host 之类的地址"
   },
   "Unknown": {
     "Unknown": "未知"
@@ -489,16 +489,16 @@
     "Use this folder": "使用此文件夹"
   },
   "Use ~ for your own home folder or type the full path": {
-    "Use ~ for your own home folder or type the full path": ""
+    "Use ~ for your own home folder or type the full path": "使用 ~ 表示你自己的主文件夹，或输入完整路径"
   },
   "Window handle": {
-    "Window handle": ""
+    "Window handle": "窗口把手"
   },
   "Workspace": {
     "Workspace": "工作区"
   },
   "Yesterday, %1": {
-    "Yesterday, %1": ""
+    "Yesterday, %1": "昨天，%1"
   },
   "You do not have permission to do this": {
     "You do not have permission to do this": "你没有执行此操作的权限"
@@ -507,7 +507,7 @@
     "You do not have permission to view this folder": "你没有查看此文件夹的权限"
   },
   "inline popout separate window": {
-    "inline popout separate window": ""
+    "inline popout separate window": "内嵌 弹出面板 独立窗口"
   },
   "kB": {
     "kB": "kB"

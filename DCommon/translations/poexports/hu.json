@@ -51,7 +51,7 @@
     "Broken link": "Törött hivatkozás"
   },
   "Buttons share the title row": {
-    "Buttons share the title row": ""
+    "Buttons share the title row": "A gombok osztoznak a címsoron"
   },
   "Cancel": {
     "Cancel": "Mégse"
@@ -75,7 +75,7 @@
     "Close": "Bezárás"
   },
   "Close Tab": {
-    "Close Tab": ""
+    "Close Tab": "Lap bezárása"
   },
   "Color": {
     "Color": "Szín"
@@ -171,7 +171,7 @@
     "Grid view": "Rácsnézet"
   },
   "Handle": {
-    "Handle": ""
+    "Handle": "Fogantyú"
   },
   "Hibernate": {
     "Hibernate": "Hibernálás"
@@ -216,7 +216,7 @@
     "Inline": "Beágyazott"
   },
   "Integrated": {
-    "Integrated": ""
+    "Integrated": "Integrált"
   },
   "Inverse Surface": {
     "Inverse Surface": "Inverz felület"
@@ -273,7 +273,7 @@
     "Nested chip": "Beágyazott chip"
   },
   "New Tab": {
-    "New Tab": ""
+    "New Tab": "Új lap"
   },
   "New folder": {
     "New folder": "Új mappa"
@@ -285,7 +285,7 @@
     "No matches": "Nincs találat"
   },
   "No title area, close with Esc": {
-    "No title area, close with Esc": ""
+    "No title area, close with Esc": "Nincs címterület, bezárás az Esc billentyűvel"
   },
   "Nothing is at this location": {
     "Nothing is at this location": "Ezen a helyen semmi sincs"
@@ -303,7 +303,7 @@
     "Open in large view": "Megnyitás nagy nézetben"
   },
   "Open settings in": {
-    "Open settings in": ""
+    "Open settings in": "Beállítások megnyitása itt:"
   },
   "Original location": {
     "Original location": "Eredeti hely"
@@ -381,7 +381,7 @@
     "Select time": "Idő kiválasztása"
   },
   "Separate window": {
-    "Separate window": ""
+    "Separate window": "Külön ablak"
   },
   "Shift": {
     "Shift": "Shift"
@@ -441,7 +441,7 @@
     "Tertiary Container": "Harmadlagos tároló"
   },
   "Thin drag handle, right-click for actions": {
-    "Thin drag handle, right-click for actions": ""
+    "Thin drag handle, right-click for actions": "Vékony húzófogantyú, jobb klikk a műveletekhez"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "A mappa nem nyitható meg"
@@ -492,7 +492,7 @@
     "Use ~ for your own home folder or type the full path": "Használd a „~” jelet a saját mappádhoz, vagy írd be a teljes útvonalat"
   },
   "Window handle": {
-    "Window handle": ""
+    "Window handle": "Ablakfogantyú"
   },
   "Workspace": {
     "Workspace": "Munkaterület"
@@ -507,7 +507,7 @@
     "You do not have permission to view this folder": "Nincs jogosultságod a mappa megtekintéséhez"
   },
   "inline popout separate window": {
-    "inline popout separate window": ""
+    "inline popout separate window": "beágyazott előugró külön ablak"
   },
   "kB": {
     "kB": "kB"

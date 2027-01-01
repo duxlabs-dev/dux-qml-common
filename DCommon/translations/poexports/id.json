@@ -51,7 +51,7 @@
     "Broken link": "Link rusak"
   },
   "Buttons share the title row": {
-    "Buttons share the title row": ""
+    "Buttons share the title row": "Tombol berada bersama baris judul"
   },
   "Cancel": {
     "Cancel": "Batal"
@@ -75,7 +75,7 @@
     "Close": "Tutup"
   },
   "Close Tab": {
-    "Close Tab": ""
+    "Close Tab": "Tutup Tab"
   },
   "Color": {
     "Color": "Warna"
@@ -171,7 +171,7 @@
     "Grid view": "Tampilan kisi"
   },
   "Handle": {
-    "Handle": ""
+    "Handle": "Handle"
   },
   "Hibernate": {
     "Hibernate": "Hibernasi"
@@ -216,7 +216,7 @@
     "Inline": "Menyatu"
   },
   "Integrated": {
-    "Integrated": ""
+    "Integrated": "Terintegrasi"
   },
   "Inverse Surface": {
     "Inverse Surface": "Balikkan Warna Permukaan"
@@ -273,7 +273,7 @@
     "Nested chip": "Chip dalam chip"
   },
   "New Tab": {
-    "New Tab": ""
+    "New Tab": "Tab Baru"
   },
   "New folder": {
     "New folder": "Folder baru"
@@ -285,7 +285,7 @@
     "No matches": "Tidak ada hasil yang cocok"
   },
   "No title area, close with Esc": {
-    "No title area, close with Esc": ""
+    "No title area, close with Esc": "Tanpa area judul, tutup dengan Esc"
   },
   "Nothing is at this location": {
     "Nothing is at this location": "Tidak ada apa-apa di lokasi ini"
@@ -303,7 +303,7 @@
     "Open in large view": "Buka dalam ukuran besar"
   },
   "Open settings in": {
-    "Open settings in": ""
+    "Open settings in": "Buka setelan dengan"
   },
   "Original location": {
     "Original location": "Lokasi semula"
@@ -381,7 +381,7 @@
     "Select time": "Pilih waktu"
   },
   "Separate window": {
-    "Separate window": ""
+    "Separate window": "Window terpisah"
   },
   "Shift": {
     "Shift": "Shift"
@@ -441,7 +441,7 @@
     "Tertiary Container": "Kontainer Tersier"
   },
   "Thin drag handle, right-click for actions": {
-    "Thin drag handle, right-click for actions": ""
+    "Thin drag handle, right-click for actions": "Handle tipis utk menggeser-geser, klik kanan utk melihat tindakannya"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Folder ini tidak bisa dibuka"
@@ -492,7 +492,7 @@
     "Use ~ for your own home folder or type the full path": "Pakai ~ untuk home folder-mu atau ketik full path"
   },
   "Window handle": {
-    "Window handle": ""
+    "Window handle": "Handle window"
   },
   "Workspace": {
     "Workspace": "Workspace"
@@ -507,7 +507,7 @@
     "You do not have permission to view this folder": "Anda tidak punya izin untuk melihat folder ini"
   },
   "inline popout separate window": {
-    "inline popout separate window": ""
+    "inline popout separate window": "inline popout separate window menyatu terpisah"
   },
   "kB": {
     "kB": "kB"

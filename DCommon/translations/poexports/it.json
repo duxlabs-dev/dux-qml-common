@@ -51,7 +51,7 @@
     "Broken link": "Collegamento interrotto"
   },
   "Buttons share the title row": {
-    "Buttons share the title row": ""
+    "Buttons share the title row": "Pulsanti sulla riga del titolo"
   },
   "Cancel": {
     "Cancel": "Annulla"
@@ -75,7 +75,7 @@
     "Close": "Chiudi"
   },
   "Close Tab": {
-    "Close Tab": ""
+    "Close Tab": "Chiudi scheda"
   },
   "Color": {
     "Color": "Colore"
@@ -171,7 +171,7 @@
     "Grid view": "Vista a griglia"
   },
   "Handle": {
-    "Handle": ""
+    "Handle": "Maniglia"
   },
   "Hibernate": {
     "Hibernate": "Iberna"
@@ -216,7 +216,7 @@
     "Inline": "In linea"
   },
   "Integrated": {
-    "Integrated": ""
+    "Integrated": "Integrata"
   },
   "Inverse Surface": {
     "Inverse Surface": "Superficie inversa"
@@ -273,7 +273,7 @@
     "Nested chip": "Etichetta annidata"
   },
   "New Tab": {
-    "New Tab": ""
+    "New Tab": "Nuova scheda"
   },
   "New folder": {
     "New folder": "Nuova cartella"
@@ -285,7 +285,7 @@
     "No matches": "Nessun risultato"
   },
   "No title area, close with Esc": {
-    "No title area, close with Esc": ""
+    "No title area, close with Esc": "Nessuna area del titolo, chiudi con Esc"
   },
   "Nothing is at this location": {
     "Nothing is at this location": "Non c'è nulla in questa posizione"
@@ -303,7 +303,7 @@
     "Open in large view": "Apri in vista ingrandita"
   },
   "Open settings in": {
-    "Open settings in": ""
+    "Open settings in": "Apri le impostazioni in"
   },
   "Original location": {
     "Original location": "Posizione originale"
@@ -381,7 +381,7 @@
     "Select time": "Seleziona orario"
   },
   "Separate window": {
-    "Separate window": ""
+    "Separate window": "Finestra separata"
   },
   "Shift": {
     "Shift": "Maiusc"
@@ -441,7 +441,7 @@
     "Tertiary Container": "Contenitore terziario"
   },
   "Thin drag handle, right-click for actions": {
-    "Thin drag handle, right-click for actions": ""
+    "Thin drag handle, right-click for actions": "Sottile maniglia di trascinamento, clic destro per le azioni"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Impossibile aprire questa cartella"
@@ -492,7 +492,7 @@
     "Use ~ for your own home folder or type the full path": "Usa ~ per la tua cartella home o digita il percorso completo"
   },
   "Window handle": {
-    "Window handle": ""
+    "Window handle": "Maniglia della finestra"
   },
   "Workspace": {
     "Workspace": "Spazio di lavoro"
@@ -507,7 +507,7 @@
     "You do not have permission to view this folder": "Non hai il permesso di visualizzare questa cartella"
   },
   "inline popout separate window": {
-    "inline popout separate window": ""
+    "inline popout separate window": "integrate interne popup pannello a comparsa finestra separata"
   },
   "kB": {
     "kB": "kB"
