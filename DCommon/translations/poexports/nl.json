@@ -51,7 +51,7 @@
     "Broken link": "Verbroken koppeling"
   },
   "Buttons share the title row": {
-    "Buttons share the title row": ""
+    "Buttons share the title row": "Knoppen delen de titelrij"
   },
   "Cancel": {
     "Cancel": "Annuleren"
@@ -75,7 +75,7 @@
     "Close": "Sluiten"
   },
   "Close Tab": {
-    "Close Tab": ""
+    "Close Tab": "Tabblad sluiten"
   },
   "Color": {
     "Color": "Kleur"
@@ -171,7 +171,7 @@
     "Grid view": "Rasterweergave"
   },
   "Handle": {
-    "Handle": ""
+    "Handle": "Greep"
   },
   "Hibernate": {
     "Hibernate": "Sluimerstand"
@@ -216,7 +216,7 @@
     "Inline": "Inline"
   },
   "Integrated": {
-    "Integrated": ""
+    "Integrated": "Geïntegreerd"
   },
   "Inverse Surface": {
     "Inverse Surface": "Omgekeerd oppervlak"
@@ -273,7 +273,7 @@
     "Nested chip": "Geneste chip"
   },
   "New Tab": {
-    "New Tab": ""
+    "New Tab": "Nieuw tabblad"
   },
   "New folder": {
     "New folder": "Nieuwe map"
@@ -285,7 +285,7 @@
     "No matches": "Geen overeenkomsten"
   },
   "No title area, close with Esc": {
-    "No title area, close with Esc": ""
+    "No title area, close with Esc": "Geen titelgebied, sluiten met Esc"
   },
   "Nothing is at this location": {
     "Nothing is at this location": "Er is niets op deze locatie"
@@ -303,7 +303,7 @@
     "Open in large view": "Openen in grote weergave"
   },
   "Open settings in": {
-    "Open settings in": ""
+    "Open settings in": "Instellingen openen in"
   },
   "Original location": {
     "Original location": "Oorspronkelijke locatie"
@@ -381,7 +381,7 @@
     "Select time": "Tijd selecteren"
   },
   "Separate window": {
-    "Separate window": ""
+    "Separate window": "Apart venster"
   },
   "Shift": {
     "Shift": "Shift"
@@ -441,7 +441,7 @@
     "Tertiary Container": "Tertiaire container"
   },
   "Thin drag handle, right-click for actions": {
-    "Thin drag handle, right-click for actions": ""
+    "Thin drag handle, right-click for actions": "Dunne sleepgreep, rechtsklik voor acties"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Deze map kon niet worden geopend"
@@ -492,7 +492,7 @@
     "Use ~ for your own home folder or type the full path": "Gebruik ~ voor je eigen persoonlijke map of typ het volledige pad"
   },
   "Window handle": {
-    "Window handle": ""
+    "Window handle": "Venstergreep"
   },
   "Workspace": {
     "Workspace": "Werkblad"
@@ -507,7 +507,7 @@
     "You do not have permission to view this folder": "Je hebt geen toestemming om deze map te bekijken"
   },
   "inline popout separate window": {
-    "inline popout separate window": ""
+    "inline popout separate window": "inline ingebed geïntegreerd popout pop-out uitklappen apart afzonderlijk los venster"
   },
   "kB": {
     "kB": "kB"

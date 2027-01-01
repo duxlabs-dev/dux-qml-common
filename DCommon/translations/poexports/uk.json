@@ -51,7 +51,7 @@
     "Broken link": "Пошкоджене посилання"
   },
   "Buttons share the title row": {
-    "Buttons share the title row": ""
+    "Buttons share the title row": "Кнопки ділять рядок заголовка"
   },
   "Cancel": {
     "Cancel": "Скасувати"
@@ -75,7 +75,7 @@
     "Close": "Закрити"
   },
   "Close Tab": {
-    "Close Tab": ""
+    "Close Tab": "Закрити вкладку"
   },
   "Color": {
     "Color": "Колір"
@@ -171,7 +171,7 @@
     "Grid view": "Вигляд сіткою"
   },
   "Handle": {
-    "Handle": ""
+    "Handle": "Ручка"
   },
   "Hibernate": {
     "Hibernate": "Гібернація"
@@ -216,7 +216,7 @@
     "Inline": "Вбудований"
   },
   "Integrated": {
-    "Integrated": ""
+    "Integrated": "Інтегровано"
   },
   "Inverse Surface": {
     "Inverse Surface": "Інверсна поверхня"
@@ -273,7 +273,7 @@
     "Nested chip": "Вкладена мітка"
   },
   "New Tab": {
-    "New Tab": ""
+    "New Tab": "Нова вкладка"
   },
   "New folder": {
     "New folder": "Нова тека"
@@ -285,7 +285,7 @@
     "No matches": "Немає збігів"
   },
   "No title area, close with Esc": {
-    "No title area, close with Esc": ""
+    "No title area, close with Esc": "Без області заголовка, закрити за допомогою Esc"
   },
   "Nothing is at this location": {
     "Nothing is at this location": "За цією адресою нічого немає"
@@ -303,7 +303,7 @@
     "Open in large view": "Відкрити у великому вигляді"
   },
   "Open settings in": {
-    "Open settings in": ""
+    "Open settings in": "Відкрити налаштування в"
   },
   "Original location": {
     "Original location": "Початкове розташування"
@@ -381,7 +381,7 @@
     "Select time": "Вибрати час"
   },
   "Separate window": {
-    "Separate window": ""
+    "Separate window": "Окреме вікно"
   },
   "Shift": {
     "Shift": "Shift"
@@ -441,7 +441,7 @@
     "Tertiary Container": "Третинний контейнер"
   },
   "Thin drag handle, right-click for actions": {
-    "Thin drag handle, right-click for actions": ""
+    "Thin drag handle, right-click for actions": "Тонка ручка перетягування, правий клік для дій"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Цю теку не вдалося відкрити"
@@ -492,7 +492,7 @@
     "Use ~ for your own home folder or type the full path": "Використовуйте ~ для своєї домашньої теки або введіть повний шлях"
   },
   "Window handle": {
-    "Window handle": ""
+    "Window handle": "Ручка вікна"
   },
   "Workspace": {
     "Workspace": "Робочий простір"
@@ -507,7 +507,7 @@
     "You do not have permission to view this folder": "У вас немає прав для перегляду цієї теки"
   },
   "inline popout separate window": {
-    "inline popout separate window": ""
+    "inline popout separate window": "вбудоване спливаюче окреме вікно"
   },
   "kB": {
     "kB": "кБ"

@@ -1,87 +1,87 @@
 {
   "%1 items": {
-    "%1 items": ""
+    "%1 items": "%1 項"
   },
   "%1 of %2": {
-    "%1 of %2": ""
+    "%1 of %2": "%2 中的第 %1 個"
   },
   "%1 selected": {
-    "%1 selected": ""
+    "%1 selected": "已選擇 %1 項"
   },
   "%1 × %2": {
-    "%1 × %2": ""
+    "%1 × %2": "%1 × %2"
   },
   "%1, %2": {
-    "%1, %2": ""
+    "%1, %2": "%1，%2"
   },
   "1 item": {
-    "1 item": ""
+    "1 item": "1 項"
   },
   "1 selected": {
-    "1 selected": ""
+    "1 selected": "已選擇 1 項"
   },
   "A file with this name already exists. Do you want to overwrite it?": {
-    "A file with this name already exists. Do you want to overwrite it?": ""
+    "A file with this name already exists. Do you want to overwrite it?": "已存在同名檔案。要覆寫它嗎？"
   },
   "A name cannot be empty or contain a slash": {
-    "A name cannot be empty or contain a slash": ""
+    "A name cannot be empty or contain a slash": "名稱不能為空或包含斜槓"
   },
   "AM": {
-    "AM": ""
+    "AM": "上午"
   },
   "Actions": {
-    "Actions": "選項"
+    "Actions": "操作"
   },
   "Ascending": {
-    "Ascending": ""
+    "Ascending": "升序"
   },
   "B": {
-    "B": ""
+    "B": "B"
   },
   "Back": {
     "Back": "返回"
   },
   "Backspace": {
-    "Backspace": ""
+    "Backspace": "Backspace"
   },
   "Binary file": {
-    "Binary file": ""
+    "Binary file": "二進位制檔案"
   },
   "Broken link": {
-    "Broken link": ""
+    "Broken link": "失效連結"
   },
   "Buttons share the title row": {
-    "Buttons share the title row": ""
+    "Buttons share the title row": "按鈕與標題行同排"
   },
   "Cancel": {
     "Cancel": "取消"
   },
   "Cards": {
-    "Cards": ""
+    "Cards": "卡片"
   },
   "Chip": {
-    "Chip": ""
+    "Chip": "標籤塊"
   },
   "Choose icon": {
-    "Choose icon": ""
+    "Choose icon": "選擇圖示"
   },
   "Clear": {
     "Clear": "清除"
   },
   "Clear the selection": {
-    "Clear the selection": ""
+    "Clear the selection": "取消選擇"
   },
   "Close": {
     "Close": "關閉"
   },
   "Close Tab": {
-    "Close Tab": ""
+    "Close Tab": "關閉分頁"
   },
   "Color": {
     "Color": "顏色"
   },
   "Communication": {
-    "Communication": ""
+    "Communication": "通訊"
   },
   "Confirm": {
     "Confirm": "確認"
@@ -96,142 +96,142 @@
     "Create": "建立"
   },
   "Created": {
-    "Created": ""
+    "Created": "建立時間"
   },
   "Custom": {
     "Custom": "自訂"
   },
   "Decrease": {
-    "Decrease": ""
+    "Decrease": "減小"
   },
   "Default": {
     "Default": "預設"
   },
   "Deleted": {
-    "Deleted": ""
+    "Deleted": "刪除時間"
   },
   "Descending": {
-    "Descending": ""
+    "Descending": "降序"
   },
   "Development": {
     "Development": "開發"
   },
   "Dimensions": {
-    "Dimensions": ""
+    "Dimensions": "尺寸"
   },
   "Drag to reorder": {
-    "Drag to reorder": ""
+    "Drag to reorder": "拖曳以重新排序"
   },
   "Edit": {
-    "Edit": ""
+    "Edit": "編輯"
   },
   "Enter": {
-    "Enter": ""
+    "Enter": "Enter"
   },
   "Enter filename...": {
-    "Enter filename...": ""
+    "Enter filename...": "輸入檔名…"
   },
   "Enter time": {
-    "Enter time": ""
+    "Enter time": "輸入時間"
   },
   "File": {
     "File": "檔案"
   },
   "File Already Exists": {
-    "File Already Exists": ""
+    "File Already Exists": "檔案已存在"
   },
   "File System": {
-    "File System": ""
+    "File System": "檔案系統"
   },
   "Files - %1": {
-    "Files - %1": ""
+    "Files - %1": "檔案 - %1"
   },
   "Files are unavailable because the file service is not running": {
-    "Files are unavailable because the file service is not running": ""
+    "Files are unavailable because the file service is not running": "檔案服務未執行，檔案不可用"
   },
   "First %1 of %2": {
-    "First %1 of %2": ""
+    "First %1 of %2": "前 %1 項，共 %2 項"
   },
   "Folder": {
     "Folder": "資料夾"
   },
   "Folder name": {
-    "Folder name": ""
+    "Folder name": "資料夾名稱"
   },
   "Forward": {
-    "Forward": ""
+    "Forward": "前進"
   },
   "Fun": {
-    "Fun": ""
+    "Fun": "趣味"
   },
   "GB": {
-    "GB": ""
+    "GB": "GB"
   },
   "Grid view": {
-    "Grid view": ""
+    "Grid view": "網格檢視"
   },
   "Handle": {
-    "Handle": ""
+    "Handle": "把手"
   },
   "Hibernate": {
     "Hibernate": "休眠"
   },
   "Hidden": {
-    "Hidden": "隱藏的"
+    "Hidden": "已隱藏"
   },
   "Hide details": {
-    "Hide details": ""
+    "Hide details": "隱藏詳情"
   },
   "Hide keyboard": {
-    "Hide keyboard": ""
+    "Hide keyboard": "隱藏鍵盤"
   },
   "Hide password": {
-    "Hide password": ""
+    "Hide password": "隱藏密碼"
   },
   "Hide preview": {
-    "Hide preview": ""
+    "Hide preview": "隱藏預覽"
   },
   "Hold longer to confirm": {
     "Hold longer to confirm": "按住更長時間以確認"
   },
   "Hold to confirm (%1 ms)": {
-    "Hold to confirm (%1 ms)": "按住以確認 (%1 毫秒)"
+    "Hold to confirm (%1 ms)": "按住以確認（%1 ms）"
   },
   "Hold to confirm (%1s)": {
-    "Hold to confirm (%1s)": "按住以確認 (%1s)"
+    "Hold to confirm (%1s)": "按住以確認（%1s）"
   },
   "Home": {
-    "Home": ""
+    "Home": "主資料夾"
   },
   "Host": {
     "Host": "主機"
   },
   "Hour": {
-    "Hour": ""
+    "Hour": "小時"
   },
   "Increase": {
-    "Increase": ""
+    "Increase": "增大"
   },
   "Inline": {
-    "Inline": ""
+    "Inline": "內嵌"
   },
   "Integrated": {
-    "Integrated": ""
+    "Integrated": "整合"
   },
   "Inverse Surface": {
-    "Inverse Surface": ""
+    "Inverse Surface": "反轉表面"
   },
   "Jump to a folder you visited": {
-    "Jump to a folder you visited": ""
+    "Jump to a folder you visited": "跳轉到存取過的資料夾"
   },
   "Last used": {
-    "Last used": ""
+    "Last used": "上次使用"
   },
   "Layout": {
     "Layout": "佈局"
   },
   "List view": {
-    "List view": ""
+    "List view": "列表檢視"
   },
   "Location": {
     "Location": "位置"
@@ -240,97 +240,97 @@
     "Log Out": "登出"
   },
   "MB": {
-    "MB": ""
+    "MB": "MB"
   },
   "Match": {
-    "Match": ""
+    "Match": "匹配"
   },
   "Maximize": {
     "Maximize": "最大化"
   },
   "Media": {
-    "Media": "媒體播放器"
+    "Media": "媒體"
   },
   "Minimize": {
-    "Minimize": ""
+    "Minimize": "最小化"
   },
   "Minute": {
-    "Minute": ""
+    "Minute": "分鐘"
   },
   "Modified": {
     "Modified": "已修改"
   },
   "Move to Trash": {
-    "Move to Trash": ""
+    "Move to Trash": "移到回收桶"
   },
   "Name": {
     "Name": "名稱"
   },
   "Navigation": {
-    "Navigation": ""
+    "Navigation": "導航"
   },
   "Nested chip": {
-    "Nested chip": ""
+    "Nested chip": "巢狀標籤塊"
   },
   "New Tab": {
-    "New Tab": ""
+    "New Tab": "新建分頁"
   },
   "New folder": {
-    "New folder": ""
+    "New folder": "新建資料夾"
   },
   "No locations found": {
-    "No locations found": ""
+    "No locations found": "未找到位置"
   },
   "No matches": {
-    "No matches": "不匹配"
+    "No matches": "未找到匹配項"
   },
   "No title area, close with Esc": {
-    "No title area, close with Esc": ""
+    "No title area, close with Esc": "無標題列區域，按 Esc 關閉"
   },
   "Nothing is at this location": {
-    "Nothing is at this location": ""
+    "Nothing is at this location": "此位置沒有任何內容"
   },
   "Numbers": {
-    "Numbers": ""
+    "Numbers": "數字"
   },
   "OK": {
     "OK": "確定"
   },
   "Open": {
-    "Open": "打開"
+    "Open": "開啟"
   },
   "Open in large view": {
-    "Open in large view": ""
+    "Open in large view": "在大檢視中開啟"
   },
   "Open settings in": {
-    "Open settings in": ""
+    "Open settings in": "設定開啟位置"
   },
   "Original location": {
-    "Original location": ""
+    "Original location": "原始位置"
   },
   "Overwrite": {
-    "Overwrite": ""
+    "Overwrite": "覆寫"
   },
   "Owner": {
-    "Owner": ""
+    "Owner": "擁有者"
   },
   "PM": {
-    "PM": ""
+    "PM": "下午"
   },
   "Permissions": {
-    "Permissions": ""
+    "Permissions": "權限"
   },
   "Power Off": {
     "Power Off": "關機"
   },
   "Power Options": {
-    "Power Options": ""
+    "Power Options": "電源選項"
   },
   "Primary Container": {
-    "Primary Container": "主要容器"
+    "Primary Container": "主色容器"
   },
   "Quick Access": {
-    "Quick Access": ""
+    "Quick Access": "快速存取"
   },
   "Reboot": {
     "Reboot": "重新啟動"
@@ -345,64 +345,64 @@
     "Reset to default": "重設為預設值"
   },
   "Restore": {
-    "Restore": ""
+    "Restore": "還原"
   },
   "Review changes": {
-    "Review changes": ""
+    "Review changes": "檢查變更"
   },
   "Saturation %1%, brightness %2%": {
-    "Saturation %1%, brightness %2%": ""
+    "Saturation %1%, brightness %2%": "飽和度 %1%，亮度 %2%"
   },
   "Save": {
     "Save": "儲存"
   },
   "Search for a location...": {
-    "Search for a location...": ""
+    "Search for a location...": "搜尋位置…"
   },
   "Search settings": {
     "Search settings": "搜尋設定"
   },
   "Search...": {
-    "Search...": "搜尋..."
+    "Search...": "搜尋…"
   },
   "Searching...": {
-    "Searching...": ""
+    "Searching...": "正在搜尋…"
   },
   "Secondary Container": {
-    "Secondary Container": ""
+    "Secondary Container": "輔色容器"
   },
   "Select File": {
-    "Select File": ""
+    "Select File": "選擇檔案"
   },
   "Select all": {
-    "Select all": ""
+    "Select all": "全選"
   },
   "Select time": {
-    "Select time": ""
+    "Select time": "選擇時間"
   },
   "Separate window": {
-    "Separate window": ""
+    "Separate window": "獨立視窗"
   },
   "Shift": {
-    "Shift": ""
+    "Shift": "Shift"
   },
   "Show details": {
-    "Show details": ""
+    "Show details": "顯示詳情"
   },
   "Show hidden files": {
-    "Show hidden files": ""
+    "Show hidden files": "顯示隱藏檔案"
   },
   "Show password": {
-    "Show password": ""
+    "Show password": "顯示密碼"
   },
   "Size": {
-    "Size": "大小"
+    "Size": "尺寸"
   },
   "Sort By": {
     "Sort By": "排序方式"
   },
   "Space": {
-    "Space": ""
+    "Space": "Space"
   },
   "Status": {
     "Status": "狀態"
@@ -411,105 +411,105 @@
     "Surface": "表面"
   },
   "Surface Container": {
-    "Surface Container": ""
+    "Surface Container": "表面容器"
   },
   "Surface High": {
-    "Surface High": ""
+    "Surface High": "表面增亮"
   },
   "Surface Highest": {
-    "Surface Highest": ""
+    "Surface Highest": "表面極亮"
   },
   "Suspend": {
-    "Suspend": "睡眠"
+    "Suspend": "暫停"
   },
   "Switch User": {
     "Switch User": "切換使用者"
   },
   "Switch to clock": {
-    "Switch to clock": ""
+    "Switch to clock": "切換到時鐘"
   },
   "Switch to text input": {
-    "Switch to text input": ""
+    "Switch to text input": "切換到文字輸入"
   },
   "System": {
     "System": "系統"
   },
   "TB": {
-    "TB": ""
+    "TB": "TB"
   },
   "Tertiary Container": {
-    "Tertiary Container": ""
+    "Tertiary Container": "三級容器"
   },
   "Thin drag handle, right-click for actions": {
-    "Thin drag handle, right-click for actions": ""
+    "Thin drag handle, right-click for actions": "細拖曳手柄，右鍵檢視操作"
   },
   "This folder could not be opened": {
-    "This folder could not be opened": ""
+    "This folder could not be opened": "無法開啟此資料夾"
   },
   "This folder is empty": {
-    "This folder is empty": ""
+    "This folder is empty": "此資料夾為空"
   },
   "This folder no longer exists": {
-    "This folder no longer exists": ""
+    "This folder no longer exists": "此資料夾已不存在"
   },
   "This item already exists": {
-    "This item already exists": ""
+    "This item already exists": "此項已存在"
   },
   "This item cannot be moved here directly": {
-    "This item cannot be moved here directly": ""
+    "This item cannot be moved here directly": "無法將此項目直接移動到這裡"
   },
   "This item could not be handled": {
-    "This item could not be handled": ""
+    "This item could not be handled": "無法處理此項目"
   },
   "This item is in use": {
-    "This item is in use": ""
+    "This item is in use": "此項目正在使用中"
   },
   "This item no longer exists": {
-    "This item no longer exists": ""
+    "This item no longer exists": "此項目已不存在"
   },
   "This kind of location is not supported": {
-    "This kind of location is not supported": ""
+    "This kind of location is not supported": "不支援此類位置"
   },
   "Today, %1": {
-    "Today, %1": ""
+    "Today, %1": "今天，%1"
   },
   "Tooltip": {
-    "Tooltip": ""
+    "Tooltip": "工具提示"
   },
   "Type": {
     "Type": "類型"
   },
   "Type a path, ~ or an address such as sftp://host": {
-    "Type a path, ~ or an address such as sftp://host": ""
+    "Type a path, ~ or an address such as sftp://host": "輸入路徑、~ 或 sftp://host 之類的位址"
   },
   "Unknown": {
     "Unknown": "未知"
   },
   "Use this folder": {
-    "Use this folder": ""
+    "Use this folder": "使用此資料夾"
   },
   "Use ~ for your own home folder or type the full path": {
-    "Use ~ for your own home folder or type the full path": ""
+    "Use ~ for your own home folder or type the full path": "使用 ~ 表示你自己的主資料夾，或輸入完整路徑"
   },
   "Window handle": {
-    "Window handle": ""
+    "Window handle": "視窗把手"
   },
   "Workspace": {
     "Workspace": "工作區"
   },
   "Yesterday, %1": {
-    "Yesterday, %1": ""
+    "Yesterday, %1": "昨天，%1"
   },
   "You do not have permission to do this": {
-    "You do not have permission to do this": ""
+    "You do not have permission to do this": "你沒有執行此操作的權限"
   },
   "You do not have permission to view this folder": {
-    "You do not have permission to view this folder": ""
+    "You do not have permission to view this folder": "你沒有檢視此資料夾的權限"
   },
   "inline popout separate window": {
-    "inline popout separate window": ""
+    "inline popout separate window": "inline popout separate window 內嵌 彈出面板 獨立視窗"
   },
   "kB": {
-    "kB": ""
+    "kB": "kB"
   }
 }

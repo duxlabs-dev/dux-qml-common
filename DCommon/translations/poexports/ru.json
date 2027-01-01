@@ -171,7 +171,7 @@
     "Grid view": "Значки"
   },
   "Handle": {
-    "Handle": ""
+    "Handle": "Полоска"
   },
   "Hibernate": {
     "Hibernate": "Гибернация"
@@ -216,10 +216,10 @@
     "Inline": "Внутри дока"
   },
   "Integrated": {
-    "Integrated": ""
+    "Integrated": "Встроенный"
   },
   "Inverse Surface": {
-    "Inverse Surface": ""
+    "Inverse Surface": "Инверсная поверхность"
   },
   "Jump to a folder you visited": {
     "Jump to a folder you visited": ""
@@ -285,7 +285,7 @@
     "No matches": "Нет совпадений"
   },
   "No title area, close with Esc": {
-    "No title area, close with Esc": ""
+    "No title area, close with Esc": "Без заголовка, закрытие по Esc"
   },
   "Nothing is at this location": {
     "Nothing is at this location": ""
@@ -441,7 +441,7 @@
     "Tertiary Container": "Контейнер третичного цвета"
   },
   "Thin drag handle, right-click for actions": {
-    "Thin drag handle, right-click for actions": ""
+    "Thin drag handle, right-click for actions": "Тонкая полоска для перетаскивания, меню по ПКМ"
   },
   "This folder could not be opened": {
     "This folder could not be opened": "Не удалось открыть папку"
