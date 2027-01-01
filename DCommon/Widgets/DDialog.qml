@@ -47,6 +47,19 @@ FocusScope {
     LayoutMirroring.childrenInherit: true
 
     Keys.onPressed: event => {
+        switch (event.key) {
+        case Qt.Key_Left:
+        case Qt.Key_Right:
+            // auto-repeat walks the action row, so these bypass the repeat guard below
+            if (!root.embedded && !root.opened)
+                return;
+            // focused content keeps horizontal keys (text inputs ignore them at their edges
+            // and the event bubbles here); only the scope and the action row navigate buttons
+            if (windowActiveFocusItem && windowActiveFocusItem !== root && !FocusNavigation.containsFocus(actionFlow))
+                return;
+            event.accepted = FocusNavigation.handleHorizontalKey(event, actionFlow.data, I18n.isRtl);
+            return;
+        }
         if (event.isAutoRepeat || (!root.embedded && !root.opened))
             return;
         switch (event.key) {
