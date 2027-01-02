@@ -109,8 +109,18 @@ FocusScope {
     }
 
     readonly property Item windowActiveFocusItem: root.Window.window?.activeFocusItem ?? null
+    // A window that loses and regains the focus hands it back to the same item, which is no reason to scroll.
+    property Item revealedItem: null
+    readonly property bool presented: active && visible && (root.Window.window?.visible ?? false)
+    onPresentedChanged: {
+        if (!presented)
+            revealedItem = null;
+    }
     onWindowActiveFocusItemChanged: {
-        revealFocus();
+        if (windowActiveFocusItem && windowActiveFocusItem !== revealedItem) {
+            revealedItem = windowActiveFocusItem;
+            revealFocus();
+        }
         if (overlayOpen && !FocusNavigation.keepsFocus(root, windowActiveFocusItem))
             Qt.callLater(reclaimFocus);
     }
