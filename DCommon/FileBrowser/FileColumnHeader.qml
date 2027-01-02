@@ -57,6 +57,12 @@ Item {
             anchors.rightMargin: -FileBrowserMetrics.columnHeaderPadding
             width: labelRow.width + FileBrowserMetrics.columnHeaderPadding * 2
             height: Style.buttonHeightXXS
+            Accessible.role: cell.sortsBy !== "" ? Accessible.Button : Accessible.StaticText
+            Accessible.name: FileColumns.label(cell.columnId)
+            Accessible.onPressAction: {
+                if (cell.sortsBy !== "")
+                    header.sortRequested(cell.sortsBy);
+            }
 
             HoverHandler {
                 enabled: cell.sortsBy !== ""

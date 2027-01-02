@@ -32,8 +32,9 @@ T.Control {
     property string trailingBadge: ""
     property bool trailingOnTitleLine: false
     property color trailingBadgeColor: supportingContentColor
-    property bool paintBackground: !(parent?.isSettingsGroupHost ?? false)
-    property real paddingH: SettingsMetrics.rowPaddingH
+    readonly property bool insideRow: (parent?.isSettingsRowBody ?? false) || (parent?.parent?.isSettingsRowBody ?? false)
+    property bool paintBackground: !insideRow && !(parent?.isSettingsGroupHost ?? false)
+    property real paddingH: insideRow ? 0 : SettingsMetrics.rowPaddingH
     property real paddingV: SettingsMetrics.rowPaddingV
     readonly property Item groupHost: groupItem.parent?.isSettingsGroupHost ? groupItem.parent : groupItem.parent?.parent?.isSettingsGroupHost ? groupItem.parent.parent : null
     readonly property color slotColor: groupHost?.slotColor ?? SettingsMetrics.rowColor
@@ -73,7 +74,7 @@ T.Control {
     property real topRightRadius: topRadius
     property real bottomLeftRadius: bottomRadius
     property real bottomRightRadius: bottomRadius
-    property real minHeight: subtitle !== "" ? SettingsMetrics.rowMinHeightTwoLine : SettingsMetrics.rowMinHeight
+    property real minHeight: title !== "" && subtitle !== "" ? SettingsMetrics.rowMinHeightTwoLine : SettingsMetrics.rowMinHeight
     // Keyboard focus on the row or any control inside it tints the row, so navigation reads without a focus ring
     readonly property Item activeItem: Window.activeFocusItem
     readonly property bool focusWithin: (activeItem?.visualFocus ?? false) && _contains(activeItem)
@@ -180,8 +181,8 @@ T.Control {
         bottomRightRadius: root.bottomRightRadius
 
         Loader {
-            x: root.paddingH
-            width: parent.width - root.paddingH * 2
+            x: SettingsMetrics.rowPaddingH
+            width: parent.width - SettingsMetrics.rowPaddingH * 2
             active: root.paintBackground && SettingsMetrics.continuousGroups && root.dividerBefore
             sourceComponent: Rectangle {
                 height: Style.dividerWidth
@@ -484,6 +485,7 @@ T.Control {
 
         Column {
             id: bodySlot
+            readonly property bool isSettingsRowBody: true
             width: parent.width
             spacing: Style.spacingM
         }

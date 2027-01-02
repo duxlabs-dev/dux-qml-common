@@ -16,6 +16,7 @@ Column {
     property string settingKey: ""
 
     property string title: ""
+    property string description: ""
     // Not drawn; an app's search index reads it for the result icon
     property string iconName: ""
     property bool collapsible: false
@@ -37,7 +38,7 @@ Column {
         if (contentWanted)
             opened = true;
     }
-    readonly property bool hasHeader: root.title !== ""
+    readonly property bool hasHeader: root.title !== "" || root.description !== ""
     readonly property bool leadsPage: {
         for (let item = root; item?.parent; item = item.parent) {
             if (item.parent.isSettingsPageColumn === true)
@@ -61,6 +62,7 @@ Column {
         id: sectionLabel
         width: parent.width
         text: root.title
+        description: root.description
         topGap: root.leadsPage ? 0 : SettingsMetrics.sectionLabelTopGap
         visible: root.hasHeader
         collapsible: root.collapsible

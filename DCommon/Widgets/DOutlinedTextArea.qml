@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.DCommon.Common
 
-// A multi-line outlined field. Looks like an outlined DTextField with the label always in the outline's notch;
+// A multi-line outlined field. Looks like an outlined DTextField with the label always floated;
 // the text wraps anywhere and scrolls with the cursor. Enter emits accepted(), Shift+Enter inserts a line break.
 // `readOnly` keeps the focus where a disabled field would drop it.
 Item {
@@ -19,11 +19,11 @@ Item {
     property string label: ""
     property string supportingText: ""
     property bool error: false
-    property real cornerRadius: Style.cornerRadiusXS
-    // Shows a button at the top end that emits pasteClicked(). The caller supplies its icon and tooltip.
+    property real cornerRadius: Style.cornerRadiusL
+    // Shows a button at the top end that emits pasteClicked(). The caller supplies its icon and name.
     property bool showPasteButton: false
     property string pasteIconName: "content_paste"
-    property string pasteTooltip: ""
+    property string pasteAccessibleName: ""
 
     signal accepted
     signal pasteClicked
@@ -45,66 +45,51 @@ Item {
         accepted();
     }
 
-    readonly property real lineWidth: edit.activeFocus ? Style.outlineWidthFocused : Style.outlineWidth
-    readonly property bool hotHover: hover.hovered && !edit.activeFocus
-    readonly property color lineColor: !enabled ? Style.onSurface_12 : error ? (hotHover ? Style.onErrorContainer : Style.error) : edit.activeFocus ? Style.primary : hotHover ? Style.onSurface : Style.outline
-    readonly property color labelColor: !enabled ? Style.onSurface_38 : error ? (hotHover ? Style.onErrorContainer : Style.error) : edit.activeFocus ? Style.primary : hotHover ? Style.onSurface : Style.onSurfaceVariant
-    // the outline leaves a gap behind the label
-    readonly property real gapStart: labelText.x - Style.spacingXS
-    readonly property real gapEnd: label !== "" ? labelText.x + labelText.width + Style.spacingXS : gapStart
+    readonly property real labelLineHeight: Math.max(Style.outlinedFieldLabelLineHeight, Math.ceil(Style.fontSizeSmall * 4 / 3))
+    readonly property color supportColor: {
+        if (!enabled)
+            return Style.onSurface_38;
+        return error ? Style.error : Style.onSurfaceVariant;
+    }
 
-    implicitHeight: box.y + box.height + (support.visible ? Style.spacingXS + support.height : 0)
+    implicitHeight: box.height + (support.visible ? Style.spacingXXS + support.height : 0)
     transform: DShake {
         id: shaker
     }
 
-    Item {
+    StyledRect {
         id: box
-        y: root.label !== "" ? Style.outlinedFieldLabelLineHeight / 2 : 0
         width: parent.width
-        height: Style.textEditHeight
+        height: Style.textEditHeight + (labelText.visible ? root.labelLineHeight : 0)
+        radius: root.cornerRadius
+        color: hover.hovered ? Style.surfaceHover : Style.withAlpha(Style.surfaceText, 0)
+        border.width: Style.outlineWidth
+        border.color: {
+            if (!root.enabled)
+                return Style.onSurface_10;
+            return root.error ? Style.error : Style.outlineVariant;
+        }
+
+        Behavior on color {
+            enabled: !Style.reduceMotion
+            DColorAnim {
+                duration: Style.expressiveDurations.expressiveFastEffects
+                easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
+            }
+        }
+
+        Behavior on border.color {
+            enabled: !Style.reduceMotion
+            DColorAnim {
+                duration: Style.expressiveDurations.expressiveFastEffects
+                easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
+            }
+        }
 
         HoverHandler {
             id: hover
             enabled: root.enabled
             cursorShape: Qt.IBeamCursor
-        }
-
-        // the outline in three clipped pieces so the label's notch stays open
-        Repeater {
-            model: 3
-
-            Item {
-                id: piece
-                required property int index
-
-                x: index === 0 ? 0 : index === 1 ? root.gapStart : root.gapEnd
-                y: index === 1 ? box.height / 2 : 0
-                width: Math.max(0, index === 0 ? root.gapStart : index === 1 ? root.gapEnd - root.gapStart : box.width - root.gapEnd)
-                height: box.height - y
-                clip: true
-                visible: index !== 1 || root.label !== ""
-
-                Rectangle {
-                    x: -piece.x
-                    y: -piece.y
-                    width: box.width
-                    height: box.height
-                    radius: root.cornerRadius
-                    color: "transparent"
-                    border.width: root.lineWidth
-                    border.color: root.lineColor
-                    antialiasing: true
-
-                    Behavior on border.color {
-                        enabled: !Style.reduceMotion
-                        DColorAnim {
-                            duration: Style.expressiveDurations.expressiveFastEffects
-                            easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
-                        }
-                    }
-                }
-            }
         }
 
         MouseArea {
@@ -117,12 +102,12 @@ Item {
             id: scroll
             anchors.left: parent.left
             anchors.right: pasteButton.visible ? pasteButton.left : parent.right
-            anchors.top: parent.top
+            anchors.top: labelText.visible ? labelText.bottom : parent.top
             anchors.bottom: parent.bottom
             anchors.leftMargin: Style.spacingL
             anchors.rightMargin: pasteButton.visible ? 0 : Style.spacingL
-            anchors.topMargin: Style.spacingM
-            anchors.bottomMargin: Style.spacingM
+            anchors.topMargin: labelText.visible ? 0 : Style.spacingS
+            anchors.bottomMargin: Style.spacingS
             clip: true
             contentWidth: width
             contentHeight: edit.height
@@ -148,7 +133,7 @@ Item {
                 Keys.onReturnPressed: event => root.submit(event)
                 Keys.onEnterPressed: event => root.submit(event)
                 cursorDelegate: DTextCursor {
-                    color: edit.color
+                    color: root.error ? Style.error : Style.primary
                     x: edit.cursorRectangle.x
                     y: edit.cursorRectangle.y
                     height: edit.cursorRectangle.height
@@ -173,6 +158,20 @@ Item {
             }
         }
 
+        StyledText {
+            id: labelText
+            anchors.left: scroll.left
+            anchors.right: scroll.right
+            anchors.top: parent.top
+            anchors.topMargin: Style.spacingS
+            height: root.labelLineHeight
+            visible: text !== ""
+            text: root.label
+            horizontalAlignment: Text.AlignLeft
+            font.pixelSize: Style.fontSizeSmall
+            color: root.supportColor
+        }
+
         DIconButton {
             id: pasteButton
             anchors.right: parent.right
@@ -180,22 +179,10 @@ Item {
             anchors.margins: Style.spacingXS
             visible: root.showPasteButton
             iconName: root.pasteIconName
-            tooltipText: root.pasteTooltip
-            Accessible.name: tooltipText
+            Accessible.name: root.pasteAccessibleName
             enabled: root.enabled && !root.readOnly
             onClicked: root.pasteClicked()
         }
-    }
-
-    StyledText {
-        id: labelText
-        anchors.left: parent.left
-        anchors.leftMargin: Style.spacingL
-        height: Style.outlinedFieldLabelLineHeight
-        verticalAlignment: Text.AlignVCenter
-        text: root.label
-        font.pixelSize: Style.fontSizeSmall
-        color: root.labelColor
     }
 
     StyledText {
@@ -204,13 +191,14 @@ Item {
         anchors.right: parent.right
         anchors.leftMargin: Style.spacingL
         anchors.rightMargin: Style.spacingL
-        y: box.y + box.height + Style.spacingXS
+        y: box.height + Style.spacingXXS
         visible: root.supportingText !== ""
         text: root.supportingText
+        horizontalAlignment: Text.AlignLeft
         font.pixelSize: Style.fontSizeSmall
         lineHeightMode: Text.FixedHeight
-        lineHeight: Style.outlinedFieldLabelLineHeight
-        color: !root.enabled ? Style.onSurface_38 : root.error ? Style.error : Style.onSurfaceVariant
+        lineHeight: root.labelLineHeight
+        color: root.supportColor
         wrapMode: Text.WordWrap
     }
 }

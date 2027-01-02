@@ -89,8 +89,6 @@ StyledButton {
     DPressFeedback {
         control: root
         active: root.pressFeedback
-        cancelled: root.pressCancelled
-        depth: 0
         rippleColor: root.stateColor
     }
 }

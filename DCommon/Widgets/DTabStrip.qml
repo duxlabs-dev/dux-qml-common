@@ -12,7 +12,7 @@ Item {
     property int currentIndex: -1
     property bool connected: true
     property bool addButtonVisible: true
-    property string addTooltip: I18n.tr("New Tab", "tooltip on the button opening a new tab")
+    property string addTooltip: ""
     property real tabMinWidth: Style.tabMinWidth * 2
     property real tabMaxWidth: Style.fieldDefaultWidth
     property real floatingTabHeight: Style.buttonHeightXS
@@ -690,7 +690,7 @@ Item {
                             iconName: "close"
                             iconSize: Style.iconSizeSmall
                             iconColor: tab.contentColor
-                            tooltipText: I18n.tr("Close Tab", "tooltip on the button closing a tab")
+                            Accessible.name: I18n.tr("Close Tab", "tooltip on the button closing a tab")
                             onClicked: row.closeRequested(tab.index)
                         }
                     }
@@ -745,7 +745,8 @@ Item {
         iconName: "add"
         iconSize: Style.iconSizeMedium
         iconColor: Style.onSurfaceVariant
-        tooltipText: row.addTooltip
+        tooltipText: row.addTooltip || null
+        Accessible.name: row.addTooltip || I18n.tr("New Tab", "tooltip on the button opening a new tab")
         onClicked: row.addRequested()
     }
 }

@@ -285,7 +285,7 @@ Row {
                         name: typeof modelData === "object" ? modelData.icon || "" : ""
                         size: root.optionIconSize
                         color: segment.contentColor
-                        filled: segment.selected && modelData.filled !== false
+                        filled: segment.selected
                         visible: segment.hasOptionIcon
                         anchors.verticalCenter: parent.verticalCenter
                     }

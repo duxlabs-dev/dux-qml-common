@@ -58,7 +58,7 @@ StyledButton {
     implicitWidth: Math.min(maximumWidth, Math.max(contentRow.implicitWidth + horizontalPadding * 2, minimumWidth))
     implicitHeight: wrapText ? Math.max(buttonHeight, contentRow.implicitHeight + Style.spacingS * 2) : buttonHeight
     readonly property color contentColor: enabled ? textColor : Style.onSurface_38
-    readonly property real maximumLabelWidth: Math.max(0, maximumWidth - horizontalPadding * 2 - (busy || iconName ? iconSize + contentRow.spacing : 0))
+    readonly property real maximumLabelWidth: Math.max(0, maximumWidth - horizontalPadding * 2 - (iconName ? iconSize + contentRow.spacing : 0))
 
     readonly property real restRadius: Style.buttonRadius(width, height, buttonHeight, false, shape === "round")
     readonly property real pressedRadius: Style.buttonRadius(width, height, buttonHeight, true, shape === "round")
@@ -135,7 +135,7 @@ StyledButton {
         Item {
             width: root.iconSize
             height: root.iconSize
-            visible: root.busy || root.iconName !== ""
+            visible: root.iconName !== ""
             anchors.verticalCenter: parent.verticalCenter
 
             DIcon {
@@ -145,15 +145,8 @@ StyledButton {
                 visible: !root.busy
             }
             Loader {
-                anchors.fill: parent
-                active: root.busy
-                sourceComponent: DSpinner {
-                    size: root.iconSize
-                    strokeWidth: Style.outlineWidthFocused
-                    color: root.contentColor
-                    running: root.busy && root.visible
-                    Accessible.ignored: true
-                }
+                active: root.busy && root.iconName !== ""
+                sourceComponent: spinner
             }
         }
 
@@ -167,14 +160,32 @@ StyledButton {
             font.pixelSize: root.labelSize
             font.weight: Style.fontWeightMedium
             color: root.contentColor
+            opacity: root.busy && root.iconName === "" ? 0 : 1
             anchors.verticalCenter: parent.verticalCenter
+        }
+    }
+
+    Loader {
+        anchors.centerIn: parent
+        active: root.busy && root.iconName === ""
+        sourceComponent: spinner
+    }
+
+    Component {
+        id: spinner
+
+        DSpinner {
+            size: root.iconSize
+            strokeWidth: Style.outlineWidthFocused
+            color: root.contentColor
+            running: root.busy && root.visible
+            Accessible.ignored: true
         }
     }
 
     DPressFeedback {
         control: root
         active: root.pressFeedback
-        depth: 0
         rippleColor: root.textColor
         enableRipple: root.enableRipple
     }

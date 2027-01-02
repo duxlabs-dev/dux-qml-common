@@ -73,18 +73,22 @@ MouseArea {
         _ripple.trigger(x, y, true);
     }
 
+    function releaseRipple() {
+        _ripple?.release();
+    }
+
     onDisabledChanged: {
         if (disabled)
             _ripple?.stop();
     }
 
     onPressed: mouse => pressRipple(mouse.x, mouse.y)
-    onReleased: _ripple?.release()
-    onCanceled: _ripple?.release()
+    onReleased: releaseRipple()
+    onCanceled: releaseRipple()
 
     onControlPressedChanged: {
         if (!controlPressed) {
-            _ripple?.release();
+            releaseRipple();
             return;
         }
         const point = mapFromItem(control, control.pressX, control.pressY);

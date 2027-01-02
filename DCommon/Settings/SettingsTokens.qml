@@ -49,7 +49,7 @@ QtObject {
     readonly property real disabledOpacity: 0.38
     readonly property real highlightBlend: 0.2
     readonly property color rowColor: Style.foregroundColor(Style.hostChipSurface, true)
-    readonly property color controlSurface: Style.lightSurfaces ? Style.chipSurface : Style.chipSurfaceNested
+    readonly property color controlSurface: Style.controlSurface
     readonly property color controlColor: Style.foregroundColor(controlSurface, true)
     readonly property color rowHighlightColor: Style.withAlpha(Style.primary, highlightBlend)
 

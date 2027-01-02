@@ -98,8 +98,7 @@ Row {
         joinStart: true
         width: FileBrowserMetrics.controlSize
         iconName: control.menuOpen ? "keyboard_arrow_up" : "keyboard_arrow_down"
-        tooltipText: I18n.tr("Sort By", "file browser sort menu section header")
-        tooltipSide: control.tooltipSide
+        Accessible.name: I18n.tr("Sort By", "file browser sort menu section header")
         Accessible.description: control.current.label
         onClicked: control.openMenu()
         Keys.onDownPressed: event => {

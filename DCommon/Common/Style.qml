@@ -70,6 +70,7 @@ Singleton {
     readonly property color cardSurface: theme?.cardSurface ?? surfaceLadder.card
     readonly property color chipSurface: theme?.chipSurface ?? surfaceLadder.chip
     readonly property color chipSurfaceNested: theme?.chipSurfaceNested ?? surfaceLadder.nested
+    readonly property color controlSurface: lightSurfaces ? chipSurface : chipSurfaceNested
     readonly property bool lightSurfaces: theme?.lightSurfaces ?? Tonal.isLight(surface)
     readonly property color hostChipSurface: theme?.hostChipSurface ?? (Tonal.isLight(surface) ? cardSurface : chipSurface)
     readonly property color tooltipSurface: theme?.tooltipSurface ?? inverseSurface
@@ -171,6 +172,7 @@ Singleton {
     readonly property color outlineHeavy: theme?.outlineHeavy ?? withAlpha(outline, 0.2)
 
     readonly property color errorHover: theme?.errorHover ?? withAlpha(error, 0.12)
+    readonly property color warningHover: theme?.warningHover ?? withAlpha(warning, 0.12)
     readonly property color errorSelected: theme?.errorSelected ?? withAlpha(error, 0.3)
 
     readonly property real foregroundAlpha: theme?.foregroundAlpha ?? Surface.foregroundAlpha(theme?.foregroundLayers ?? true, theme?.foregroundLayerTransparency ?? 1)
@@ -419,6 +421,13 @@ Singleton {
     readonly property real scrollbarGap: theme?.scrollbarGap ?? spacingXS
     readonly property int scrollbarHideDelay: theme?.scrollbarHideDelay ?? 1200
     readonly property real menuMaxHeight: theme?.menuMaxHeight ?? 400
+    readonly property real scrollFieldWidth: theme?.scrollFieldWidth ?? 100
+    readonly property real scrollFieldWidthMedium: theme?.scrollFieldWidthMedium ?? 144
+    readonly property real scrollFieldWidthLarge: theme?.scrollFieldWidthLarge ?? 186
+    readonly property real scrollFieldHeight: theme?.scrollFieldHeight ?? 120
+    readonly property real scrollFieldItemHeight: theme?.scrollFieldItemHeight ?? 52
+    readonly property real scrollFieldRestScale: theme?.scrollFieldRestScale ?? 45 / 57
+    readonly property real timeFieldWideWidth: theme?.timeFieldWideWidth ?? 132
     readonly property real clockFaceSize: theme?.clockFaceSize ?? 256
     readonly property real clockOuterRingRatio: theme?.clockOuterRingRatio ?? 101 / clockFaceSize
     readonly property real clockInnerRingRatio: theme?.clockInnerRingRatio ?? 69 / clockFaceSize

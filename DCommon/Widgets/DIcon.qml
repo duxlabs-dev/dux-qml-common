@@ -65,16 +65,11 @@ Item {
         anchors.fill: parent
 
         font.pixelSize: Math.round(Style.fontSizeMedium)
-        font.weight: root._shownWeight
         color: Style.surfaceText
         renderType: root.smoothTransform ? Text.QtRendering : Text.NativeRendering
-
-        font.variableAxes: {
-            "FILL": root._shownFill,
-            "GRAD": root.grade,
-            "opsz": 24,
-            "wght": root._shownWeight
-        }
+        fill: root._shownFill
+        grade: root.grade
+        weight: root._shownWeight
     }
 
     Component {
@@ -99,16 +94,11 @@ Item {
             sourceComponent: DIconGlyph {
                 text: icon.text
                 font.pixelSize: icon.font.pixelSize
-                font.weight: root.weight
                 color: icon.color
                 renderType: icon.renderType
-
-                font.variableAxes: {
-                    "FILL": root.fill,
-                    "GRAD": root.grade,
-                    "opsz": 24,
-                    "wght": root.weight
-                }
+                fill: root.fill
+                grade: root.grade
+                weight: root.weight
             }
 
             // In parallel: an outlined glyph under a fully faded-in filled one fills its cut-outs.

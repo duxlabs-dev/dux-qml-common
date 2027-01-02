@@ -19,21 +19,21 @@ StyledRect {
     property string leftIconName: ""
     property int leftIconSize: Style.iconSize
     property color leftIconColor: Style.onSurfaceVariant
-    property color leftIconFocusedColor: Style.primary
+    property color leftIconFocusedColor: leftIconColor
     property bool usePopupTransparency: !Style.isFloatingWindow(root)
-    property color backgroundColor: Style.chipSurface
-    property color focusedBorderColor: Style.primary
+    property color backgroundColor: Style.controlSurface
+    property color focusedBorderColor: normalBorderColor
     property color normalBorderColor: Style.outlineVariant
     property color errorBorderColor: Style.error
     property color placeholderColor: Style.onSurfaceVariant
     property bool hidePlaceholderOnFocus: true
     property bool isError: false
-    property real borderWidth: Style.outlineWidth
-    property real focusedBorderWidth: Style.outlineWidthFocused
-    property real cornerRadius: Style.cornerRadiusXS
+    property real borderWidth: 0
+    property real focusedBorderWidth: borderWidth
+    property real cornerRadius: Style.cornerRadiusL
     property real topPadding: Style.spacingS
     property real bottomPadding: Style.spacingS
-    property real horizontalPadding: Style.spacingM
+    property real horizontalPadding: Style.spacingL
     property var keyForwardTargets: []
 
     readonly property real contentHeight: textEdit.contentHeight
@@ -78,16 +78,24 @@ StyledRect {
     height: Style.textEditHeight
     radius: cornerRadius
     color: Style.foregroundColor(backgroundColor, !usePopupTransparency)
-    border.color: isError ? errorBorderColor : (textEdit.activeFocus ? focusedBorderColor : normalBorderColor)
-    border.width: textEdit.activeFocus || isError ? focusedBorderWidth : borderWidth
+    border.color: {
+        if (isError)
+            return errorBorderColor;
+        return textEdit.activeFocus ? focusedBorderColor : normalBorderColor;
+    }
+    border.width: {
+        if (isError)
+            return Math.max(Style.outlineWidth, borderWidth);
+        return textEdit.activeFocus ? focusedBorderWidth : borderWidth;
+    }
 
     DIcon {
         id: leftIcon
 
         anchors.left: parent.left
-        anchors.leftMargin: Style.spacingM
+        anchors.leftMargin: root.horizontalPadding
         anchors.top: parent.top
-        anchors.topMargin: Style.spacingM
+        anchors.topMargin: root.topPadding
         name: leftIconName
         size: leftIconSize
         color: textEdit.activeFocus ? leftIconFocusedColor : leftIconColor
@@ -141,7 +149,7 @@ StyledRect {
             cursorDelegate: DTextCursor {
                 id: editCursor
 
-                color: textEdit.color
+                color: root.isError ? Style.error : Style.primary
                 x: textEdit.cursorRectangle.x
                 y: textEdit.cursorRectangle.y
                 height: textEdit.cursorRectangle.height
@@ -175,6 +183,7 @@ StyledRect {
         text: root.placeholderText
         font: textEdit.font
         color: placeholderColor
+        verticalAlignment: Text.AlignTop
         wrapMode: Text.WordWrap
         visible: root.placeholderVisible
     }

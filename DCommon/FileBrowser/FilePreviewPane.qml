@@ -38,23 +38,8 @@ Item {
     property var shownEntries: []
 
     readonly property var entry: shownEntries[0] ?? null
-    readonly property bool richAvailable: readsAllowed
-        && FileBrowserMetrics.richPreviewViewer.toString() !== ""
-        && typeof FileBrowserMetrics.richPreviewSupports === "function"
-        && entry !== null
-        && !entry.isDir
-        && !entry.unreadable
-        && !entry.symlinkBroken
-        && FileBrowserMetrics.richPreviewSupports(entry) === true
-    readonly property bool canExpand: readsAllowed
-        && typeof FileBrowserMetrics.previewExpandAction === "function"
-        && entry !== null
-        && !entry.isDir
-        && !entry.unreadable
-        && !entry.symlinkBroken
-        && (typeof FileBrowserMetrics.previewExpandSupports === "function"
-            ? FileBrowserMetrics.previewExpandSupports(entry) === true
-            : richAvailable)
+    readonly property bool richAvailable: readsAllowed && FileBrowserMetrics.richPreviewViewer.toString() !== "" && typeof FileBrowserMetrics.richPreviewSupports === "function" && entry !== null && !entry.isDir && !entry.unreadable && !entry.symlinkBroken && FileBrowserMetrics.richPreviewSupports(entry) === true
+    readonly property bool canExpand: readsAllowed && typeof FileBrowserMetrics.previewExpandAction === "function" && entry !== null && !entry.isDir && !entry.unreadable && !entry.symlinkBroken && (typeof FileBrowserMetrics.previewExpandSupports === "function" ? FileBrowserMetrics.previewExpandSupports(entry) === true : richAvailable)
     readonly property string viewer: {
         if (richAvailable)
             return "rich";
@@ -127,9 +112,7 @@ Item {
         settledViewer = viewer;
         current = true;
         const name = viewer === "rich" ? "" : (viewerSources[viewer] ?? "");
-        const source = viewer === "rich"
-            ? String(FileBrowserMetrics.richPreviewViewer)
-            : (name === "" ? "" : String(Qt.resolvedUrl(name)));
+        const source = viewer === "rich" ? String(FileBrowserMetrics.richPreviewViewer) : (name === "" ? "" : String(Qt.resolvedUrl(name)));
         if (String(viewerLoader.source) === source) {
             revision++;
             return;
@@ -343,9 +326,7 @@ Item {
                     iconName: pane.detailsExpanded ? "expand_more" : "info"
                     iconSize: Style.iconSizeSmall
                     iconColor: Style.surfaceVariantText
-                    tooltipText: pane.detailsExpanded
-                        ? I18n.tr("Hide details", "tooltip on button collapsing file metadata in the preview pane")
-                        : I18n.tr("Show details", "tooltip on button expanding file metadata in the preview pane")
+                    tooltipText: pane.detailsExpanded ? I18n.tr("Hide details", "tooltip on button collapsing file metadata in the preview pane") : I18n.tr("Show details", "tooltip on button expanding file metadata in the preview pane")
                     onClicked: pane.detailsExpanded = !pane.detailsExpanded
                 }
             }
@@ -437,7 +418,7 @@ Item {
             iconSize: Style.iconSizeSmall
             iconColor: Style.surfaceVariantText
             backgroundColor: pane.surfaceColor
-            tooltipText: I18n.tr("Hide preview", "tooltip on the button closing the preview drawer")
+            Accessible.name: I18n.tr("Hide preview", "tooltip on the button closing the preview drawer")
             onClicked: pane.closeRequested()
         }
     }

@@ -31,7 +31,11 @@ FocusScope {
     readonly property real contentHeight: scrollBody.implicitHeight
     readonly property real focusPadding: Style.focusRingOffset + Style.focusRingWidth
     readonly property real availableContentHeight: Math.max(0, scroll.height - focusPadding * 2)
-    readonly property real bodyTop: popout ? padding : header.y + header.height + contentSpacing
+    readonly property real bodyTop: {
+        if (popout || header.collapsed)
+            return padding;
+        return nativeWindow ? header.height : header.y + header.height + contentSpacing;
+    }
     readonly property bool active: embedded || opened || surface.opacity > 0
 
     signal accepted
@@ -224,7 +228,7 @@ FocusScope {
                 titleWeight: root.nativeWindow ? Style.fontWeightMedium : Style.fontWeight
                 wrapTitle: !root.nativeWindow
                 horizontalPadding: root.nativeWindow ? -1 : 0
-                verticalPadding: root.nativeWindow ? Style.windowInset : 0
+                verticalPadding: root.nativeWindow ? Style.windowChromeInset : 0
                 closeEnabled: root.closeEnabled
                 closeVisible: root.nativeWindow
                 onCloseRequested: root.rejected()

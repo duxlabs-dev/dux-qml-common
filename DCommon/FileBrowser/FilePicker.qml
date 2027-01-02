@@ -629,8 +629,6 @@ FocusScope {
                     fieldHeight: FileBrowserMetrics.controlSize
                     cornerRadius: Style.fullRadius(width, height)
                     backgroundColor: Style.chipSurface
-                    borderWidth: 0
-                    focusedBorderWidth: Math.max(Style.outlineWidthFocused, Style.focusRingWidth)
                     placeholderText: I18n.tr("Enter filename...", "file browser save filename input placeholder")
                     isError: text.trim() !== "" && !root.canAccept
                     onAccepted: root.acceptCurrent()
@@ -787,7 +785,7 @@ FocusScope {
             id: folderName
 
             width: parent.width
-            outlined: true
+            backgroundColor: Style.hostChipSurface
             labelText: I18n.tr("Folder name", "label of the name field in the new folder dialog")
         }
 

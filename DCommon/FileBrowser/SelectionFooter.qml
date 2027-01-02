@@ -48,7 +48,7 @@ Rectangle {
         iconName: "close"
         iconSize: Style.iconSizeSmall
         iconColor: Style.onSecondaryContainer
-        tooltipText: I18n.tr("Clear the selection", "tooltip on the button clearing the file selection")
+        Accessible.name: I18n.tr("Clear the selection", "tooltip on the button clearing the file selection")
         onClicked: footer.cleared()
     }
 }

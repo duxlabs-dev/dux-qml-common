@@ -1,5 +1,8 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Templates as T
 import qs.DCommon.Common
 
 FocusScope {
@@ -8,9 +11,10 @@ FocusScope {
     property int hour: 7
     property int minute: 0
     property bool is24Hour: false
+    // "dial" or "scroll". The keyboard button swaps either one for typed input and back
+    property string variant: "dial"
+    property string title: ""
     property bool inputMode: false
-    property string title: I18n.tr("Select time")
-    property string inputTitle: I18n.tr("Enter time")
     property real faceSize: Math.min(Style.clockFaceSize, height - chromeHeight)
 
     signal accepted(int hour, int minute)
@@ -25,6 +29,16 @@ FocusScope {
     property bool _dragging: false
     property string _digitBuffer: ""
 
+    readonly property bool scrolling: variant === "scroll" && !_inputMode
+    readonly property bool dialing: variant !== "scroll" && !_inputMode
+    readonly property Item hourField: dialing ? hourDigit : hourEditor.item
+    readonly property Item minuteField: dialing ? minuteDigit : minuteEditor.item
+    readonly property string timeError: _inputMode ? (hourEditor.item?.errorText || minuteEditor.item?.errorText || "") : ""
+    readonly property bool timeValid: !_inputMode || !!(hourEditor.item?.acceptable && minuteEditor.item?.acceptable)
+
+    Accessible.role: Accessible.Dialog
+    Accessible.name: title || I18n.tr("Select time")
+
     on_MinuteModeChanged: {
         _digitBuffer = "";
         digitBufferTimer.stop();
@@ -34,16 +48,15 @@ FocusScope {
         }
     }
 
-    readonly property real digitHeight: Style.iconButtonSize * 2
-    readonly property real chromeHeight: Style.spacingXL * 5 + Style.spacingL + Style.spacingXS + Style.spacingM + titleText.implicitHeight + digitHeight + actionRow.implicitHeight
-    readonly property real digitWidth: is24Hour ? digitHeight + Style.spacingL * 2 + Style.spacingXXS : digitHeight + Style.spacingL
+    readonly property real chromeHeight: Style.spacingM * 5 + Style.scrollFieldHeight + actionRow.implicitHeight + (title ? titleText.implicitHeight + Style.spacingM : 0)
+    readonly property real digitWidth: is24Hour && dialing ? Style.timeFieldWideWidth : Style.scrollFieldWidth
     readonly property real outerRingRadius: faceSize * Style.clockOuterRingRatio
     readonly property real innerRingRadius: faceSize * Style.clockInnerRingRatio
     readonly property real numberSize: Style.clockHandleSize
     readonly property bool isPm: _hour >= 12
     readonly property int displayHour: is24Hour ? _hour : ((_hour % 12) === 0 ? 12 : _hour % 12)
     readonly property real handAngle: _minuteMode ? _minute * 6 : (_hour % 12) * 30
-    readonly property real handLength: (!_minuteMode && is24Hour && (_hour === 0 || _hour > 12)) ? innerRingRadius : outerRingRadius
+    readonly property real handLength: (!_minuteMode && is24Hour && isPm) ? innerRingRadius : outerRingRadius
 
     function pad(v) {
         return (v < 10 ? "0" : "") + v;
@@ -54,19 +67,26 @@ FocusScope {
         _minute = Math.max(0, Math.min(59, minute));
         _minuteMode = false;
         _inputMode = inputMode;
-        _digitBuffer = "";
-        digitBufferTimer.stop();
+        clearTyped();
         _opened = true;
-        hourDigit.forceActiveFocus();
+        hourField.forceActiveFocus();
     }
 
-    function toggleInputMode() {
+    function toggleInputMode(focusReason) {
         _inputMode = !_inputMode;
-        (_minuteMode ? minuteDigit : hourDigit).forceActiveFocus(Qt.TabFocusReason);
+        (_minuteMode ? minuteField : hourField).forceActiveFocus(focusReason);
     }
 
     function close() {
+        clearTyped();
         _opened = false;
+    }
+
+    function confirm() {
+        if (!timeValid)
+            return;
+        accepted(_hour, _minute);
+        close();
     }
 
     function setPeriod(pm) {
@@ -74,15 +94,19 @@ FocusScope {
         _hour = pm ? base + 12 : base;
     }
 
-    function setDisplayHour(h12) {
-        _hour = h12 === 12 ? (isPm ? 12 : 0) : (isPm ? h12 + 12 : h12);
+    function setDisplayHour(value) {
+        if (is24Hour) {
+            _hour = value;
+            return;
+        }
+        _hour = value % 12 + (isPm ? 12 : 0);
     }
 
     function switchToMinutes() {
         advanceTimer.stop();
         _minuteMode = true;
-        if (hourDigit.activeFocus)
-            minuteDigit.forceActiveFocus(Qt.TabFocusReason);
+        if (hourField.activeFocus)
+            minuteField.forceActiveFocus(hourField.visualFocus ? Qt.TabFocusReason : Qt.OtherFocusReason);
     }
 
     function handleDigitInput(digit) {
@@ -171,13 +195,10 @@ FocusScope {
         handleDigitInput(digit);
     }
 
-    function selectHour(h) {
-        _hour = h;
-        advanceTimer.restart();
-    }
-
-    function selectMinute(m) {
-        _minute = m;
+    function clearTyped() {
+        _digitBuffer = "";
+        digitBufferTimer.stop();
+        advanceTimer.stop();
     }
 
     function angleFromPoint(x, y) {
@@ -203,12 +224,8 @@ FocusScope {
         const dist = distanceFromCenter(x, y);
         const threshold = (outerRingRadius + innerRingRadius) / 2;
         const step = Math.round(angle / 30) % 12;
-        if (!is24Hour) {
-            _hour = isPm ? (step === 0 ? 12 : step + 12) : (step === 0 ? 0 : step);
-            return;
-        }
-        const inner = dist < threshold;
-        _hour = inner ? (step === 0 ? 0 : step + 12) : (step === 0 ? 12 : step);
+        const afternoon = is24Hour ? dist < threshold : isPm;
+        _hour = afternoon ? step + 12 : step;
     }
 
     anchors.fill: parent
@@ -240,8 +257,7 @@ FocusScope {
             break;
         case Qt.Key_Return:
         case Qt.Key_Enter:
-            root.accepted(root._hour, root._minute);
-            root.close();
+            root.confirm();
             break;
         case Qt.Key_Up:
         case Qt.Key_Right:
@@ -271,6 +287,288 @@ FocusScope {
             return;
         }
         _hour = (_hour + direction + 24) % 24;
+    }
+
+    Component {
+        id: hourWheel
+
+        DScrollField {
+            from: root.is24Hour ? 0 : 1
+            to: root.is24Hour ? 23 : 12
+            value: root.displayHour
+            Accessible.name: I18n.tr("Hour")
+            KeyNavigation.backtab: okButton
+            onMoved: value => {
+                root.clearTyped();
+                root.setDisplayHour(value);
+            }
+            onActiveFocusChanged: {
+                if (activeFocus)
+                    root._minuteMode = false;
+            }
+        }
+    }
+
+    Component {
+        id: minuteWheel
+
+        DScrollField {
+            value: root._minute
+            Accessible.name: I18n.tr("Minute")
+            onMoved: value => {
+                root.clearTyped();
+                root._minute = value;
+            }
+            onActiveFocusChanged: {
+                if (activeFocus)
+                    root._minuteMode = true;
+            }
+        }
+    }
+
+    Component {
+        id: hourInput
+
+        TimeInput {
+            from: root.is24Hour ? 0 : 1
+            to: root.is24Hour ? 23 : 12
+            number: root.displayHour
+            Accessible.name: I18n.tr("Hour")
+            KeyNavigation.backtab: okButton
+            onTyped: value => root.setDisplayHour(value)
+            onCompleted: root.minuteField.forceActiveFocus(Qt.TabFocusReason)
+            onActiveFocusChanged: {
+                if (activeFocus)
+                    root._minuteMode = false;
+            }
+        }
+    }
+
+    Component {
+        id: minuteInput
+
+        TimeInput {
+            to: 59
+            number: root._minute
+            Accessible.name: I18n.tr("Minute")
+            onTyped: value => root._minute = value
+            onActiveFocusChanged: {
+                if (activeFocus)
+                    root._minuteMode = true;
+            }
+        }
+    }
+
+    component TimeInput: T.TextField {
+        id: input
+
+        property int from: 0
+        property int to: 59
+        property int number: 0
+        readonly property bool acceptable: inRange(text)
+        readonly property bool showError: !acceptable && (!activeFocus || text.length === maximumLength)
+
+        readonly property string errorText: showError ? Accessible.name + ": " + from + "–" + to : ""
+
+        signal typed(int value)
+        signal completed
+
+        function inRange(digits) {
+            return digits !== "" && Number(digits) >= from && Number(digits) <= to;
+        }
+
+        function restore() {
+            text = root.pad(number);
+        }
+
+        implicitWidth: root.digitWidth
+        implicitHeight: Style.scrollFieldHeight
+        Accessible.description: errorText
+        maximumLength: 2
+        validator: RegularExpressionValidator {
+            regularExpression: /\d*/
+        }
+        inputMethodHints: Qt.ImhDigitsOnly
+        horizontalAlignment: TextInput.AlignHCenter
+        verticalAlignment: TextInput.AlignVCenter
+        selectByMouse: true
+        font.pixelSize: Style.fontSizeDisplayLarge
+        font.family: Style.fontFamily
+        font.weight: Style.fontWeightMedium
+        selectionColor: Style.primary
+        selectedTextColor: Style.onPrimary
+        color: activeFocus && !showError ? Style.primary : Style.onSurface
+        Component.onCompleted: restore()
+        onNumberChanged: {
+            if (text !== "" && Number(text) === number)
+                return;
+            restore();
+            if (activeFocus)
+                selectAll();
+        }
+        onActiveFocusChanged: {
+            if (activeFocus) {
+                selectAll();
+                return;
+            }
+            if (text === "" || inRange(text))
+                restore();
+        }
+        onTextEdited: {
+            if (!inRange(text))
+                return;
+            const value = Number(text);
+            typed(value);
+            if (text.length === maximumLength || value * 10 > to)
+                completed();
+        }
+        Keys.onPressed: event => {
+            if (event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))
+                return;
+            switch (event.key) {
+            case Qt.Key_A:
+                root.setPeriod(false);
+                break;
+            case Qt.Key_P:
+                root.setPeriod(true);
+                break;
+            case Qt.Key_Left:
+                if (cursorPosition > 0 || selectedText !== "")
+                    return;
+                break;
+            case Qt.Key_Right:
+                if (cursorPosition < length || selectedText !== "")
+                    return;
+                break;
+            default:
+                return;
+            }
+            event.accepted = true;
+        }
+
+        cursorDelegate: DTextCursor {
+            x: input.cursorRectangle.x
+            y: input.cursorRectangle.y
+            height: input.cursorRectangle.height
+            color: input.showError ? Style.error : Style.primary
+            shown: input.cursorVisible
+        }
+
+        background: StyledRect {
+            radius: Style.cornerRadiusL
+            color: input.hovered ? Qt.tint(Style.chipSurface, Style.surfaceHover) : Style.chipSurface
+            border.width: input.activeFocus || input.showError ? Style.outlineWidthFocused : 0
+            border.color: input.showError ? Style.error : Style.primary
+        }
+    }
+
+    component TimeDigit: StyledButton {
+        id: digit
+
+        property bool selected: false
+        property int number: 0
+
+        signal picked
+
+        Accessible.description: root.pad(number)
+        Keys.forwardTo: [root]
+        Layout.preferredWidth: root.digitWidth
+        Layout.preferredHeight: Style.scrollFieldHeight
+        radius: Style.cornerRadiusL
+        color: Style.chipSurface
+        border.width: selected ? Style.outlineWidthFocused : 0
+        border.color: Style.primary
+        onClicked: picked()
+        onActiveFocusChanged: {
+            if (activeFocus)
+                picked();
+        }
+
+        NumericText {
+            anchors.centerIn: parent
+            text: root.pad(digit.number)
+            reserveText: "00"
+            font.pixelSize: Style.fontSizeDisplayLarge
+            font.weight: Style.fontWeightMedium
+            color: digit.selected ? Style.primary : Style.onSurface
+
+            Behavior on color {
+                enabled: !Style.reduceMotion
+                DColorAnim {
+                    duration: Style.expressiveDurations.expressiveEffects
+                    easing.bezierCurve: Style.expressiveCurves.expressiveEffects
+                }
+            }
+        }
+
+        StateLayer {
+            control: digit
+        }
+
+        FocusRing {
+            visible: digit.visualFocus
+        }
+    }
+
+    component PeriodButton: StyledButton {
+        id: period
+
+        required property bool pm
+        required property Item other
+
+        checkable: true
+        checked: root.isPm === pm
+        focusPolicy: activeFocus || checked ? Qt.StrongFocus : Qt.ClickFocus
+        Accessible.role: Accessible.RadioButton
+        Accessible.name: text
+        Layout.preferredWidth: (Style.scrollFieldHeight - Style.spacingS) / 2
+        Layout.preferredHeight: (Style.scrollFieldHeight - Style.spacingS) / 2
+        radius: checked || (down && Style.shapeMorph) || !Style.pillControls ? Style.cornerRadiusL : Style.fullRadius(width, height)
+        color: checked ? Style.primaryContainer : Style.chipSurface
+        onClicked: root.setPeriod(pm)
+        Keys.onPressed: event => {
+            switch (event.key) {
+            case Qt.Key_Left:
+            case Qt.Key_Right:
+            case Qt.Key_Up:
+            case Qt.Key_Down:
+                root.setPeriod(!pm);
+                other.forceActiveFocus(Qt.TabFocusReason);
+                event.accepted = true;
+            }
+        }
+
+        Behavior on radius {
+            enabled: !Style.reduceMotion
+            DAnim {
+                duration: Style.expressiveDurations.expressiveFastSpatial
+                easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
+            }
+        }
+
+        Behavior on color {
+            enabled: !Style.reduceMotion
+            DColorAnim {
+                duration: Style.expressiveDurations.expressiveEffects
+                easing.bezierCurve: Style.expressiveCurves.expressiveEffects
+            }
+        }
+
+        StyledText {
+            anchors.centerIn: parent
+            text: period.text
+            font.pixelSize: Style.fontSizeLarge
+            font.weight: period.checked ? Style.fontWeightBold : Style.fontWeightMedium
+            color: period.checked ? Style.onPrimaryContainer : Style.onSurfaceVariant
+        }
+
+        StateLayer {
+            control: period
+        }
+
+        FocusRing {
+            visible: period.visualFocus
+        }
     }
 
     Timer {
@@ -305,8 +603,8 @@ FocusScope {
     Rectangle {
         id: card
 
-        width: Math.max(root.faceSize, digitRow.implicitWidth) + Style.spacingXL * 3
-        height: cardColumn.implicitHeight + Style.spacingXL * 2
+        width: Math.max(root.dialing ? root.faceSize : 0, digitRow.implicitWidth) + Style.spacingM * 2
+        height: cardColumn.implicitHeight + Style.spacingM * 2
         anchors.centerIn: parent
         radius: Style.cornerRadiusXL
         color: Style.cardSurface
@@ -341,12 +639,18 @@ FocusScope {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.margins: Style.spacingXL
+            anchors.margins: Style.spacingM
             spacing: 0
 
             StyledText {
                 id: titleText
-                text: root._inputMode ? root.inputTitle : root.title
+
+                Layout.fillWidth: true
+                Layout.leftMargin: Style.spacingM
+                Layout.topMargin: Style.spacingXS
+                Layout.bottomMargin: Style.spacingS
+                visible: text !== ""
+                text: root.title
                 font.pixelSize: Style.fontSizeMedium
                 font.weight: Style.fontWeightMedium
                 color: Style.onSurfaceVariant
@@ -355,245 +659,103 @@ FocusScope {
             RowLayout {
                 id: digitRow
                 Layout.alignment: Qt.AlignHCenter
-                Layout.topMargin: Style.spacingL + Style.spacingXS
-                Layout.bottomMargin: root._inputMode ? hourCaption.implicitHeight + Style.spacingXS : 0
                 spacing: 0
 
-                StyledButton {
+                Loader {
+                    id: hourEditor
+
+                    active: !root.dialing && (root._opened || root.visible)
+                    visible: active
+                    sourceComponent: root._inputMode ? hourInput : hourWheel
+                }
+
+                TimeDigit {
                     id: hourDigit
 
-                    Keys.forwardTo: [root]
+                    visible: root.dialing
+                    selected: !root._minuteMode
+                    number: root.displayHour
                     Accessible.name: I18n.tr("Hour")
-                    Accessible.description: root.pad(root.displayHour)
-                    onClicked: root._minuteMode = false
-
-                    Layout.preferredWidth: root.digitWidth
-                    Layout.preferredHeight: root.digitHeight
-                    radius: Style.cornerRadiusS
-                    color: root._minuteMode ? Style.chipSurface : Style.primaryContainer
-                    border.width: root._inputMode && !root._minuteMode ? Style.outlineWidthFocused : 0
-                    border.color: Style.primary
                     KeyNavigation.backtab: okButton
-                    onActiveFocusChanged: {
-                        if (!activeFocus)
-                            return;
-                        root._minuteMode = false;
-                    }
-
-                    Behavior on color {
-                        DColorAnim {
-                            duration: Style.expressiveDurations.expressiveEffects
-                            easing.bezierCurve: Style.expressiveCurves.expressiveEffects
-                        }
-                    }
-
-                    NumericText {
-                        anchors.centerIn: parent
-                        text: root.pad(root.displayHour)
-                        reserveText: "00"
-                        font.pixelSize: Style.fontSizeDisplayLarge
-                        font.weight: Style.fontWeightMedium
-                        color: root._minuteMode ? Style.surfaceText : Style.onPrimaryContainer
-                    }
-
-                    StateLayer {
-                        control: hourDigit
-                        stateColor: Style.primary
-                    }
-
-                    StyledText {
-                        id: hourCaption
-                        anchors.top: parent.bottom
-                        anchors.topMargin: Style.spacingXS
-                        anchors.left: parent.left
-                        visible: root._inputMode
-                        text: I18n.tr("Hour")
-                        font.pixelSize: Style.fontSizeSmall
-                        color: Style.onSurfaceVariant
-                    }
-
-                    FocusRing {
-                        visible: hourDigit.visualFocus
-                    }
+                    onPicked: root._minuteMode = false
                 }
 
                 StyledText {
-                    Layout.preferredWidth: Style.spacingXL
+                    Layout.preferredWidth: Style.spacingL
                     Layout.fillHeight: true
                     text: ":"
+                    elide: Text.ElideNone
                     horizontalAlignment: Text.AlignHCenter
                     font.pixelSize: Style.fontSizeDisplayLarge
                     font.weight: Style.fontWeightMedium
-                    color: Style.surfaceText
+                    color: Style.onSurface
+                    Accessible.ignored: true
                 }
 
-                StyledButton {
+                Loader {
+                    id: minuteEditor
+
+                    active: hourEditor.active
+                    visible: active
+                    sourceComponent: root._inputMode ? minuteInput : minuteWheel
+                }
+
+                TimeDigit {
                     id: minuteDigit
 
-                    Keys.forwardTo: [root]
+                    visible: root.dialing
+                    selected: root._minuteMode
+                    number: root._minute
                     Accessible.name: I18n.tr("Minute")
-                    Accessible.description: root.pad(root._minute)
-                    onClicked: root._minuteMode = true
-
-                    Layout.preferredWidth: root.digitWidth
-                    Layout.preferredHeight: root.digitHeight
-                    radius: Style.cornerRadiusS
-                    color: root._minuteMode ? Style.primaryContainer : Style.chipSurface
-                    border.width: root._inputMode && root._minuteMode ? Style.outlineWidthFocused : 0
-                    border.color: Style.primary
-                    onActiveFocusChanged: {
-                        if (!activeFocus)
-                            return;
-                        root._minuteMode = true;
-                    }
-
-                    Behavior on color {
-                        DColorAnim {
-                            duration: Style.expressiveDurations.expressiveEffects
-                            easing.bezierCurve: Style.expressiveCurves.expressiveEffects
-                        }
-                    }
-
-                    NumericText {
-                        anchors.centerIn: parent
-                        text: root.pad(root._minute)
-                        reserveText: "00"
-                        font.pixelSize: Style.fontSizeDisplayLarge
-                        font.weight: Style.fontWeightMedium
-                        color: root._minuteMode ? Style.onPrimaryContainer : Style.surfaceText
-                    }
-
-                    StateLayer {
-                        control: minuteDigit
-                        stateColor: Style.primary
-                    }
-
-                    StyledText {
-                        anchors.top: parent.bottom
-                        anchors.topMargin: Style.spacingXS
-                        anchors.left: parent.left
-                        visible: root._inputMode
-                        text: I18n.tr("Minute")
-                        font.pixelSize: Style.fontSizeSmall
-                        color: Style.onSurfaceVariant
-                    }
-
-                    FocusRing {
-                        visible: minuteDigit.visualFocus
-                    }
+                    onPicked: root._minuteMode = true
                 }
 
-                Rectangle {
-                    id: periodColumn
-
-                    readonly property real innerRadius: radius - border.width
-
-                    Layout.leftMargin: Style.spacingM
-                    Layout.preferredWidth: Style.iconButtonSize + Style.spacingM
-                    Layout.preferredHeight: root.digitHeight
-                    radius: Style.cornerRadiusS
-                    color: "transparent"
-                    border.width: Style.outlineWidth
-                    border.color: Style.outline
+                ColumnLayout {
+                    Layout.leftMargin: Style.spacingS
+                    spacing: Style.spacingS
                     visible: !root.is24Hour
 
-                    Column {
-                        anchors.fill: parent
-                        anchors.margins: periodColumn.border.width
+                    PeriodButton {
+                        id: amItem
 
-                        StyledButton {
-                            id: amItem
+                        pm: false
+                        other: pmItem
+                        text: I18n.tr("AM")
+                    }
 
-                            checkable: true
-                            checked: !root.isPm
-                            Accessible.role: Accessible.RadioButton
-                            Accessible.name: I18n.tr("AM")
-                            onClicked: root.setPeriod(false)
+                    PeriodButton {
+                        id: pmItem
 
-                            width: parent.width
-                            height: Math.floor((parent.height - periodDivider.height) / 2)
-                            topLeftRadius: periodColumn.innerRadius
-                            topRightRadius: periodColumn.innerRadius
-                            bottomLeftRadius: 0
-                            bottomRightRadius: 0
-                            color: root.isPm ? "transparent" : Style.tertiaryContainer
-                            StyledText {
-                                anchors.centerIn: parent
-                                text: I18n.tr("AM")
-                                font.pixelSize: Style.fontSizeSmall
-                                font.weight: Style.fontWeightMedium
-                                color: root.isPm ? Style.onSurfaceVariant : Style.onTertiaryContainer
-                            }
-
-                            StateLayer {
-                                control: amItem
-                            }
-
-                            FocusRing {
-                                visible: amItem.visualFocus
-                            }
-                        }
-
-                        Rectangle {
-                            id: periodDivider
-
-                            width: parent.width
-                            height: periodColumn.border.width
-                            color: periodColumn.border.color
-                        }
-
-                        StyledButton {
-                            id: pmItem
-
-                            checkable: true
-                            checked: root.isPm
-                            Accessible.role: Accessible.RadioButton
-                            Accessible.name: I18n.tr("PM")
-                            onClicked: root.setPeriod(true)
-
-                            width: parent.width
-                            height: parent.height - amItem.height - periodDivider.height
-                            topLeftRadius: 0
-                            topRightRadius: 0
-                            bottomLeftRadius: periodColumn.innerRadius
-                            bottomRightRadius: periodColumn.innerRadius
-                            color: root.isPm ? Style.tertiaryContainer : "transparent"
-                            StyledText {
-                                anchors.centerIn: parent
-                                text: I18n.tr("PM")
-                                font.pixelSize: Style.fontSizeSmall
-                                font.weight: Style.fontWeightMedium
-                                color: root.isPm ? Style.onTertiaryContainer : Style.onSurfaceVariant
-                            }
-
-                            StateLayer {
-                                control: pmItem
-                            }
-
-                            FocusRing {
-                                visible: pmItem.visualFocus
-                                topLeftRadius: 0
-                                topRightRadius: 0
-                                bottomLeftRadius: parent.bottomLeftRadius + Style.focusRingWidth
-                                bottomRightRadius: parent.bottomRightRadius + Style.focusRingWidth
-                            }
-                        }
+                        pm: true
+                        other: amItem
+                        text: I18n.tr("PM")
                     }
                 }
+            }
+
+            StyledText {
+                Layout.fillWidth: true
+                Layout.leftMargin: Style.spacingM
+                Layout.topMargin: Style.spacingXS
+                visible: text !== ""
+                text: root.timeError
+                font.pixelSize: Style.fontSizeSmall
+                color: Style.error
             }
 
             Rectangle {
                 id: face
 
                 Layout.alignment: Qt.AlignHCenter
-                Layout.topMargin: Style.spacingXL + Style.spacingM
+                Layout.topMargin: Style.spacingM
                 Layout.preferredWidth: root.faceSize
                 Layout.preferredHeight: root.faceSize
-                visible: !root._inputMode
+                visible: root.dialing
                 radius: width / 2
                 color: Style.chipSurface
 
                 Behavior on color {
+                    enabled: !Style.reduceMotion
                     DColorAnim {
                         duration: Style.expressiveDurations.expressiveEffects
                         easing.bezierCurve: Style.expressiveCurves.expressiveEffects
@@ -665,14 +827,22 @@ FocusScope {
                 }
 
                 Repeater {
-                    model: root._minuteMode ? 12 : (root.is24Hour ? 24 : 12)
+                    model: root.is24Hour && !root._minuteMode ? 24 : 12
 
                     Item {
+                        id: mark
+
                         required property int index
                         readonly property bool innerRing: !root._minuteMode && root.is24Hour && index >= 12
                         readonly property int step: index % 12
-                        readonly property int value: root._minuteMode ? step * 5 : (innerRing ? (step === 0 ? 0 : step + 12) : (step === 0 ? 12 : step))
-                        readonly property bool selected: root._minuteMode ? (root._minute === value) : (root.is24Hour ? root._hour === value : (root._hour % 12) === (value % 12))
+                        readonly property int value: {
+                            if (root._minuteMode)
+                                return step * 5;
+                            if (root.is24Hour)
+                                return index;
+                            return step === 0 ? 12 : step;
+                        }
+                        readonly property bool selected: value === (root._minuteMode ? root._minute : root.displayHour)
                         readonly property real ringRadius: innerRing ? root.innerRingRadius : root.outerRingRadius
                         readonly property real angle: (step * 30 - 90) * Math.PI / 180
                         readonly property real knobDistance: 2 * ringRadius * Math.sin(Math.abs(((root.handAngle - step * 30) % 360 + 540) % 360 - 180) * Math.PI / 360)
@@ -696,11 +866,11 @@ FocusScope {
                         NumericText {
                             id: label
                             anchors.centerIn: parent
-                            text: root._minuteMode || parent.innerRing ? root.pad(parent.value) : parent.value
+                            text: root._minuteMode || root.is24Hour ? root.pad(mark.value) : mark.value
                             reserveText: "00"
-                            font.pixelSize: parent.innerRing ? Style.fontSizeSmall : Style.fontSizeMedium
-                            font.weight: parent.selected ? Style.fontWeightBold : Style.fontWeightMedium
-                            color: parent.selected ? Style.onPrimary : Style.surfaceText
+                            font.pixelSize: mark.innerRing ? Style.fontSizeSmall : Style.fontSizeMedium
+                            font.weight: mark.selected ? Style.fontWeightBold : Style.fontWeightMedium
+                            color: mark.selected ? Style.onPrimary : Style.surfaceText
                         }
                     }
                 }
@@ -768,14 +938,24 @@ FocusScope {
             RowLayout {
                 id: actionRow
                 Layout.fillWidth: true
-                Layout.topMargin: Style.spacingXL
+                Layout.topMargin: root.dialing ? Style.spacingM : Style.spacingS
                 spacing: Style.spacingS
 
                 DIconButton {
-                    iconName: root._inputMode ? "schedule" : "keyboard"
-                    tooltipText: root._inputMode ? I18n.tr("Switch to clock", "time picker input mode toggle") : I18n.tr("Switch to text input", "time picker input mode toggle")
+                    iconName: {
+                        if (!root._inputMode)
+                            return "keyboard";
+                        return root.variant === "scroll" ? "swipe_vertical" : "schedule";
+                    }
+                    tooltipText: {
+                        if (!root._inputMode)
+                            return I18n.tr("Switch to text input", "time picker input mode toggle");
+                        if (root.variant === "scroll")
+                            return I18n.tr("Switch to scrolling", "time picker input mode toggle");
+                        return I18n.tr("Switch to clock", "time picker input mode toggle");
+                    }
                     Accessible.name: tooltipText
-                    onClicked: root.toggleInputMode()
+                    onClicked: root.toggleInputMode(visualFocus ? Qt.TabFocusReason : Qt.OtherFocusReason)
                 }
 
                 Item {
@@ -795,12 +975,10 @@ FocusScope {
                     id: okButton
 
                     text: I18n.tr("OK")
-                    KeyNavigation.tab: hourDigit
+                    KeyNavigation.tab: root.hourField
                     variant: "text"
-                    onClicked: {
-                        root.accepted(root._hour, root._minute);
-                        root.close();
-                    }
+                    enabled: root.timeValid
+                    onClicked: root.confirm()
                 }
             }
         }

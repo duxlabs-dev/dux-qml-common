@@ -22,7 +22,7 @@ Popup {
     readonly property color containerColor: Style.chipSurface
     readonly property real cornerRadius: Math.min(anchorItem?.radius ?? Style.cornerRadiusL, height / 2)
     readonly property real borderWidth: anchorItem?.border.width ?? 0
-    readonly property real seam: Math.ceil(anchorItem?.focusedBorderWidth ?? 0)
+    readonly property real seam: Math.ceil(borderWidth)
     readonly property real seamOverlap: Style.outlineWidth
     readonly property real anchorWidth: anchorItem?.width ?? 0
     readonly property real overhangLeft: Math.min(cornerRadius, Math.max(0, -x))
@@ -241,6 +241,8 @@ Popup {
                     radius: Style.cornerRadiusS
                     color: "transparent"
                     focusPolicy: Qt.NoFocus
+                    Accessible.name: modelData.name
+                    Accessible.description: modelData.hint
                     onClicked: root.chosen(modelData)
 
                     StateLayer {

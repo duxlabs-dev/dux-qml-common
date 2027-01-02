@@ -141,6 +141,7 @@ Item {
         DSearchField {
             id: locationInput
 
+            backgroundColor: Style.controlSurface
             width: parent.width
             height: parent.height
             placeholderText: root.placeholderText

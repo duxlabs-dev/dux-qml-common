@@ -6,6 +6,7 @@ Item {
     id: root
 
     property string text: ""
+    property string description: ""
     property alias actions: actionsRow.data
     property bool collapsible: false
     property bool expanded: true
@@ -20,6 +21,7 @@ Item {
     }
     Accessible.role: collapsible ? Accessible.Button : Accessible.StaticText
     Accessible.name: text
+    Accessible.description: description
     Accessible.onPressAction: {
         if (collapsible && enabled)
             toggleRequested();
@@ -48,7 +50,16 @@ Item {
     signal toggleRequested
 
     width: parent?.width ?? 0
-    height: Math.max(label.implicitHeight, collapsible ? caret.height : 0) + topGap + bottomGap
+    readonly property real descriptionTop: text === "" ? 0 : label.implicitHeight + Style.spacingXS
+    readonly property real textHeight: description !== "" ? descriptionTop + descriptionText.height : label.implicitHeight
+    readonly property real headerHeight: {
+        if (text === "" && description === "")
+            return 0;
+        return Math.max(textHeight, collapsible ? caret.height : 0, description !== "" ? actionsRow.height : 0);
+    }
+    readonly property real textTop: topGap + (headerHeight - textHeight) / 2
+
+    height: topGap + headerHeight + bottomGap
 
     StyledText {
         id: label
@@ -56,8 +67,8 @@ Item {
         anchors.leftMargin: Style.spacingS
         anchors.right: actionsRow.left
         anchors.rightMargin: Style.spacingS
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.verticalCenterOffset: (root.topGap - root.bottomGap) / 2
+        y: root.textTop
+        visible: root.text !== ""
         text: root.text
         font.pixelSize: Style.fontSizeMedium
         font.weight: Style.fontWeightMedium
@@ -66,11 +77,26 @@ Item {
         horizontalAlignment: Text.AlignLeft
     }
 
+    StyledText {
+        id: descriptionText
+        anchors.left: parent.left
+        anchors.right: actionsRow.left
+        anchors.leftMargin: Style.spacingS
+        anchors.rightMargin: actionsRow.width > 0 ? Style.spacingS : 0
+        y: root.textTop + root.descriptionTop
+        visible: root.description !== ""
+        text: root.description
+        font.pixelSize: Style.fontSizeSmall
+        color: Style.onSurfaceVariant
+        wrapMode: Text.Wrap
+        horizontalAlignment: Text.AlignLeft
+    }
+
     Row {
         id: actionsRow
         anchors.right: root.collapsible ? caret.left : parent.right
         anchors.rightMargin: Style.spacingS
-        anchors.verticalCenter: label.verticalCenter
+        y: root.topGap + (root.headerHeight - height) / 2
         spacing: Style.spacingXS
     }
 
@@ -78,7 +104,7 @@ Item {
         id: caret
         anchors.right: parent.right
         anchors.rightMargin: Style.spacingS
-        anchors.verticalCenter: label.verticalCenter
+        y: root.topGap + (root.headerHeight - height) / 2
         name: "expand_more"
         size: Style.iconSize
         color: Style.surfaceVariantText

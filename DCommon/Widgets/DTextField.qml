@@ -2,8 +2,16 @@ import QtQuick
 import QtQuick.Templates as T
 import qs.DCommon.Common
 
-StyledRect {
+Item {
     id: root
+
+    property alias color: container.color
+    property alias border: container.border
+    property alias radius: container.radius
+    property alias topLeftRadius: container.topLeftRadius
+    property alias topRightRadius: container.topRightRadius
+    property alias bottomLeftRadius: container.bottomLeftRadius
+    property alias bottomRightRadius: container.bottomRightRadius
 
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
@@ -23,9 +31,14 @@ StyledRect {
     property string placeholderText: ""
     property string labelText: ""
     property bool alwaysFloatLabel: false
+    property real labelScaleLimit: 1
+    readonly property real labelFitScale: Math.min(1, textInput.width / Math.max(1, labelGlyph.implicitWidth))
     property bool outlined: false
+    // The row around it draws the container, and supporting text moves inside
+    property bool embedded: false
     property bool isError: false
     property string supportingText: ""
+    property string errorText: ""
     property alias readOnly: textInput.readOnly
     property alias font: textInput.font
     property alias textColor: textInput.color
@@ -35,7 +48,7 @@ StyledRect {
     property string leftIconName: ""
     property int leftIconSize: Style.iconSize
     property color leftIconColor: Style.onSurfaceVariant
-    property color leftIconFocusedColor: Style.primary
+    property color leftIconFocusedColor: expressive ? Style.primary : leftIconColor
     property Component leadingContent: null
     property bool showClearButton: false
     property bool showPasswordToggle: false
@@ -46,16 +59,24 @@ StyledRect {
     readonly property bool composing: textInput.inputMethodComposing || imeSink.inputMethodComposing
     readonly property string preeditText: imeShielded ? imeSink.preeditText : textInput.preeditText
     property bool usePopupTransparency: !Style.isFloatingWindow(root)
-    property color backgroundColor: Style.chipSurface
-    property color focusedBorderColor: expressive ? Style.focusRingColor : Style.primary
-    property color normalBorderColor: expressive ? Style.outlineMedium : outlined ? Style.outline : Style.outlineVariant
+    property color backgroundColor: Style.controlSurface
+    property color focusedBorderColor: expressive ? Style.focusRingColor : normalBorderColor
+    property color normalBorderColor: expressive ? Style.outlineMedium : Style.outlineVariant
     property color placeholderColor: Style.onSurfaceVariant
     property bool hidePlaceholderOnFocus: true
-    property real borderWidth: expressive ? Style.layerOutlineWidth : Style.outlineWidth
-    property real focusedBorderWidth: expressive ? (Style.focusRingWidth > 0 ? Math.max(Style.outlineWidth, Style.focusRingWidth) : Style.layerOutlineWidth) : Style.outlineWidthFocused
-    property real cornerRadius: expressive ? Style.cornerRadiusXL : Style.cornerRadiusXS
+    property real borderWidth: {
+        if (expressive)
+            return Style.layerOutlineWidth;
+        return outlined ? Style.outlineWidth : 0;
+    }
+    property real focusedBorderWidth: {
+        if (!expressive)
+            return borderWidth;
+        return Style.focusRingWidth > 0 ? Math.max(Style.outlineWidth, Style.focusRingWidth) : Style.layerOutlineWidth;
+    }
+    property real cornerRadius: expressive ? Style.cornerRadiusXL : Style.cornerRadiusL
     property real controlHeight: expressive ? Style.buttonHeightM : Style.iconButtonSize
-    property real fieldHeight: Style.fieldHeight
+    property real fieldHeight: labelled ? Style.fieldHeightLarge : Style.fieldHeight
     property bool expressive: false
     property bool morph: false
     property bool busy: false
@@ -71,15 +92,16 @@ StyledRect {
     readonly property int settleDuration: Style.reduceMotion ? 0 : Style.expressiveDurations.expressiveDefaultSpatial
     readonly property int effectsDuration: Style.reduceMotion ? 0 : Style.expressiveDurations.expressiveEffects
 
-    readonly property real accessorySize: outlined ? Math.min(controlHeight, Style.fieldHeightLarge) : Style.buttonHeightXS
-    readonly property real contentPadding: outlined ? Style.spacingL : Style.spacingM
+    readonly property bool labelled: labelText !== "" && !expressive
+    readonly property bool errorShown: isError && labelled && errorText !== ""
+    readonly property bool formField: outlined || labelled || embedded
+    readonly property real accessorySize: formField ? Math.min(controlHeight, Style.fieldHeightLarge) : Style.buttonHeightXS
+    property real contentPadding: formField ? Style.spacingL : Style.spacingM
     readonly property real leftPadding: {
         if (morphShown)
             return Style.spacingS + morphSize + Style.spacingM;
         if (leadingLoader.item)
             return contentPadding + leadingLoader.width + Style.spacingS;
-        if (outlined && leftIconName)
-            return accessorySize + Style.spacingXS;
         return contentPadding + (leftIconName ? leftIconSize + contentPadding : 0);
     }
     readonly property real rightPadding: {
@@ -147,37 +169,77 @@ StyledRect {
         shakeLoader.item.restart();
     }
 
-    readonly property real labelBandHeight: Math.round(Style.fontSizeSmall * 1.4) + Style.spacingXS * 2
-    readonly property bool labelFloated: root.alwaysFloatLabel || root.inputFocused || text.length > 0 || root.composing
+    readonly property real labelLineHeight: Math.max(Style.outlinedFieldLabelLineHeight, Math.ceil(Style.fontSizeSmall * 4 / 3))
+    readonly property bool labelFloated: root.alwaysFloatLabel || root.inputFocused || text.length > 0 || root.composing || root.errorShown
     readonly property real labelProgress: Math.max(0, Math.min(1, labelMotion.value))
-    readonly property real containerTop: outlined && labelText ? Style.outlinedFieldLabelLineHeight / 2 : 0
-    readonly property string shownPlaceholderText: expressive && labelText ? labelText : placeholderText
-    readonly property string shownSupportingText: supportingText || (expressive && labelText ? placeholderText : "")
-    readonly property real supportingHeight: shownSupportingText ? supportingLabel.implicitHeight + Style.spacingXS : 0
-    readonly property real containerHeight: height - containerTop - supportingHeight
-    readonly property bool placeholderVisible: textInput.text.length === 0 && !root.composing && (outlined ? (!labelText || labelFloated) : expressive || !hidePlaceholderOnFocus || !root.inputFocused)
-    readonly property color outlineTargetColor: !enabled ? Style.onSurface_12 : isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : root.inputFocused ? focusedBorderColor : fieldHover.hovered ? Style.onSurface : normalBorderColor
-    readonly property real outlineStrokeWidth: !enabled ? borderWidth : borderWidth + (focusedBorderWidth - borderWidth) * Math.max(0, Math.min(1, strokeMotion.value))
-    readonly property color labelTargetColor: !enabled ? Style.onSurface_38 : isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : root.inputFocused ? Style.primary : fieldHover.hovered ? Style.onSurface : Style.onSurfaceVariant
+    readonly property real labelTop: Math.max(0, (containerHeight - labelLineHeight - textInput.contentHeight) / 2)
+    readonly property string shownPlaceholderText: errorShown || (expressive && labelText) ? labelText : placeholderText
+    readonly property string shownSupportingText: {
+        if (isError && errorText && !labelled)
+            return errorText;
+        return supportingText || (expressive && labelText ? placeholderText : "");
+    }
+    readonly property real supportingGap: expressive ? Style.spacingXS : Style.spacingXXS
+    readonly property real supportingHeight: shownSupportingText ? supportingLabel.implicitHeight + supportingGap : 0
+    readonly property real containerHeight: height - supportingHeight
+    readonly property real supportingTop: {
+        if (!embedded)
+            return containerHeight + supportingGap;
+        const floatedTop = containerHeight + supportingGap - labelTop;
+        if (!labelled)
+            return floatedTop;
+        const restingTop = (containerHeight + labelLineHeight) / 2 + supportingGap;
+        return restingTop + (floatedTop - restingTop) * labelProgress;
+    }
+    readonly property real boxHeight: embedded ? height : containerHeight
+    readonly property real containerImplicitHeight: {
+        const inputHeight = textInput.contentHeight + topPadding + bottomPadding;
+        if (labelled)
+            return Math.max(controlHeight, fieldHeight, inputHeight + labelLineHeight);
+        if (embedded)
+            return Math.max(fieldHeight, inputHeight);
+        if (outlined)
+            return Math.max(controlHeight, inputHeight);
+        return expressive ? controlHeight : fieldHeight;
+    }
+    readonly property bool placeholderVisible: {
+        if (textInput.text.length > 0 || composing)
+            return false;
+        if (labelled)
+            return labelFloated;
+        return outlined || embedded || expressive || !hidePlaceholderOnFocus || !inputFocused;
+    }
+    readonly property bool errorIconVisible: isError && labelled && !showPasswordToggle && !showClearButton && !showAcceptButton && trailingContent === null && rightAccessoryWidth === 0
+    readonly property color accessoryColor: isError && formField ? Style.error : Style.onSurfaceVariant
+    readonly property color fillColor: {
+        if (outlined || embedded)
+            return Style.withAlpha(Style.surfaceText, 0);
+        if (!enabled && labelled)
+            return Style.onSurface_10;
+        return Style.foregroundColor(backgroundColor, !usePopupTransparency);
+    }
+    readonly property color hoveredFillColor: {
+        if (outlined || embedded)
+            return Style.surfaceHover;
+        return fillColor.a > 0 && !expressive ? Qt.tint(fillColor, Style.surfaceHover) : fillColor;
+    }
+    readonly property color containerColor: {
+        const base = fieldHover.hovered ? hoveredFillColor : fillColor;
+        if (!isError || outlined || morphShown)
+            return base;
+        return embedded || base.a === 0 ? Style.errorHover : Qt.tint(base, Style.errorHover);
+    }
 
     width: Style.fieldDefaultWidth
-    implicitHeight: outlined ? Math.max(controlHeight, textInput.contentHeight + topPadding + bottomPadding) + containerTop + supportingHeight : expressive ? controlHeight + supportingHeight : fieldHeight + (labelText ? labelBandHeight : 0)
+    implicitHeight: containerImplicitHeight + supportingHeight
     height: implicitHeight
-    radius: cornerRadius
-    color: outlined || expressive ? "transparent" : Style.foregroundColor(backgroundColor, !usePopupTransparency)
-    border.color: isError ? Style.error : root.inputFocused ? focusedBorderColor : normalBorderColor
-    border.width: outlined || expressive ? 0 : root.inputFocused || isError ? focusedBorderWidth : borderWidth
 
     Component.onCompleted: {
         labelMotion.snapTo(labelFloated ? 1 : 0);
-        strokeMotion.snapTo(root.inputFocused ? 1 : 0);
         placeholderMotion.snapTo(placeholderVisible ? 1 : 0);
     }
     onLabelFloatedChanged: labelMotion.retarget(labelFloated ? 1 : 0)
-    onInputFocusedChanged: {
-        strokeMotion.retarget(inputFocused ? 1 : 0);
-        focusStateChanged(inputFocused);
-    }
+    onInputFocusedChanged: focusStateChanged(inputFocused)
     onImeShieldedChanged: {
         if (imeShielded && textInput.activeFocus) {
             imeSink.forceActiveFocus();
@@ -195,23 +257,12 @@ StyledRect {
     transform: Translate {
         x: root.shakeOffset
     }
-    onEnabledChanged: {
-        if (!enabled)
-            strokeMotion.snapTo(0);
-    }
 
     SpringMotion {
         id: labelMotion
-        enabled: root.outlined
+        enabled: root.labelled
         stiffness: Style.springPreset("fastSpatial").stiffness
         damping: Style.springPreset("fastSpatial").damping
-    }
-
-    SpringMotion {
-        id: strokeMotion
-        enabled: root.outlined && root.enabled
-        stiffness: labelMotion.stiffness
-        damping: labelMotion.damping
     }
 
     HoverHandler {
@@ -220,113 +271,51 @@ StyledRect {
         cursorShape: Qt.IBeamCursor
     }
 
-    component FieldColor: QtObject {
-        id: colorMotion
-        property color target
-        property color startColor: target
-        property color endColor: target
-        readonly property color value: Style._blend(startColor, endColor, Math.max(0, Math.min(1, progress.value)))
-        onTargetChanged: {
-            startColor = value;
-            endColor = target;
-            progress.snapTo(0);
-            progress.retarget(1);
-        }
-        property SpringMotion progress: SpringMotion {
-            value: 1
-            enabled: root.outlined && root.enabled
-            stiffness: Style.springPreset("fastEffects").stiffness
-            damping: Style.springPreset("fastEffects").damping
-        }
-    }
+    StyledRect {
+        id: container
 
-    FieldColor {
-        id: outlinePaint
-        target: root.outlineTargetColor
-    }
-    FieldColor {
-        id: labelPaint
-        target: root.labelTargetColor
-    }
-    readonly property color outlineColor: outlinePaint.value
-    readonly property color labelColor: labelPaint.value
-    readonly property real cutoutCenter: fieldLabel.x + fieldLabel.width / 2
-    readonly property real cutoutHalfWidth: labelText ? (fieldLabel.width / 2 + Style.spacingXS) * labelProgress : 0
-    readonly property real cutoutStart: Math.max(0, cutoutCenter - cutoutHalfWidth)
-    readonly property real cutoutEnd: Math.min(width, cutoutCenter + cutoutHalfWidth)
-    readonly property real labelTop: fieldLabel.y + (fieldLabel.height - labelGlyph.height * fieldLabel.textScale) / 2
-    readonly property real cutoutBottom: containerTop + (labelText ? Math.max(0, containerTop + outlineStrokeWidth - labelTop) : 0)
+        readonly property bool errorStroke: root.isError && root.borderWidth > 0 && !root.morphShown
 
-    component FieldOutline: Rectangle {
-        x: -parent.x
-        y: root.containerTop - parent.y
         width: root.width
-        height: root.containerHeight
-        color: "transparent"
+        height: root.boxHeight
         radius: root.cornerRadius
-        border.color: root.outlineColor
-        border.width: root.outlineStrokeWidth
-        antialiasing: true
-    }
+        color: root.containerColor
+        border.color: {
+            if (!root.enabled && root.formField)
+                return Style.onSurface_10;
+            if (errorStroke)
+                return Style.error;
+            return root.inputFocused ? root.focusedBorderColor : root.normalBorderColor;
+        }
+        border.width: root.inputFocused ? root.focusedBorderWidth : root.borderWidth
 
-    Loader {
-        active: root.expressive
-        visible: active
-        width: root.width
-        height: root.containerHeight
-        sourceComponent: Rectangle {
-            readonly property bool errorOutline: root.isError && !root.morph
-
-            radius: root.cornerRadius
-            color: Style.foregroundColor(root.backgroundColor, !root.usePopupTransparency)
-            border.color: errorOutline ? Style.error : root.inputFocused ? root.focusedBorderColor : root.normalBorderColor
-            border.width: errorOutline ? Style.outlineWidth : root.inputFocused ? root.focusedBorderWidth : root.borderWidth
-
-            Behavior on border.color {
-                DColorAnim {
-                    duration: Style.expressiveDurations.expressiveEffects
-                    easing.bezierCurve: Style.expressiveCurves.expressiveEffects
-                }
-            }
-
-            Behavior on border.width {
-                DAnim {
-                    duration: Style.expressiveDurations.expressiveEffects
-                    easing.bezierCurve: Style.expressiveCurves.expressiveEffects
-                }
+        Behavior on color {
+            enabled: !Style.reduceMotion
+            DColorAnim {
+                duration: Style.expressiveDurations.expressiveFastEffects
+                easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
             }
         }
-    }
 
-    Item {
-        width: root.cutoutStart
-        height: root.cutoutBottom
-        clip: true
-        visible: root.outlined
-        FieldOutline {}
-    }
+        Behavior on border.color {
+            enabled: !Style.reduceMotion
+            DColorAnim {
+                duration: Style.expressiveDurations.expressiveEffects
+                easing.bezierCurve: Style.expressiveCurves.expressiveEffects
+            }
+        }
 
-    Item {
-        x: root.cutoutEnd
-        width: root.width - x
-        height: root.cutoutBottom
-        clip: true
-        visible: root.outlined
-        FieldOutline {}
-    }
-
-    Item {
-        y: root.cutoutBottom
-        width: root.width
-        height: Math.max(0, root.containerTop + root.containerHeight - y)
-        clip: true
-        visible: root.outlined
-        FieldOutline {}
+        Behavior on border.width {
+            DAnim {
+                duration: Style.expressiveDurations.expressiveEffects
+                easing.bezierCurve: Style.expressiveCurves.expressiveEffects
+            }
+        }
     }
 
     MouseArea {
         anchors.fill: parent
-        enabled: (root.outlined || root.expressive) && root.enabled
+        enabled: root.enabled
         onPressed: root.forceActiveFocus()
     }
 
@@ -403,11 +392,15 @@ StyledRect {
         id: leftIcon
 
         anchors.left: parent.left
-        anchors.leftMargin: root.outlined ? (root.accessorySize - root.leftIconSize) / 2 : root.contentPadding
-        anchors.verticalCenter: textInput.verticalCenter
+        anchors.leftMargin: root.contentPadding
+        y: (root.boxHeight - height) / 2
         name: leftIconName
         size: leftIconSize
-        color: root.outlined ? (root.enabled ? root.leftIconColor : Style.onSurface_38) : root.inputFocused ? leftIconFocusedColor : leftIconColor
+        color: {
+            if (root.formField && !root.enabled)
+                return Style.onSurface_38;
+            return root.inputFocused ? root.leftIconFocusedColor : root.leftIconColor;
+        }
         visible: leftIconName !== "" && !leadingLoader.item && !root.morphShown
     }
 
@@ -416,7 +409,7 @@ StyledRect {
 
         anchors.left: parent.left
         anchors.leftMargin: root.contentPadding
-        anchors.verticalCenter: textInput.verticalCenter
+        y: (root.boxHeight - height) / 2
         active: root.leadingContent !== null && !root.morphShown
         sourceComponent: root.leadingContent
     }
@@ -424,15 +417,16 @@ StyledRect {
     Item {
         id: fieldLabel
 
-        readonly property real textScale: root.outlined ? 1 + (Style.fontSizeSmall / labelGlyph.font.pixelSize - 1) * root.labelProgress : 1
+        readonly property real fitScale: Math.min(root.labelFitScale, root.labelScaleLimit)
+        readonly property real textScale: Math.min(fitScale, 1 + (Style.fontSizeSmall / labelGlyph.font.pixelSize - 1) * root.labelProgress)
+        readonly property real restTop: (root.containerHeight - height) / 2
 
         anchors.left: parent.left
-        anchors.leftMargin: root.outlined ? root.contentPadding + (root.leftPadding - root.contentPadding) * (1 - root.labelProgress) : root.leftPadding
-        y: root.outlined ? root.containerTop + (root.containerHeight / 2) * (1 - root.labelProgress) - height / 2 : Style.spacingXS
-        implicitWidth: labelGlyph.width * textScale
-        width: implicitWidth
-        height: root.outlined ? root.font.pixelSize + Style.spacingS + (Style.outlinedFieldLabelLineHeight - root.font.pixelSize - Style.spacingS) * root.labelProgress : Style.outlinedFieldLabelLineHeight
-        visible: root.labelText !== "" && !root.expressive
+        anchors.leftMargin: root.leftPadding
+        y: restTop + (root.labelTop - restTop) * root.labelProgress
+        width: labelGlyph.width * textScale
+        height: root.labelLineHeight
+        visible: root.labelled && !root.errorShown
 
         StyledText {
             id: labelGlyph
@@ -442,15 +436,42 @@ StyledRect {
             anchors.alignWhenCentered: false
             width: implicitWidth
             text: root.labelText
-            font.pixelSize: root.outlined ? root.font.pixelSize : Style.fontSizeSmall
+            font.pixelSize: root.font.pixelSize
             scale: fieldLabel.textScale
-            renderType: root.outlined && resolvedRenderType === Text.NativeRendering ? Text.QtRendering : resolvedRenderType
+            renderType: resolvedRenderType === Text.NativeRendering ? Text.QtRendering : resolvedRenderType
             transformOrigin: I18n.isRtl ? Item.Right : Item.Left
-            color: root.outlined ? root.labelColor : root.inputFocused ? Style.primary : Style.onSurfaceVariant
+            color: {
+                if (!root.enabled)
+                    return Style.onSurface_38;
+                return root.isError ? Style.error : Style.onSurfaceVariant;
+            }
             wrapMode: Text.NoWrap
             maximumLineCount: 1
             elide: Text.ElideNone
+
+            Behavior on color {
+                enabled: !Style.reduceMotion
+                DColorAnim {
+                    duration: Style.expressiveDurations.expressiveFastEffects
+                    easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
+                }
+            }
         }
+    }
+
+    StyledText {
+        anchors.left: textInput.left
+        anchors.right: textInput.right
+        y: root.labelTop
+        height: root.labelLineHeight
+        visible: root.errorShown
+        text: root.errorText
+        font.pixelSize: Style.fontSizeSmall
+        color: root.enabled ? Style.error : Style.onSurface_38
+        horizontalAlignment: Text.AlignLeft
+        verticalAlignment: Text.AlignVCenter
+        wrapMode: Text.NoWrap
+        elide: Text.ElideRight
     }
 
     TextInput {
@@ -491,13 +512,13 @@ StyledRect {
         anchors.right: rightButtonsRow.visible ? rightButtonsRow.left : parent.right
         anchors.rightMargin: rightButtonsRow.visible ? Style.spacingS : root.contentPadding + root.rightAccessoryWidth
         anchors.top: parent.top
-        anchors.topMargin: root.outlined ? root.containerTop + root.topPadding : root.labelText !== "" && !root.expressive ? root.labelBandHeight : root.topPadding
+        anchors.topMargin: root.labelled ? root.labelTop + root.labelLineHeight : root.topPadding
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: root.bottomPadding + (root.outlined || root.expressive ? root.supportingHeight : 0)
+        anchors.bottomMargin: root.supportingHeight + (root.labelled ? root.labelTop : root.bottomPadding)
         font.pixelSize: Style.fontSizeMedium
         font.family: Style.fontFamily
         font.weight: Style.fontWeight
-        color: root.outlined && !root.enabled ? Style.onSurface_38 : Style.surfaceText
+        color: root.formField && !root.enabled ? Style.onSurface_38 : Style.surfaceText
         selectionColor: Style.primary
         selectedTextColor: Style.onPrimary
         horizontalAlignment: TextInput.AlignLeft
@@ -509,11 +530,15 @@ StyledRect {
         activeFocusOnTab: root.enabled && !root.imeShielded
         cursorVisible: root.inputFocused
         Accessible.name: root.Accessible.name || root.labelText || root.placeholderText
-        Accessible.description: root.supportingText || root.Accessible.description
+        Accessible.description: (root.isError && root.errorText) || root.supportingText || root.Accessible.description
         cursorDelegate: DTextCursor {
             id: fieldCursor
 
-            color: root.outlined ? (root.isError ? Style.error : Style.primary) : textInput.color
+            color: {
+                if (root.expressive)
+                    return textInput.color;
+                return root.isError ? Style.error : Style.primary;
+            }
             x: textInput.cursorRectangle.x
             y: textInput.cursorRectangle.y
             height: textInput.cursorRectangle.height
@@ -578,10 +603,14 @@ StyledRect {
         id: rightButtonsRow
 
         anchors.right: parent.right
-        anchors.rightMargin: (root.outlined || root.expressive ? Style.spacingXS : Style.spacingS) + root.rightAccessoryWidth
-        anchors.verticalCenter: textInput.verticalCenter
-        spacing: root.outlined || root.expressive ? 0 : Style.spacingXS
-        visible: showPasswordToggle || (showClearButton && !readOnly && (text.length > 0 || composing)) || trailingContent !== null || showAcceptButton || (busy && expressive && !morph)
+        anchors.rightMargin: {
+            if (root.formField)
+                return root.contentPadding - (root.accessorySize - Style.iconSize) / 2 + root.rightAccessoryWidth;
+            return (root.expressive ? Style.spacingXS : Style.spacingS) + root.rightAccessoryWidth;
+        }
+        y: (root.boxHeight - height) / 2
+        spacing: root.formField || root.expressive ? 0 : Style.spacingXS
+        visible: showPasswordToggle || (showClearButton && !readOnly && (text.length > 0 || composing)) || trailingContent !== null || showAcceptButton || errorIconVisible || (busy && expressive && !morph)
 
         Loader {
             active: root.showPasswordToggle
@@ -593,8 +622,8 @@ StyledRect {
                 Accessible.name: root.passwordVisible ? I18n.tr("Hide password", "Accessible name for the password visibility button") : I18n.tr("Show password", "Accessible name for the password visibility button")
                 buttonSize: root.accessorySize
                 iconName: root.passwordVisible ? "visibility_off" : "visibility"
-                iconSize: root.outlined ? Style.iconSize : Style.iconSizeSmall
-                iconColor: root.outlined && root.isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : Style.onSurfaceVariant
+                iconSize: root.formField ? Style.iconSize : Style.iconSizeSmall
+                iconColor: root.accessoryColor
                 onClicked: root.passwordVisible = !root.passwordVisible
             }
         }
@@ -608,11 +637,27 @@ StyledRect {
                 Accessible.name: I18n.tr("Clear")
                 buttonSize: root.accessorySize
                 iconName: "close"
-                iconSize: root.outlined ? Style.iconSize : Style.iconSizeSmall
-                iconColor: root.outlined && root.isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : Style.onSurfaceVariant
+                iconSize: root.formField ? Style.iconSize : Style.iconSizeSmall
+                iconColor: root.accessoryColor
                 onClicked: {
                     root.cleared();
                     root.clear();
+                }
+            }
+        }
+
+        Loader {
+            active: root.errorIconVisible
+            visible: active
+            sourceComponent: Item {
+                width: root.accessorySize
+                height: root.accessorySize
+
+                DIcon {
+                    anchors.centerIn: parent
+                    name: "error"
+                    size: Style.iconSize
+                    color: Style.error
                 }
             }
         }
@@ -647,7 +692,7 @@ StyledRect {
                 Accessible.name: root.acceptButtonName
                 buttonSize: root.accessorySize
                 iconName: "keyboard_return"
-                iconSize: root.outlined ? Style.iconSize : Style.iconSizeSmall
+                iconSize: root.formField ? Style.iconSize : Style.iconSizeSmall
                 iconColor: Style.onSurfaceVariant
                 enabled: root.enabled
                 onClicked: root.accepted()
@@ -658,13 +703,17 @@ StyledRect {
     Item {
         anchors.fill: textInput
         visible: textInput.text.length === 0 && !root.composing && opacity > 0
-        opacity: root.outlined ? Math.max(0, Math.min(1, placeholderMotion.value)) : root.placeholderVisible ? 1 : 0
+        opacity: {
+            if (root.labelled)
+                return Math.max(0, Math.min(1, placeholderMotion.value));
+            return root.placeholderVisible ? 1 : 0;
+        }
 
         StyledText {
             anchors.fill: parent
             text: root.shownPlaceholderText
             font: textInput.font
-            color: root.outlined && !root.enabled ? Style.onSurface_38 : placeholderColor
+            color: root.formField && !root.enabled ? Style.onSurface_38 : placeholderColor
             horizontalAlignment: Text.AlignLeft
             verticalAlignment: textInput.verticalAlignment
             wrapMode: Text.NoWrap
@@ -676,22 +725,27 @@ StyledRect {
     StyledText {
         id: supportingLabel
         anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.leftMargin: root.contentPadding
-        anchors.rightMargin: root.contentPadding
-        visible: (root.outlined || root.expressive) && root.shownSupportingText !== ""
+        anchors.right: root.embedded ? textInput.right : parent.right
+        anchors.leftMargin: root.embedded ? root.leftPadding : root.contentPadding
+        anchors.rightMargin: root.embedded ? 0 : root.contentPadding
+        y: root.supportingTop
+        visible: root.shownSupportingText !== ""
         text: root.shownSupportingText
+        horizontalAlignment: Text.AlignLeft
         font.pixelSize: Style.fontSizeSmall
         lineHeightMode: Text.FixedHeight
-        lineHeight: Style.outlinedFieldLabelLineHeight
-        color: !root.enabled ? Style.onSurface_38 : root.isError ? Style.error : Style.onSurfaceVariant
+        lineHeight: root.labelLineHeight
+        color: {
+            if (!root.enabled)
+                return Style.onSurface_38;
+            return root.isError && !root.errorShown ? Style.error : Style.onSurfaceVariant;
+        }
         wrapMode: Text.WordWrap
     }
 
     SpringMotion {
         id: placeholderMotion
-        enabled: root.outlined
+        enabled: root.labelled
         stiffness: Style.springPreset(root.placeholderVisible ? "slowEffects" : "fastEffects").stiffness
         damping: Style.springPreset(root.placeholderVisible ? "slowEffects" : "fastEffects").damping
     }
@@ -726,20 +780,6 @@ StyledRect {
                 easing.type: Easing.BezierSpline
                 easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
             }
-        }
-    }
-
-    Behavior on border.color {
-        DColorAnim {
-            duration: Style.expressiveDurations.expressiveEffects
-            easing.bezierCurve: Style.expressiveCurves.expressiveEffects
-        }
-    }
-
-    Behavior on border.width {
-        DAnim {
-            duration: Style.expressiveDurations.expressiveEffects
-            easing.bezierCurve: Style.expressiveCurves.expressiveEffects
         }
     }
 }

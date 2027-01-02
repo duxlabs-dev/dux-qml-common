@@ -41,12 +41,53 @@ Column {
             placeholderText: I18n.tr("Full name")
         }
 
+        DTextField {
+            width: Math.min(Theme.fieldDefaultWidth, root.width)
+            labelText: I18n.tr("Email")
+            leftIconName: "mail"
+            showClearButton: true
+        }
+
+        DTextField {
+            width: Math.min(Theme.fieldDefaultWidth, root.width)
+            labelText: I18n.tr("Port")
+            text: "99999"
+            isError: true
+            supportingText: I18n.tr("Must be below 65536")
+        }
+
+        DTextField {
+            width: Math.min(Theme.fieldDefaultWidth, root.width)
+            labelText: I18n.tr("Disabled")
+            text: "alice"
+            enabled: false
+        }
+
+        Column {
+            width: Math.min(Theme.fieldDefaultWidth, root.width)
+            spacing: Theme.spacingXXS
+
+            DTextField {
+                width: parent.width
+                labelText: I18n.tr("Street")
+                bottomLeftRadius: Theme.cornerRadiusXS
+                bottomRightRadius: Theme.cornerRadiusXS
+            }
+
+            DTextField {
+                width: parent.width
+                labelText: I18n.tr("City")
+                topLeftRadius: Theme.cornerRadiusXS
+                topRightRadius: Theme.cornerRadiusXS
+            }
+        }
+
         DOutlinedTextArea {
             width: Math.min(Theme.fieldDefaultWidth, root.width)
             label: I18n.tr("Notes")
             supportingText: I18n.tr("Shift+Enter adds a line")
             showPasteButton: true
-            pasteTooltip: I18n.tr("Paste")
+            pasteAccessibleName: I18n.tr("Paste")
         }
 
         DSearchField {
@@ -112,6 +153,29 @@ Column {
             options: [I18n.tr("Default"), I18n.tr("Custom")]
             currentValue: options[0]
             onValueChanged: value => currentValue = value
+        }
+    }
+
+    Section {
+        text: I18n.tr("Scroll fields")
+    }
+
+    Row {
+        spacing: Theme.spacingL
+
+        DScrollField {
+            id: hourScroll
+            to: 23
+            value: 9
+            Accessible.name: I18n.tr("Hour")
+            onMoved: next => hourScroll.value = next
+        }
+
+        DScrollField {
+            to: 9
+            minimumDigits: 1
+            enabled: false
+            Accessible.name: I18n.tr("Disabled")
         }
     }
 

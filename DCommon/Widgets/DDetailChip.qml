@@ -13,9 +13,7 @@ Rectangle {
     implicitWidth: content.implicitWidth + Style.spacingM * 2
     implicitHeight: Style.buttonHeightXS
     radius: Style.cornerRadiusS
-    color: Style.floatingWindowFieldColor
-    border.width: Style.outlineWidth
-    border.color: Style.floatingWindowFieldBorderColor
+    color: Style.controlSurface
     Accessible.role: Accessible.StaticText
     Accessible.name: label !== "" ? label + ": " + value : value
 

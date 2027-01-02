@@ -77,7 +77,7 @@ FocusScope {
     property bool addHorizontalPadding: false
     property string emptyText: ""
     property bool usePopupTransparency: !Style.isFloatingWindow(root)
-    property color backgroundColor: Style.chipSurface
+    property color backgroundColor: Style.controlSurface
     property color hoverBackgroundColor: Style._blend(backgroundColor, Style.onSurface, Style.stateLayerHover)
     property color menuBackgroundColor: usePopupTransparency ? Style.floatingSurface : Style.floatingWindowSurface
     property color normalBorderColor: Style.outlineVariant
@@ -118,7 +118,7 @@ FocusScope {
     }
 
     property int triggerHeight: Style.iconButtonSize
-    property real triggerRadius: Style.cornerRadiusXS
+    property real triggerRadius: Style.cornerRadiusL
     readonly property int menuItemHeight: Style.menuRowHeight
     readonly property int menuPadding: Style.menuPadding
     readonly property real menuItemRadius: Math.max(0, Style.windowRadius - menuPadding)
@@ -440,8 +440,6 @@ FocusScope {
             root.showDropdownMenu();
         }
 
-        readonly property bool active: root.menuVisible || visualFocus
-
         visible: root.showTrigger
         width: root.compactMode ? parent.width : (root.popupWidth === -1 ? undefined : (root.popupWidth > 0 ? root.popupWidth : root.dropdownWidth))
         height: root.triggerHeight
@@ -457,18 +455,10 @@ FocusScope {
                 return Style.onSurface_12;
             return lit ? root.hoverBackgroundColor : Style.foregroundColor(root.backgroundColor, !root.usePopupTransparency);
         }
-        border.color: !root.enabled || (!root.showLabel && !visualFocus) ? "transparent" : (active || dropdown.hovered ? root.focusedBorderColor : root.normalBorderColor)
-        border.width: active ? Style.outlineWidthFocused : Style.outlineWidth
+        border.color: root.focusedBorderColor
+        border.width: visualFocus ? Style.outlineWidthFocused : 0
 
         Behavior on color {
-            enabled: !Style.reduceMotion
-            DColorAnim {
-                duration: Style.expressiveDurations.expressiveEffects
-                easing.bezierCurve: Style.expressiveCurves.expressiveEffects
-            }
-        }
-
-        Behavior on border.color {
             enabled: !Style.reduceMotion
             DColorAnim {
                 duration: Style.expressiveDurations.expressiveEffects
@@ -753,9 +743,6 @@ FocusScope {
 
                                     placeholderText: I18n.tr("Search...")
                                     cornerRadius: root.menuItemRadius
-                                    backgroundColor: root.backgroundColor
-                                    normalBorderColor: root.normalBorderColor
-                                    focusedBorderColor: root.focusedBorderColor
                                     topPadding: Style.spacingS
                                     bottomPadding: Style.spacingS
                                     Component.onCompleted: text = root.searchQuery

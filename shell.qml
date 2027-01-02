@@ -262,7 +262,7 @@ ShellRoot {
                                 maximumWidth: parent.width
                                 expanded: splitSortMenu.menuVisible
                                 tooltipText: descending ? I18n.tr("Ascending") : I18n.tr("Descending")
-                                menuTooltipText: I18n.tr("Sort by")
+                                menuAccessibleName: I18n.tr("Sort by")
                                 onClicked: descending = !descending
                                 onMenuClicked: {
                                     splitSortMenu.currentValue = sortBy;
@@ -289,7 +289,7 @@ ShellRoot {
                                 variant: "tonal"
                                 maximumWidth: parent.width
                                 expanded: splitFilterMenu.menuVisible
-                                menuTooltipText: I18n.tr("Filter")
+                                menuAccessibleName: I18n.tr("Filter")
                                 onMenuClicked: {
                                     splitFilterMenu.currentValue = filter;
                                     splitFilterMenu.openDropdownMenu();
@@ -413,6 +413,31 @@ ShellRoot {
                         DFilterChips {
                             width: Math.min(340, gallery.width)
                             model: ["All", "Active", "Muted"]
+                        }
+
+                        DFilterChips {
+                            width: Math.min(340, gallery.width)
+                            multiSelect: true
+                            selectedValues: ["Photos"]
+                            model: [
+                                {
+                                    "label": "Photos",
+                                    "icon": "image"
+                                },
+                                {
+                                    "label": "Videos",
+                                    "icon": "movie"
+                                },
+                                {
+                                    "label": "Off",
+                                    "icon": "block",
+                                    "enabled": false
+                                }
+                            ]
+                            onSelectionToggled: (index, selected) => {
+                                const value = model[index].label;
+                                selectedValues = selected ? selectedValues.concat(value) : selectedValues.filter(entry => entry !== value);
+                            }
                         }
 
                         DTabBar {

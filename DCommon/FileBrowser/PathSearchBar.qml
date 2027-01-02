@@ -267,7 +267,7 @@ Item {
             iconSize: Style.iconSizeMedium
             iconColor: Style.surfaceText
             iconName: "search"
-            tooltipText: bar.placeholderText
+            Accessible.name: bar.placeholderText
             onClicked: bar.focusSearch()
         }
     }
@@ -283,9 +283,7 @@ Item {
         bottomLeftRadius: radius * (1 - flyout.attachment)
         bottomRightRadius: bottomLeftRadius
         color: Style._blend(Style.foregroundColor(backgroundColor, !usePopupTransparency), flyout.containerColor, flyout.attachment)
-        borderWidth: 0
         border.pixelAligned: false
-        focusedBorderWidth: Math.max(Style.outlineWidthFocused, Style.focusRingWidth)
         placeholderText: bar.placeholderText
         keyForwardTargets: [bar]
         Keys.onReturnPressed: event => event.accepted = true

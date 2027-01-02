@@ -76,8 +76,6 @@ FocusScope {
         id: singleEditor
 
         DTextField {
-            id: singleField
-
             function begin() {
                 text = field.name;
                 forceActiveFocus();
@@ -87,7 +85,9 @@ FocusScope {
             implicitHeight: Style.buttonHeightXXS
             topPadding: 0
             bottomPadding: 0
-            outlined: true
+            cornerRadius: Style.cornerRadiusS
+            borderWidth: Style.outlineWidth
+            usePopupTransparency: false
             isError: text !== "" && !field.valid
             onAccepted: field.commit()
             Keys.onEscapePressed: event => {
@@ -98,13 +98,6 @@ FocusScope {
             Keys.onEnterPressed: event => event.accepted = true
             // Keys the field leaves unhandled, like an arrow at the end of the text, must not reach the file view
             Keys.onPressed: event => event.accepted = true
-
-            Rectangle {
-                anchors.fill: parent
-                z: -1
-                radius: singleField.cornerRadius
-                color: Style.chipSurface
-            }
         }
     }
 
@@ -127,6 +120,7 @@ FocusScope {
             bottomPadding: Style.spacingXS
             horizontalPadding: Style.spacingS
             cornerRadius: Style.cornerRadiusS
+            borderWidth: Style.outlineWidth
             usePopupTransparency: false
             isError: text !== "" && !field.valid
             font.pixelSize: FileBrowserSettings.fileNamePixelSize

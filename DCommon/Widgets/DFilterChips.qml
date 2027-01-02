@@ -10,7 +10,7 @@ Flow {
     property var selectedValues: []
     property int chipHeight: Style.buttonHeightXS
     property int chipPadding: Style.spacingL
-    property real chipRadius: Style.cornerRadiusS
+    property real chipRadius: Style.cornerRadiusM
     property bool showCheck: true
     property bool showCounts: true
     property int chipFocusPolicy: -1
@@ -60,105 +60,45 @@ Flow {
         id: chipRepeater
         model: root.model
 
-        StyledButton {
+        DFilterChip {
             id: chip
             required property var modelData
             required property int index
 
-            property var value: typeof modelData === "string" ? modelData : (modelData.value !== undefined ? modelData.value : (modelData.label || ""))
-            enabled: typeof modelData !== "object" || modelData.enabled !== false
-            focusPolicy: root.chipFocusPolicy >= 0 ? root.chipFocusPolicy : (activeFocus || root.multiSelect || index === root.focusIndex ? Qt.StrongFocus : Qt.ClickFocus)
-            Accessible.role: opensMenu ? Accessible.ButtonMenu : root.multiSelect ? Accessible.CheckBox : Accessible.RadioButton
-            Accessible.name: caption
-            Accessible.description: tooltip
+            readonly property bool detailed: typeof modelData === "object"
+            readonly property string label: detailed ? (modelData.label || "") : modelData
+            readonly property bool opensMenu: detailed && modelData.opensMenu === true
+            readonly property int count: detailed ? (modelData.count || 0) : 0
+            property var value: detailed && modelData.value !== undefined ? modelData.value : label
+
+            text: label + (root.showCounts && count > 0 ? " (" + count + ")" : "")
+            iconName: detailed ? (modelData.icon || "") : ""
+            tooltip: detailed ? (modelData.tooltip || "") : ""
+            selected: root.multiSelect ? root.selectedValues.includes(value) : index === root.currentIndex
+            showCheck: root.showCheck
+            chipPadding: root.chipPadding
+            chipRadius: root.chipRadius
+            height: root.chipHeight
+            enabled: !detailed || modelData.enabled !== false
+            focusPolicy: {
+                if (root.chipFocusPolicy >= 0)
+                    return root.chipFocusPolicy;
+                return activeFocus || root.multiSelect || index === root.focusIndex ? Qt.StrongFocus : Qt.ClickFocus;
+            }
+            Accessible.role: {
+                if (opensMenu)
+                    return Accessible.ButtonMenu;
+                return root.multiSelect ? Accessible.CheckBox : Accessible.RadioButton;
+            }
             checkable: !opensMenu
             checked: selected
-            onClicked: activate()
-
-            function activate() {
-                if (!enabled)
-                    return;
+            onClicked: {
                 if (root.multiSelect) {
                     root.selectionToggled(index, !selected);
                     return;
                 }
                 root.currentIndex = index;
                 root.selectionChanged(index);
-            }
-
-            property bool selected: root.multiSelect ? root.selectedValues.includes(value) : (index === root.currentIndex)
-            property string label: typeof modelData === "string" ? modelData : (modelData.label || "")
-            property int count: typeof modelData === "object" ? (modelData.count || 0) : 0
-            property string tooltip: typeof modelData === "object" ? (modelData.tooltip || "") : ""
-            property string leadingIcon: typeof modelData === "object" ? (modelData.icon || "") : ""
-            property bool showCount: root.showCounts && count > 0
-            readonly property bool opensMenu: modelData.opensMenu === true
-            readonly property string caption: showCount ? `${label} (${count})` : label
-            readonly property color contentColor: !enabled ? Style.onSurface_38 : selected ? Style.onSecondaryContainer : Style.onSurfaceVariant
-
-            readonly property bool hasCheck: root.showCheck && selected
-            readonly property bool hasLeadingIcon: hasCheck || leadingIcon !== ""
-            readonly property real leadingPadding: hasLeadingIcon ? root.chipPadding * 0.5 : root.chipPadding
-
-            width: contentRow.implicitWidth + leadingPadding + root.chipPadding
-            height: root.chipHeight
-            radius: root.chipRadius
-
-            Behavior on radius {
-                DAnim {
-                    duration: Style.expressiveDurations.expressiveEffects
-                    easing.bezierCurve: Style.expressiveCurves.expressiveEffects
-                }
-            }
-
-            color: selected ? (enabled ? Style.secondaryContainer : Style.onSurface_12) : "transparent"
-            border.width: selected ? 0 : Style.outlineWidth
-            border.color: enabled ? Style.outlineVariant : Style.onSurface_38
-
-            FocusRing {
-                visible: chip.visualFocus
-            }
-
-            Behavior on color {
-                DColorAnim {
-                    duration: Style.expressiveDurations.expressiveEffects
-                    easing.bezierCurve: Style.expressiveCurves.expressiveEffects
-                }
-            }
-
-            StateLayer {
-                id: stateLayer
-                control: chip
-                disabled: !chip.enabled
-                stateColor: chip.contentColor
-                tooltipText: chip.tooltip || null
-                transitionDuration: Style.expressiveDurations.expressiveEffects
-                transitionCurve: Style.expressiveCurves.expressiveEffects
-            }
-
-            Row {
-                id: contentRow
-                anchors.left: parent.left
-                anchors.leftMargin: chip.leadingPadding
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: Style.spacingS
-
-                DIcon {
-                    name: chip.hasCheck ? "check" : chip.leadingIcon
-                    size: Style.chipIconSize
-                    anchors.verticalCenter: parent.verticalCenter
-                    color: chip.selected || !chip.enabled ? chip.contentColor : Style.primary
-                    filled: chip.selected && !chip.hasCheck
-                    visible: chip.hasLeadingIcon
-                }
-
-                StyledText {
-                    text: chip.caption
-                    font.pixelSize: Style.fontSizeSmall
-                    font.weight: Style.fontWeightMedium
-                    color: chip.contentColor
-                    anchors.verticalCenter: parent.verticalCenter
-                }
             }
         }
     }

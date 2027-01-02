@@ -581,6 +581,7 @@ Rectangle {
 
                         DActionButton {
                             iconName: "close"
+                            Accessible.name: I18n.tr("Close")
                             iconSize: Style.iconSize - 4
                             iconColor: Style.surfaceText
                             onClicked: root.hide()

@@ -15,7 +15,8 @@ Item {
     property bool wrapText: true
     property real maximumWidth: Infinity
     property string tooltipText: ""
-    property string menuTooltipText: text
+    property string menuTooltipText: ""
+    property string menuAccessibleName: menuTooltipText || text
     readonly property alias leadingButton: leading
     readonly property alias trailingButton: trailing
 
@@ -264,7 +265,7 @@ Item {
         isTrailing: true
         x: I18n.isRtl ? 0 : root.width - width
         width: root.trailingWidth
-        Accessible.name: root.menuTooltipText
+        Accessible.name: root.menuAccessibleName
         Accessible.checkable: true
         Accessible.checked: root.expanded
         onClicked: root.menuClicked()

@@ -12,6 +12,8 @@ Rectangle {
     property string currentIcon: ""
     property string iconType: "icon"
 
+    property color backgroundColor: Style.controlSurface
+
     signal iconSelected(string iconName, string iconType)
 
     readonly property real windowWidth: root.Window.window?.width ?? Infinity
@@ -20,11 +22,12 @@ Rectangle {
     readonly property string query: searchField.text.trim().toLowerCase().replace(/\s+/g, "_")
 
     width: Math.min(240, windowWidth - Style.spacingL * 2)
-    height: Style.buttonHeightS
-    radius: Style.pillControls ? Style.fullRadius(width, height) : Style.cornerRadiusL
-    color: triggerArea.containsMouse ? Style._blend(Style.chipSurface, Style.onSurface, Style.stateLayerHover) : Style.chipSurface
-    border.color: iconPopup.visible ? Style.primary : Style.outlineVariant
-    border.width: Style.outlineWidth
+    height: Style.iconButtonSize
+    radius: Style.cornerRadiusL
+    color: triggerArea.containsMouse || iconPopup.visible ? Style._blend(backgroundColor, Style.onSurface, Style.stateLayerHover) : backgroundColor
+    Accessible.role: Accessible.Button
+    Accessible.name: currentLabel
+    Accessible.onPressAction: triggerArea.clicked(null)
 
     Behavior on color {
         ColorAnimation {
@@ -104,7 +107,7 @@ Rectangle {
     Rectangle {
         id: avatar
 
-        readonly property real inset: Style.spacingXS + Style.outlineWidth
+        readonly property real inset: Style.spacingXS
 
         anchors.left: parent.left
         anchors.leftMargin: inset
@@ -130,20 +133,20 @@ Rectangle {
         anchors.rightMargin: Style.spacingS
         anchors.verticalCenter: parent.verticalCenter
         text: root.currentLabel
-        font.pixelSize: Style.fontSizeSmall
-        font.weight: Style.fontWeightMedium
-        color: root.currentIcon ? Style.surfaceText : Style.outline
+        font.pixelSize: Style.fontSizeMedium
+        color: root.currentIcon ? Style.surfaceText : Style.onSurfaceVariant
         elide: Text.ElideRight
     }
 
     DIcon {
         id: chevron
 
-        name: iconPopup.visible ? "expand_less" : "expand_more"
-        size: Style.iconSizeSmall
-        color: Style.outline
+        name: "arrow_drop_down"
+        size: Style.iconSize
+        color: Style.onSurfaceVariant
+        rotation: iconPopup.visible ? 180 : 0
         anchors.right: parent.right
-        anchors.rightMargin: Style.spacingM
+        anchors.rightMargin: Style.spacingS
         anchors.verticalCenter: parent.verticalCenter
     }
 
@@ -263,6 +266,11 @@ Rectangle {
 
                                             width: Style.buttonHeightS
                                             height: Style.buttonHeightS
+                                            Accessible.role: Accessible.RadioButton
+                                            Accessible.name: modelData.replace(/_/g, " ")
+                                            Accessible.checkable: true
+                                            Accessible.checked: selected
+                                            Accessible.onPressAction: iconMouseArea.clicked(null)
                                             radius: tile.selected && Style.shapeMorph ? tile.width / 2 : Style.cornerRadiusS
                                             color: tile.selected ? Style.primaryContainer : iconMouseArea.containsMouse ? Style.surfaceHover : Style.withAlpha(Style.surfaceHover, 0)
 

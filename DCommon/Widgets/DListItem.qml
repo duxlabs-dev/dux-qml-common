@@ -4,11 +4,6 @@ import qs.DCommon.Common
 StyledButton {
     id: root
 
-    // draws the row in while pressed and ripples on Enter
-    property bool pressFeedback: true
-    // set while a drag owns the press
-    property bool pressCancelled: false
-
     property bool isSelected: false
     property color surfaceColor: Style.foregroundColor(Style.cardSurface, Style.isFloatingWindow(root))
     property bool firstInGroup: true
@@ -25,6 +20,23 @@ StyledButton {
 
     function colorForRole(idleColor) {
         return !enabled ? Style.onSurface_38 : isSelected || (!externalHighlight && visualFocus) ? Style.onSelectedContainer : idleColor;
+    }
+
+    readonly property real stateRadius: {
+        if (!Style.shapeMorph)
+            return Style.groupedListInnerRadius;
+        if (isSelected || down || visualFocus || (externalHighlight && ListView.isCurrentItem))
+            return Style.groupedListOuterRadius;
+        return Style.groupedListInnerRadius;
+    }
+    property real joinedRadius: stateRadius
+
+    Behavior on joinedRadius {
+        enabled: root.visible && !root._pooled && !Style.reduceMotion
+        DAnim {
+            duration: Style.expressiveDurations.expressiveFastSpatial
+            easing.bezierCurve: Style.expressiveCurves.expressiveFastSpatial
+        }
     }
 
     signal contextMenuRequested(real mouseX, real mouseY)
@@ -47,7 +59,7 @@ StyledButton {
     color: externalHighlight ? "transparent" : isSelected || visualFocus ? Style.selectedContainer : root.surfaceColor
     border.width: externalHighlight ? 0 : Style.layerOutlineWidth
     border.color: Style.outlineMedium
-    radius: Style.groupedListInnerRadius
+    radius: joinedRadius
     topLeftRadius: firstInGroup ? Style.groupedListOuterRadius : radius
     topRightRadius: topLeftRadius
     bottomLeftRadius: lastInGroup ? Style.groupedListOuterRadius : radius
@@ -58,10 +70,10 @@ StyledButton {
         sourceComponent: Rectangle {
             parent: root.listView.contentItem
             z: -1
-            x: root.x + root.leftInset
-            y: root.y + root.topInset
-            width: root.width - root.leftInset - root.rightInset
-            height: root.height - root.topInset - root.bottomInset
+            x: root.x
+            y: root.y
+            width: root.width
+            height: root.height
             visible: root.visible && !root._pooled
             opacity: root.opacity
             color: root.surfaceColor
@@ -76,10 +88,6 @@ StyledButton {
 
     StateLayer {
         id: stateLayer
-        anchors.leftMargin: root.leftInset
-        anchors.rightMargin: root.rightInset
-        anchors.topMargin: root.topInset
-        anchors.bottomMargin: root.bottomInset
         control: root
         disabled: !root.enabled
         hovered: root.isHovered
@@ -95,8 +103,6 @@ StyledButton {
 
     DPressFeedback {
         control: root
-        active: root.pressFeedback
-        cancelled: root.pressCancelled
         rippleColor: root.contentColor
     }
 }
