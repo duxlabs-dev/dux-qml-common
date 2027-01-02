@@ -50,6 +50,7 @@ FileItemSurface {
     width: view?.rowWidth ?? view?.width ?? 0
     height: view?.rowHeight ?? FileBrowserMetrics.listRowHeight
     selected: view?.selection?.contains(path) ?? false
+    rangePreview: view?.selection?.inPreview(index) ?? false
     cursor: view?.selection?.showsCursor(path) ?? false
     cut: view?.cutSet?.[path] === true
     renaming: (view?.renamingPath ?? "") === path

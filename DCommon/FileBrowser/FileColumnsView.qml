@@ -526,6 +526,14 @@ Item {
                     if (entry?.isDir)
                         columns.body.openRequested(entry.path);
                 }
+                onItemHovered: index => {
+                    if (column.active)
+                        columns.body.setHoveredIndex(index);
+                }
+                onItemUnhovered: index => {
+                    if (column.active)
+                        columns.body.clearHoveredIndex(index);
+                }
                 onRenameSubmitted: (target, name) => columns.body.finishRename(target, name)
                 onRenameCancelled: columns.body.finishRename("", "")
                 onRenameDismissed: columns.body.dismissRename()

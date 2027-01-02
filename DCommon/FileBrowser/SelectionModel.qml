@@ -9,6 +9,8 @@ QtObject {
     property string anchorPath: ""
     property string cursorPath: ""
     property bool keyboardCursor: false
+    property int previewStart: -1
+    property int previewEnd: -1
 
     property var _base: []
 
@@ -33,12 +35,42 @@ QtObject {
         return keyboardCursor && cursorPath === path && !(paths.length === 1 && _set[path] === true);
     }
 
+    function inPreview(index) {
+        return previewStart >= 0 && index >= previewStart && index <= previewEnd;
+    }
+
+    function clearPreview() {
+        if (previewStart === -1 && previewEnd === -1)
+            return;
+        previewStart = -1;
+        previewEnd = -1;
+    }
+
+    function setPreviewRange(model, index, fromIndex) {
+        if (!model || index < 0 || index >= model.count || anchorPath === "") {
+            clearPreview();
+            return;
+        }
+        const from = fromIndex !== undefined ? fromIndex : indexOf(model, anchorPath);
+        if (from < 0) {
+            clearPreview();
+            return;
+        }
+        const start = Math.min(from, index);
+        const end = Math.max(from, index);
+        if (previewStart !== start)
+            previewStart = start;
+        if (previewEnd !== end)
+            previewEnd = end;
+    }
+
     function reset() {
         paths = [];
         anchorPath = "";
         cursorPath = "";
         keyboardCursor = false;
         _base = [];
+        clearPreview();
     }
 
     function show(path) {

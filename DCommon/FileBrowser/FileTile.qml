@@ -27,6 +27,7 @@ FileItemSurface {
     height: Math.max(0, (view?.cellHeight ?? 0) - FileBrowserMetrics.gridGap)
     contentRadius: FileBrowserMetrics.gridTileRadius
     selected: view?.selection?.contains(path) ?? false
+    rangePreview: view?.selection?.inPreview(index) ?? false
     cursor: view?.selection?.showsCursor(path) ?? false
     cut: view?.cutSet?.[path] === true
     renaming: (view?.renamingPath ?? "") === path

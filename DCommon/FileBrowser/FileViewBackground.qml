@@ -10,6 +10,7 @@ Item {
     required property SelectionModel selection
     property string dropPath: ""
 
+    readonly property bool banding: area.banding
     readonly property real scrollMargin: Math.min(FileBrowserMetrics.dragScrollEdge, view.height / 2)
     readonly property real scrollDirection: {
         if (!area.banding || !band.past)
