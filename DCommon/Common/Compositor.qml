@@ -36,5 +36,6 @@ Singleton {
         }
     }
 
-    readonly property bool supportsMinimize: !tiling
+    // Umbriel tiles by default but still minimizes floating windows.
+    readonly property bool supportsMinimize: !tiling || desktop === "umbriel"
 }
