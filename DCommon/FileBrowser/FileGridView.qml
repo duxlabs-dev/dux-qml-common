@@ -32,6 +32,8 @@ DGridView {
     signal itemDragStarted(int index)
     signal itemDropped(int index, var drop)
     signal itemSpringLoaded(int index)
+    signal itemHovered(int index)
+    signal itemUnhovered(int index)
     signal renameSubmitted(string path, string name)
     signal renameCancelled
     signal renameDismissed

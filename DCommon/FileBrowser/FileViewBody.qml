@@ -51,6 +51,8 @@ FocusScope {
     property var directoryPool: null
     property bool slowListing: false
     property var selected: []
+    property bool shiftHeld: false
+    property int hoveredIndex: -1
     property real _lastActivation: 0
     property real _pendingScroll: -1
     property string _enteringPath: ""
@@ -528,11 +530,17 @@ FocusScope {
             directory.loadMore();
     }
 
-    onViewModeChanged: renamingPath = ""
+    onViewModeChanged: {
+        renamingPath = "";
+        resetHoveredIndex();
+        shiftHeld = false;
+    }
+    onRenamingPathChanged: updateRangePreview()
     onThumbnailSizeChanged: settle.restart()
     onDirectoryChanged: {
         selection.reset();
         renamingPath = "";
+        resetHoveredIndex();
         _enteringPath = "";
         typeAheadTimer.prefix = "";
         childCounts = ({});
@@ -561,6 +569,7 @@ FocusScope {
         function onPathReset() {
             body.selection.reset();
             body.renamingPath = "";
+            body.resetHoveredIndex();
             body._enteringPath = "";
             typeAheadTimer.prefix = "";
             body.childCounts = ({});
@@ -572,15 +581,18 @@ FocusScope {
             body._syncEntries();
             body._selectEntered();
             body._applyPendingScroll();
+            body.updateRangePreview();
             body.settleNow();
         }
 
         function onEntriesAdded() {
             body._refreshSelected();
+            body.updateRangePreview();
         }
 
         function onEntriesRemoved() {
             body._syncEntries();
+            body.updateRangePreview();
         }
     }
 
@@ -589,6 +601,10 @@ FocusScope {
 
         function onPathsChanged() {
             body._refreshSelected();
+        }
+
+        function onAnchorPathChanged() {
+            body.updateRangePreview();
         }
     }
 
@@ -628,7 +644,60 @@ FocusScope {
         onScrolled: FileDragHover.scrolled = true
     }
 
-    Keys.onPressed: event => handleKey(event)
+    function setHoveredIndex(index) {
+        hoverClearTimer.stop();
+        if (hoveredIndex !== index)
+            hoveredIndex = index;
+    }
+
+    function clearHoveredIndex(index) {
+        if (hoveredIndex !== index)
+            return;
+        hoverClearTimer.restart();
+    }
+
+    function resetHoveredIndex() {
+        hoverClearTimer.stop();
+        hoveredIndex = -1;
+    }
+
+    Timer {
+        id: hoverClearTimer
+
+        // Keep the range steady while the pointer crosses gaps between adjacent items.
+        interval: 120
+        onTriggered: body.hoveredIndex = -1
+    }
+
+    function updateRangePreview() {
+        if (!multiSelect || !shiftHeld || hoveredIndex < 0 || renamingPath !== "" || view?.backdrop?.banding === true) {
+            selection.clearPreview();
+            return;
+        }
+        const from = typeof directory?.indexOfPath === "function" ? directory.indexOfPath(selection.anchorPath) : undefined;
+        selection.setPreviewRange(directory.entries, hoveredIndex, from);
+    }
+
+    onShiftHeldChanged: updateRangePreview()
+    onHoveredIndexChanged: updateRangePreview()
+    onMultiSelectChanged: updateRangePreview()
+    onActiveFocusChanged: {
+        if (!activeFocus)
+            shiftHeld = false;
+    }
+
+    Keys.onPressed: event => {
+        if (event.key === Qt.Key_Shift) {
+            if (!event.isAutoRepeat)
+                body.shiftHeld = true;
+            return;
+        }
+        handleKey(event);
+    }
+    Keys.onReleased: event => {
+        if (event.key === Qt.Key_Shift)
+            body.shiftHeld = false;
+    }
 
     function previewKey(event) {
         const alt = (event.modifiers & Qt.AltModifier) !== 0;
@@ -813,6 +882,8 @@ FocusScope {
             onItemDragStarted: index => body.startDrag(index)
             onItemDropped: (index, drop) => body.dropOn(index, drop)
             onItemSpringLoaded: index => body.springLoad(index)
+            onItemHovered: index => body.setHoveredIndex(index)
+            onItemUnhovered: index => body.clearHoveredIndex(index)
             onRenameSubmitted: (target, name) => body.finishRename(target, name)
             onRenameCancelled: body.finishRename("", "")
             onRenameDismissed: body.dismissRename()
@@ -863,6 +934,8 @@ FocusScope {
             onItemDragStarted: index => body.startDrag(index)
             onItemDropped: (index, drop) => body.dropOn(index, drop)
             onItemSpringLoaded: index => body.springLoad(index)
+            onItemHovered: index => body.setHoveredIndex(index)
+            onItemUnhovered: index => body.clearHoveredIndex(index)
             onRenameSubmitted: (target, name) => body.finishRename(target, name)
             onRenameCancelled: body.finishRename("", "")
             onRenameDismissed: body.dismissRename()

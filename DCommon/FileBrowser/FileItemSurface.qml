@@ -13,6 +13,7 @@ StyledButton {
 
     property Item view: null
     property bool selected: false
+    property bool rangePreview: false
     property bool cursor: false
     property bool cut: false
     property bool renaming: false
@@ -56,6 +57,25 @@ StyledButton {
     color: selected ? Style.selectedColor(Style.isFloatingWindow(surface)) : dropTarget ? Style.primaryContainer : "transparent"
     Accessible.name: path.substring(path.lastIndexOf("/") + 1)
     Accessible.selected: selected
+
+    onHoveredChanged: {
+        if (surface.hovered)
+            surface.view?.itemHovered?.(surface.index);
+        else
+            surface.view?.itemUnhovered?.(surface.index);
+    }
+
+    Component.onDestruction: surface.view?.itemUnhovered?.(surface.index)
+
+    // Range preview for Shift-click: subtle primary fill and outline matching RubberBand.
+    Rectangle {
+        anchors.fill: parent
+        visible: surface.rangePreview && !surface.selected && !surface.renaming && !surface.dropTarget
+        radius: parent.radius
+        color: Style.withAlpha(Style.primary, Style.stateLayerHover)
+        border.width: Style.outlineWidth
+        border.color: Style.primary
+    }
 
     // Inset, not outset: the views clip, so an outset ring loses its side strokes.
     Rectangle {
